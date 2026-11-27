@@ -25,8 +25,7 @@ The vocabulary is *Proposed* in ADR-022 except where a term's referent is itself
 
 | Term | Meaning |
 |---|---|
-| **Core** | What every instance always has. Headless, lane-neutral, never dependent on a module. |
-| **Lane** | A product and brand built on the Core; Greengrass is one. Configuration, not a fork. |
+| **Core** | What every instance always has. Headless; nothing electoral lives in it; never dependent on a module. |
 | **Client** | An organization that buys the product. An alliance of parties is a client like any other; "lightweight" means few modules enabled. |
 | **Instance** | A client's own deployment: database, application, keys, identity service, event stream, harness. |
 | **Module** | The unit a client enables and the catalogue lists. Described by a manifest. Made of in-tenant components, central-service calls, or both. |
@@ -74,14 +73,14 @@ The harness holds no read scope of its own.
 | Designated sources | Corpora an Org Admin designates for grounding regardless of the invoker's scope — strategy documents, the knowledge base, the context layer, geo data — per audience: org-wide, per role, per coach. Designation is logged and listed in one place. A document held under a sharing contract cannot be designated. |
 | Compartmented data | Only under the invoking person's own contract, never more than they could read, never in the background. Logged as that person's read through the harness. The no-superuser-read-path rule binds here absolutely, operators and support included. |
 | Background reads | Only for a schedule a person set: designated sources plus the subscriber's scope, evaluated at preparation time. Never compartmented data. |
-| Excluded | Credentials, keys and secrets; private messages not addressed to or shared with the invoker; anything a lane's policy marks off-limits. |
+| Excluded | Credentials, keys and secrets; private messages not addressed to or shared with the invoker; anything the product's policy marks off-limits. |
 | Cross-instance | Never a reach, only a delivery. Material from another organization arrives as contract-filtered events on the bus, then sits in this instance under the contract it came under and is read under the compartmented rule. An alliance's harness reads the alliance's instance, never a member's. |
 
 ### 3.3 The model router
 
 One router per instance is the only path to a model. Every model call — chat, coaches, builders, translation, the concierge — goes through it; no feature calls a provider directly. The router holds the client's provider policy, picks provider and model per call, and emits a metered usage event with an actor for each.
 
-**Provider policy is per client.** BYOM extends to any endpoint the client names, a self-hosted model included, so inference can stay entirely inside the client's infrastructure. The platform default is metered and priced by the lane's rule. **Routing rules by data class**, set by the client from lane-supplied defaults: public corpus material may go to an external API; prompts carrying personal data only to providers meeting the client's residency rules; compartmented data never leaves the encryption boundary and reaches only in-boundary endpoints. Standing requirements for any provider: no training on client prompts or data; declared retention limits; disclosed as a sub-processor where the law requires. Naming an external endpoint shows a plain-language warning that the data will leave the encryption boundary. Provider credentials live in the instance's key store. An admin settings screen for all of this is owed and not yet drawn.
+**Provider policy is per client.** BYOM extends to any endpoint the client names, a self-hosted model included, so inference can stay entirely inside the client's infrastructure. The platform default is metered and priced by the product's price rule. **Routing rules by data class**, set by the client from the product's defaults: public corpus material may go to an external API; prompts carrying personal data only to providers meeting the client's residency rules; compartmented data never leaves the encryption boundary and reaches only in-boundary endpoints. Standing requirements for any provider: no training on client prompts or data; declared retention limits; disclosed as a sub-processor where the law requires. Naming an external endpoint shows a plain-language warning that the data will leave the encryption boundary. Provider credentials live in the instance's key store. An admin settings screen for all of this is owed and not yet drawn.
 
 ### 3.4 Audit and retention
 
@@ -97,7 +96,7 @@ The platform makes no solely automated decision with legal or similarly signific
 
 ### 3.7 Offline and cost
 
-No harness step sits on any offline-required path: canvassing, voter registration, event check-in, poll-watcher results, sync. A manifest may not declare a field capability that depends on a model call. Without a connection the harness surfaces show a "needs a connection" state and keep cached conversations readable; the admin UI and field app are unaffected. No queued writes exist, because every write is confirmed live. A missed scheduled briefing is visibly absent. Inference is a metered usage event priced by the lane's rule; under BYOM the provider bills the client directly. With the chat as a main surface, inference is a cost of ordinary daily work.
+No harness step sits on any offline-required path: canvassing, voter registration, event check-in, poll-watcher results, sync. A manifest may not declare a field capability that depends on a model call. Without a connection the harness surfaces show a "needs a connection" state and keep cached conversations readable; the admin UI and field app are unaffected. No queued writes exist, because every write is confirmed live. A missed scheduled briefing is visibly absent. Inference is a metered usage event priced by the product's price rule; under BYOM the provider bills the client directly. With the chat as a main surface, inference is a cost of ordinary daily work.
 
 ### 3.8 Personas and coaches
 
@@ -108,7 +107,7 @@ No harness step sits on any offline-required path: canvassing, voter registratio
 | Coach with operations | as above | as above | declared; "the chat by another name" |
 | Campaign Agent | — | — | the content modules' |
 
-**Coaching is part of the Core (Decided).** A coach is a persona with a role's instructions and context documents: a conversation with a model that advises, explains and drafts. Role coaches exist for every role template except Supporter; a lane supplies their starting instructions (*Proposed*). An organization may write its own coaches (*Proposed*). All coaches draw on the organization's **context layer** (*Proposed*): mission and voice, guardrails (topics declined, positions never taken, words avoided — a coach that hits one says so and points to a person), and context documents from the content store, each coach using only those designated for it.
+**Coaching is part of the Core (Decided).** A coach is a persona with a role's instructions and context documents: a conversation with a model that advises, explains and drafts. Role coaches exist for every role template except Supporter; Greengrass supplies their starting instructions (*Proposed*). An organization may write its own coaches (*Proposed*). All coaches draw on the organization's **context layer** (*Proposed*): mission and voice, guardrails (topics declined, positions never taken, words avoided — a coach that hits one says so and points to a person), and context documents from the content store, each coach using only those designated for it.
 
 **The bounded coach is outside the gate and may ship (Decided).** A person opens it. It reads only the conversation, its attachments and the documents designated for it. It never speaks first, never acts, never reads records, holds one credential. It states no fact about the organization that is not in the conversation or its context; it cites — the organization's own statements by document, published ideas by author and work. It never decides anything about a person: no scoring, ranking or labelling. It needs a connection. A draft leaves it only by copy, and then enters that content's approval. Conversations are private to the person: an Org Admin sees counts and cost, never content; a person may share a conversation as a logged read-only copy inside the instance. The onboarding concierge keeps its stricter knowledge-base-only rule; coaches route election-law questions to it or to staff.
 
@@ -130,7 +129,7 @@ Every instance gets all of this, always, whatever modules the client enables. Th
 | Events | The per-instance event stream; the bus, with its export filter and import landing | **Decided** |
 | Coaching | Role coaches; coaches the organization writes; the context layer | **Decided** in the Core |
 | The agent harness | The harness, its model router and personas; declared operations; the human gate | **Decided** |
-| Lane configuration | Brand, vocabulary, catalogue visibility, price rules, policy defaults | *Proposed* |
+| Product configuration | Brand, vocabulary, catalogue visibility, price rules, policy defaults | *Proposed* |
 | Plumbing | Integration hub and connectors; AI abstraction (BYOM); localization; the offline sync engine; the public API and webhooks | *Proposed* grouping; components **Decided** |
 
 The CRM is in the Core because one person record, consent and dedup underlie nearly every module, and keeping them in one place is what makes a person's opt-out hold everywhere inside an instance. A module that does not use the CRM still runs with it empty. Two comms-intelligence primitives are *Proposed* as Core: the actor graph (outlets, ownership, journalists, analysts) as CRM entities and relationships, and the claims ledger (claim, sources, verification status, approved response) as a content item. The compartmented dossier stays module-specific. Nothing electoral lives in the Core; the voter file's placement is **Open** ([§ 6](#6-modules)).
@@ -185,7 +184,7 @@ First-party modules ship in the deployment image and are switched on by entitlem
 | Events & volunteers | CRM | Field check-in |
 | Fundraising & payments | CRM, payment adapters | **Decided:** one module with a shared payment layer (the adapters) and donation handling on top: contribution limits, campaign-finance reporting, alliance splits |
 | Street operations | Voter File, offline engine | Canvassing, voter registration, GOTV |
-| Voter File | Core CRM | **Recommended, not decided** as a Greengrass module outside the lane-neutral Core. Until decided the voter data stays on the Person record as [§ 9](#9-data-model) shows |
+| Voter File | Core CRM | **Recommended, not decided** as a Greengrass module outside the Core, which holds nothing electoral. Until decided the voter data stays on the Person record as [§ 9](#9-data-model) shows |
 | Electoral analysis | Analysis, Voter File, geography | Not scheduled |
 | Coalition Trust | CRM, bus, mutual suppression | The MVP ([§ 20](#20-the-mvp)); alliances of parties |
 | Opposition research & vetting | Analysis, compartments | Legal review per country |
@@ -314,7 +313,7 @@ Metadata protection is a separate axis: Moderate by default (detailed access log
 
 **Operations and disclosure.** Incident response notifies affected clients within hours, an incomplete first notice being acceptable, through several channels, with a pre-arranged external forensics firm. Responsible disclosure from day one, a bug bounty after the pilot. Volunteer devices get warn-but-don't-block on compromise indicators; staff device attestation is an opt-in per organization or role. Application code, data models, APIs, cryptography, clients and authorization are open source; monitoring configuration, anti-surveillance details, provisioning automation and runbooks are not. Incorporation in a privacy-strong jurisdiction (Estonia or Switzerland are the candidates), with architectural inability to comply as the first line (BYOK), a warrant canary and an annual transparency report.
 
-**Operator access** is **Open**. The security spec decided silent, logged read access to client data for the platform team's support and debugging. The sharing-contract decision overrides that for any contracted or compartmented data, where the platform has no read path at all. ADR-022 proposes that operators be scoped to the lane they run, and leaves Onda Corta's access, and what clients are told about who operates the shared infrastructure, undecided. Until that is settled, the no-read-path rule holds wherever a contract exists and the rest stands as written.
+**Operator access** is **Open**. The security spec decided silent, logged read access to client data for the platform team's support and debugging. The sharing-contract decision overrides that for any contracted or compartmented data, where the platform has no read path at all. ADR-022 leaves Onda Corta's access, and what clients are told about who operates the shared infrastructure, undecided. Until that is settled, the no-read-path rule holds wherever a contract exists and the rest stands as written.
 
 ---
 
@@ -352,7 +351,7 @@ Per market, the binding decisions are: **Puerto Rico** — FEC and CEE regimes, 
 | Builders | Drafts text, images or video from a person's brief | Only the brief, the selected talking points and the attached assets — no path into contacts, voter records, messages, donations or compartments | A draft in the client's instance, marked generated, entering the approval workflow for its kind | Text in Iteration 7; image and video accepted on the same terms |
 | Channel transport | Email, SMS and WhatsApp sends; distribution to social accounts | The client's own messages | The recipient, after the three send-time layers | Specified |
 
-**Builders** have none of the harness's gated properties: a person invokes one, it reads what it is handed, it returns a draft and never a send, it holds no channel-transport credential, it states no fact or figure not in its source material, and every call is metered. Two conditions apply to image and video: a real, identifiable person may be depicted only with that person's documented consent, recorded and attached to the asset; published generated media carries provenance metadata (generated, model, date) and a visible disclosure wherever it shows a real person or the law requires — a lane may require more. Video *editing* stays external; a generated video is a finished file that enters the composer as an upload.
+**Builders** have none of the harness's gated properties: a person invokes one, it reads what it is handed, it returns a draft and never a send, it holds no channel-transport credential, it states no fact or figure not in its source material, and every call is metered. Two conditions apply to image and video: a real, identifiable person may be depicted only with that person's documented consent, recorded and attached to the asset; published generated media carries provenance metadata (generated, model, date) and a visible disclosure wherever it shows a real person or the law requires — the product may require more. Video *editing* stays external; a generated video is a finished file that enters the composer as an upload.
 
 Metered costs: transcription per minute, gateway per-message charges, inference and generation. Self-hosted email is flat. Availability by tier: Standard and Enhanced get everything; Maximum gets perimeter-crossing services only with an explicit acknowledgement; Self-hosted has them disabled by default.
 
@@ -378,7 +377,7 @@ Metered costs: transcription per minute, gateway per-message charges, inference 
 
 **Decided.** The platform layer holds a **service catalogue** (service, countries, isolation tiers, supplier, pass-through unit price, whether data leaves the perimeter). Enabling a service creates an **entitlement** for that client, with one credential scoped to the client and the service and a **spend cap** (soft warning, hard stop). Before enabling, the client sees the unit price, the supplier and a worked estimate; nothing is enabled by default. Every call emits a **usage event** — client, service, unit, quantity, supplier cost, actor, contract — metadata only. A monthly **statement** itemizes per service by units and cost, and shows cost, margin and commission as separate lines.
 
-**Pricing is a lane rule, not a Core rule.** The Core meters supplier cost per call and nothing else; the lane applies its rule as configuration. Greengrass charges cost plus a commission that covers the cost of selling. Under BYOM the client's provider bills the client directly and nothing passes through. The zero platform fee on donations stands; a percentage commission must state its base, and a base that included donation volume would reverse that decision and must say so.
+**Pricing is product configuration, not a Core rule.** The Core meters supplier cost per call and nothing else; the price rule sits on top as configuration. Greengrass charges cost plus a commission that covers the cost of selling. Under BYOM the client's provider bills the client directly and nothing passes through. The zero platform fee on donations stands; a percentage commission must state its base, and a base that included donation volume would reverse that decision and must say so.
 
 **Open, and not to be assumed in any quote, contract or implementation:** what "cost" includes (supplier charges only, or a share of hosting and of building and running the Core and the modules); how the commission is calculated (fixed or percentage, and of what); whether a free tier survives, and whether it carries any metered allowance.
 
@@ -468,43 +467,42 @@ The capabilities the other modules carry — canvassing with turf cutting and br
 
 Grouped by where the answer would land. None has a recommendation attached here, including where an ADR offers one.
 
-**Product and lanes**
-1. A name for the Core, and where its spec lives.
-2. The voter file as a Greengrass module outside the Core (ADR-022 recommends it; not decided).
-3. What happens to a disabled module's data.
-4. Operator access, including Onda Corta's, and what clients are told about who operates the shared infrastructure.
-5. The default chat channel.
-6. Crisis management and Polls & surveys: named in the catalogue, specified nowhere.
+**Product**
+1. The voter file as a Greengrass module outside the Core (ADR-022 recommends it; not decided).
+2. What happens to a disabled module's data.
+3. Operator access, including Onda Corta's, and what clients are told about who operates the shared infrastructure.
+4. The default chat channel.
+5. Crisis management and Polls & surveys: named in the catalogue, specified nowhere.
 
 **Pricing**
-7. What "cost" includes; how the commission is calculated; whether a free tier survives and with what allowance.
+6. What "cost" includes; how the commission is calculated; whether a free tier survives and with what allowance.
 
 **Coaching**
-8. Who may write a coach — Org Admin only, staff, team leads, or an alliance for its members over the bus. Also a security question, since written instructions are trusted by designation.
-9. Who writes and maintains the organizing knowledge coaches draw on, and in which languages.
-10. Who pays when a volunteer talks to a coach; what the default tier includes.
+7. Who may write a coach — Org Admin only, staff, team leads, or an alliance for its members over the bus. Also a security question, since written instructions are trusted by designation.
+8. Who writes and maintains the organizing knowledge coaches draw on, and in which languages.
+9. Who pays when a volunteer talks to a coach; what the default tier includes.
 
 **Identity and the bus**
-11. A donor's own record across organizations; account portability when an organization closes; a person-level sharing opt-out binding every organization.
-12. Matching people across instances beyond the suppression blind index.
-13. `Verify:` NATS stream export and import across accounts, leaf nodes, clusters and clouds.
-14. The proving spike (MVC CSV round trip, then suppression between two instances), unscheduled.
+10. A donor's own record across organizations; account portability when an organization closes; a person-level sharing opt-out binding every organization.
+11. Matching people across instances beyond the suppression blind index.
+12. `Verify:` NATS stream export and import across accounts, leaf nodes, clusters and clouds.
+13. The proving spike (MVC CSV round trip, then suppression between two instances), unscheduled.
 
 **Connectors**
-15. Parsons as the connector layer; `Verify:` its NationBuilder connector and coverage, its licence, NationBuilder's API limits and webhooks.
-16. Whether Phase A's outbound sync joins the pilot.
+14. Parsons as the connector layer; `Verify:` its NationBuilder connector and coverage, its licence, NationBuilder's API limits and webhooks.
+15. Whether Phase A's outbound sync joins the pilot.
 
 **Content**
-17. Approving from WhatsApp with no agent in the loop.
+16. Approving from WhatsApp with no agent in the loop.
 
 **Owed artifacts**
-18. The provider settings screen; the audit viewer's channel facet; their screen-inventory and wireframe entries; re-tagging every wireframe by surface.
-19. A reconciliation pass over documents that still assume a shared platform identity.
-20. The backend framework.
+17. The provider settings screen; the audit viewer's channel facet; their screen-inventory and wireframe entries; re-tagging every wireframe by surface.
+18. A reconciliation pass over documents that still assume a shared platform identity.
+19. The backend framework.
 
 **Security and legal**
-21. The Moderate metadata tier's retention schedule; the duress decoy view; the full incident response plan; per-tier pricing and any mandatory minimum tier.
-22. For counsel: incorporation and corporate structure, FCRA, TSE registration, BYOK defensibility, platform liability for content, DPO obligations, warrant canary legality, end-to-end encryption legality, insurance; the CEE's reporting fields.
+20. The Moderate metadata tier's retention schedule; the duress decoy view; the full incident response plan; per-tier pricing and any mandatory minimum tier.
+21. For counsel: incorporation and corporate structure, FCRA, TSE registration, BYOK defensibility, platform liability for content, DPO obligations, warrant canary legality, end-to-end encryption legality, insurance; the CEE's reporting fields.
 
 **Domain specs** carry their own open lists (ballot tracking, exit polling, voice and video calls, paid social, clipping services, oppo-research legal basis, and others); they are not repeated here.
 
@@ -517,9 +515,9 @@ The corpus marks contradictions rather than fixing them silently. These are the 
 | Topic | One reading | The other | This document |
 |---|---|---|---|
 | Default chat channel | ADR-023 § Cost and channel: "Decided 2026-11-26" — in-app first, Telegram or Signal per client, WhatsApp never assumed | CLAUDE.md lists it Open, do not settle | Open, following the binding phase record |
-| Platform Admin reads | security.md: silent logged read access for support | ADR-017: no read path to contracted data, no support exception; ADR-022: operators by lane, open | Reported as Open in § 11, with the contract rule holding wherever it applies |
+| Platform Admin reads | security.md: silent logged read access for support | ADR-017: no read path to contracted data, no support exception; ADR-022: operator access open | Reported as Open in § 11, with the contract rule holding wherever it applies |
 | Tenant vs client | ADR-018 and harness.md say tenant | ADR-022 and ADR-026 say client, and ADR-022 declares the two equivalent | Client and instance; tenant only in schema names |
-| Who "GreenGrass" is | Earlier ADRs: the operator and the whole platform | ADR-022: the product; the Core has no name | "The platform" for the shared layer and its operator; "the project itself" where an ADR says "GreenGrass builds" |
+| Who "GreenGrass" is | Earlier ADRs: the operator and the whole platform | ADR-022: the product | "The platform" for the shared layer and its operator; "the project itself" where an ADR says "GreenGrass builds" |
 | Image and video builders | ADR-020 header and § Builders: accepted | Three passages in ADR-020's body still say proposed and gated | Accepted, per the header and the ADR-018 review record |
 | Bounded coach | ADR-028 standing table: decided | ADR-028 § The bounded coach opens "Proposed" | Decided, per the standing table and CLAUDE.md |
 | Context layer vs designated sources | harness.md: the context layer is one designated source among several | ADR-028: the layer leaves geo data and the CRM out; coaching.md treats it as everything a coach stands on | § 3.2 lists the context layer among designated sources; § 3.8 describes it on its own |
@@ -528,7 +526,6 @@ The corpus marks contradictions rather than fixing them silently. These are the 
 | Mutual suppression's home | mvp.md: "the platform's first central service" | ADR-024: Core Delivery, not a catalogue entry | Core Delivery |
 | Audit retention | ADR-004 and compliance.md: a uniform 10 years | ADR-016 §4 and system.md: tiered, audit metadata indefinite | Tiered, per the later decision |
 | Auto-merge | ADR-004: no automatic merging | ADR-016 §83: 95% and above auto-merges with rollback | The three-tier rule |
-| "AI gate" as a lane policy | ADR-022 lists it among lane-set policies | The posture binds the whole Core after the review | Not listed as lane configuration |
 | The 70–80% figure | ADR-023 § Context: of daily staff work | ADR-023 § Three surfaces: of staff and candidate work, not field | Stated without the number |
 | Candidate as gate | press.md philosophy: nothing goes public without the candidate's awareness | ADR-021: an Approver may be final; an emergency bypass exists | ADR-021's mechanism |
 | Earlier AI features | workflows.md, support.md, geography.md, gotv.md specify AI drafting, the concierge, translation and reallocation suggestions without naming the router | ADR-018: every model call goes through the router | The router rule governs; the five features stand as narrow configurations |

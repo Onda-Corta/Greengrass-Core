@@ -25,8 +25,7 @@ El vocabulario está *Propuesto* en la ADR-022, salvo donde aquello que un térm
 
 | Término | Significado |
 |---|---|
-| **Core** | Lo que toda instancia tiene siempre. Headless, neutral respecto al carril, nunca dependiente de un módulo. |
-| **Carril** | Un producto y una marca construidos sobre el Core; Greengrass es uno. Configuración, no una bifurcación. |
+| **Core** | Lo que toda instancia tiene siempre. Headless; nada electoral vive en él; nunca dependiente de un módulo. |
 | **Cliente** | Una organización que contrata el producto. Una alianza de partidos es un cliente como cualquier otro; «ligera» significa pocos módulos activados. |
 | **Instancia** | El despliegue propio de un cliente: base de datos, aplicación, llaves, servicio de identidad, flujo de eventos, arnés. |
 | **Módulo** | La unidad que un cliente activa y que lista el catálogo. Lo describe un manifiesto. Está hecho de componentes de instancia, de llamadas a servicios centrales, o de las dos cosas. |
@@ -74,14 +73,14 @@ El arnés no tiene alcance de lectura propio.
 | Fuentes designadas | Corpus que un OA designa para anclarse sin importar el alcance de quien invoca —documentos de estrategia, la base de conocimiento, la capa de contexto, los datos geográficos— por audiencia: para toda la organización, por rol, por coach. La designación queda registrada y listada en un solo lugar. Un documento bajo un contrato de intercambio no se puede designar. |
 | Datos compartimentados | Solo bajo el propio contrato de la persona que lo invoca, nunca más de lo que esa persona podría leer, nunca en segundo plano. Registrado como una lectura de esa persona a través del arnés. La regla de la vía de lectura de superusuario prohibida vincula aquí de forma absoluta, operadores y soporte incluidos. |
 | Lecturas en segundo plano | Solo para una programación que una persona fijó: fuentes designadas más el alcance de la persona suscriptora, evaluado en el momento de la preparación. Nunca datos compartimentados. |
-| Exclusiones | Credenciales, llaves y secretos; mensajes privados no dirigidos a quien invoca ni compartidos con esa persona; nada que la política de un carril marque como prohibido. |
+| Exclusiones | Credenciales, llaves y secretos; mensajes privados no dirigidos a quien invoca ni compartidos con esa persona; nada que la política del producto marque como prohibido. |
 | Entre instancias | Nunca un alcance, solo una entrega. El material de otra organización llega como eventos filtrados por contrato en el bus, después queda en esta instancia bajo el contrato con el que llegó y se lee bajo la regla de datos compartimentados. El arnés de una alianza lee la instancia de la alianza, nunca la de un miembro. |
 
 ### 3.3 El enrutador de modelos
 
 Un enrutador por instancia es el único camino a un modelo. Cada llamada a un modelo —el chat, los coaches, los constructores, la traducción, el concierge— pasa por él; ninguna funcionalidad llama directamente a un proveedor. El enrutador guarda la política de proveedores del cliente, elige proveedor y modelo por llamada, y emite por cada una un evento de uso medido con actor.
 
-**La política de proveedores es por cliente.** BYOM llega a cualquier endpoint que el cliente nombre, incluido un modelo autoalojado, así que la inferencia puede quedarse por completo dentro de la infraestructura del cliente. El proveedor por defecto de la plataforma se mide por uso y tiene precio según la regla del carril. **Reglas de enrutado por clase de datos**, que el cliente fija partiendo de los valores por defecto que pone el carril: el material de corpus público puede ir a una API externa; los prompts que llevan datos personales solo a proveedores que cumplen las reglas de residencia del cliente; los datos compartimentados nunca salen de la frontera de cifrado y solo llegan a endpoints dentro de esa frontera. Requisitos permanentes para cualquier proveedor: no entrenar con los prompts ni los datos del cliente; límites de conservación declarados; declarado como subencargado del tratamiento donde la ley lo exija. Nombrar un endpoint externo muestra una advertencia en lenguaje llano de que los datos saldrán de la frontera de cifrado. Las credenciales de los proveedores viven en el almacén de llaves de la instancia. Se debe una pantalla de ajustes de administración para todo esto, todavía sin dibujar.
+**La política de proveedores es por cliente.** BYOM llega a cualquier endpoint que el cliente nombre, incluido un modelo autoalojado, así que la inferencia puede quedarse por completo dentro de la infraestructura del cliente. El proveedor por defecto de la plataforma se mide por uso y tiene precio según la regla de precio del producto. **Reglas de enrutado por clase de datos**, que el cliente fija partiendo de los valores por defecto del producto: el material de corpus público puede ir a una API externa; los prompts que llevan datos personales solo a proveedores que cumplen las reglas de residencia del cliente; los datos compartimentados nunca salen de la frontera de cifrado y solo llegan a endpoints dentro de esa frontera. Requisitos permanentes para cualquier proveedor: no entrenar con los prompts ni los datos del cliente; límites de conservación declarados; declarado como subencargado del tratamiento donde la ley lo exija. Nombrar un endpoint externo muestra una advertencia en lenguaje llano de que los datos saldrán de la frontera de cifrado. Las credenciales de los proveedores viven en el almacén de llaves de la instancia. Se debe una pantalla de ajustes de administración para todo esto, todavía sin dibujar.
 
 ### 3.4 Auditoría y conservación
 
@@ -97,7 +96,7 @@ La plataforma no toma ninguna decisión únicamente automatizada con efecto lega
 
 ### 3.7 Sin conexión y costo
 
-Ningún paso del arnés está en un camino que tenga que funcionar sin conexión: trabajo de campo, inscripción de votantes, registro de entrada a eventos, resultados de observadores electorales, sincronización. Un manifiesto no puede declarar una capacidad de campo que dependa de una llamada a un modelo. Sin conexión, las superficies del arnés muestran un estado de «necesita conexión» y mantienen legibles las conversaciones en caché; la UI de administración y la app de campo no se ven afectadas. No existen escrituras en cola, porque cada escritura se confirma en vivo. Un resumen del día programado que falta está visiblemente ausente. La inferencia es un evento de uso medido con precio según la regla del carril; con BYOM el proveedor le factura directamente al cliente. Con el chat como superficie principal, la inferencia es un costo del trabajo diario ordinario.
+Ningún paso del arnés está en un camino que tenga que funcionar sin conexión: trabajo de campo, inscripción de votantes, registro de entrada a eventos, resultados de observadores electorales, sincronización. Un manifiesto no puede declarar una capacidad de campo que dependa de una llamada a un modelo. Sin conexión, las superficies del arnés muestran un estado de «necesita conexión» y mantienen legibles las conversaciones en caché; la UI de administración y la app de campo no se ven afectadas. No existen escrituras en cola, porque cada escritura se confirma en vivo. Un resumen del día programado que falta está visiblemente ausente. La inferencia es un evento de uso medido con precio según la regla de precio del producto; con BYOM el proveedor le factura directamente al cliente. Con el chat como superficie principal, la inferencia es un costo del trabajo diario ordinario.
 
 ### 3.8 Personas y coaches
 
@@ -108,7 +107,7 @@ Ningún paso del arnés está en un camino que tenga que funcionar sin conexión
 | Coach con operaciones | como arriba | como arriba | declaradas; «el chat con otro nombre» |
 | Agente de Campaña | — | — | las de los módulos de contenido |
 
-**El Coaching es parte del Core (Decidido).** Un coach es una persona con las instrucciones de un rol y documentos de contexto: una conversación con un modelo que aconseja, explica y redacta. Hay coaches del rol para cada plantilla de rol salvo Simpatizante; un carril aporta sus instrucciones de partida (*Propuesto*). Una organización puede escribir sus propios coaches (*Propuesto*). Todos los coaches se apoyan en la **capa de contexto** de la organización (*Propuesta*): misión y voz, salvaguardas (temas que se declinan, posiciones que nunca se toman, palabras que se evitan —un coach que llega a una lo dice y remite a una persona), y documentos de contexto del almacén de contenido, cada coach usando solo los designados para él.
+**El Coaching es parte del Core (Decidido).** Un coach es una persona con las instrucciones de un rol y documentos de contexto: una conversación con un modelo que aconseja, explica y redacta. Hay coaches del rol para cada plantilla de rol salvo Simpatizante; Greengrass aporta sus instrucciones de partida (*Propuesto*). Una organización puede escribir sus propios coaches (*Propuesto*). Todos los coaches se apoyan en la **capa de contexto** de la organización (*Propuesta*): misión y voz, salvaguardas (temas que se declinan, posiciones que nunca se toman, palabras que se evitan —un coach que llega a una lo dice y remite a una persona), y documentos de contexto del almacén de contenido, cada coach usando solo los designados para él.
 
 **El coach acotado está fuera del punto de decisión y puede salir (Decidido).** Lo abre una persona. Lee solo la conversación, sus adjuntos y los documentos designados para él. Nunca habla primero, nunca actúa, nunca lee registros, tiene una sola credencial. No afirma ningún hecho sobre la organización que no esté en la conversación o en su contexto; cita —las afirmaciones propias de la organización por documento, las ideas publicadas por autor y obra. Nunca decide nada sobre una persona: no puntúa, no ordena ni etiqueta. Necesita conexión. Un borrador sale de él solo por copia, y entonces entra en la aprobación de ese tipo de contenido. Las conversaciones son privadas de la persona: un OA ve conteos y costo, nunca el contenido; una persona puede compartir una conversación como una copia de solo lectura registrada, dentro de la instancia. El concierge de puesta en marcha mantiene su regla más estricta, la base de conocimiento y nada más; los coaches remiten las preguntas de ley electoral a él o al personal.
 
@@ -130,7 +129,7 @@ Toda instancia recibe todo esto, siempre, sin importar qué módulos active el c
 | Eventos | El flujo de eventos por instancia; el bus, con su filtro de exportación y su destino de importación | **Decidido** |
 | Coaching | Coaches del rol; coaches que escribe la organización; la capa de contexto | **Decidido** en el Core |
 | El arnés de agentes | El arnés, su enrutador de modelos y sus personas; las operaciones declaradas; la compuerta humana | **Decidido** |
-| Configuración de carril | Marca, vocabulario, visibilidad del catálogo, reglas de precio, políticas por defecto | *Propuesta* |
+| Configuración del producto | Marca, vocabulario, visibilidad del catálogo, reglas de precio, políticas por defecto | *Propuesta* |
 | Infraestructura común | Centro de integraciones y conectores; abstracción de IA (BYOM); localización; el motor de sincronización sin conexión; la API pública y los webhooks | Agrupación *Propuesta*; componentes **Decididos** |
 
 El CRM está en el Core porque un solo registro por persona, el consentimiento y la deduplicación sostienen casi todos los módulos, y mantenerlos en un solo lugar es lo que hace que la baja de una persona valga en todas partes dentro de una instancia. Un módulo que no usa el CRM corre igual, con el CRM vacío. Dos primitivas de la inteligencia de comunicaciones están *Propuestas* como Core: el grafo de actores (medios, propiedad, periodistas, analistas) como entidades y relaciones del CRM, y el libro de afirmaciones (afirmación, fuentes, estado de verificación, respuesta aprobada) como una pieza de contenido. El expediente compartimentado sigue siendo propio de un módulo. Nada electoral vive en el Core; la ubicación del padrón electoral está **Abierta** ([§ 6](#6-módulos)).
@@ -185,7 +184,7 @@ Los módulos propios vienen en la imagen de despliegue y se activan por derecho 
 | Manejo de eventos y voluntarios | CRM | Registro de entrada en campo |
 | Recaudación y pagos | CRM, adaptadores de pago | **Decidido:** un solo módulo con una capa de pagos compartida (los adaptadores) y el manejo de donaciones encima: límites de contribución, informes de financiamiento de campañas, repartos entre miembros de la alianza |
 | Operaciones de calle | Padrón electoral, motor sin conexión | Trabajo de campo, inscripción de votantes, GOTV |
-| Padrón electoral | CRM del Core | **Recomendado, no decidido** como módulo de Greengrass fuera del Core neutral respecto al carril. Hasta que se decida, los datos de votantes se quedan en el registro de la Persona como muestra el [§ 9](#9-modelo-de-datos) |
+| Padrón electoral | CRM del Core | **Recomendado, no decidido** como módulo de Greengrass fuera del Core, que no contiene nada electoral. Hasta que se decida, los datos de votantes se quedan en el registro de la Persona como muestra el [§ 9](#9-modelo-de-datos) |
 | Análisis electoral | Análisis, Padrón electoral, geografía | Sin iteración asignada |
 | Fideicomiso de coalición | CRM, bus, supresión mutua | El MVP ([§ 20](#20-el-mvp)); alianzas de partidos |
 | Investigación de la oposición e investigación propia | Análisis, compartimentos | Revisión legal por país |
@@ -314,7 +313,7 @@ La protección de metadatos es un eje aparte: Moderada por defecto (registros de
 
 **Operaciones y divulgación.** La respuesta a incidentes avisa a los clientes afectados en horas —un primer aviso incompleto es aceptable—, por varios canales, con una firma externa de análisis forense preacordada. Divulgación responsable desde el primer día, un programa de recompensas por vulnerabilidades después del piloto. Los dispositivos de los voluntarios reciben advertencia sin bloqueo ante indicios de compromiso; la atestación de dispositivos del personal es una opción que se activa por organización o por rol. El código de la aplicación, los modelos de datos, las API, la criptografía, los clientes y la autorización son de código abierto; la configuración de monitoreo, los detalles antivigilancia, la automatización del aprovisionamiento y los manuales de operación no. Constitución en una jurisdicción con protección fuerte de la privacidad (Estonia o Suiza son las candidatas), con la imposibilidad arquitectónica de cumplir como primera línea (BYOK), un warrant canary y un informe anual de transparencia.
 
-**El acceso del operador** está **Abierto**. La especificación de seguridad decidió un acceso de lectura silencioso y registrado a los datos del cliente para el soporte y la depuración del equipo de la plataforma. La decisión del contrato de intercambio prevalece sobre eso para cualquier dato contratado o compartimentado, donde la plataforma no tiene ninguna vía de lectura. La ADR-022 propone que los operadores queden acotados al carril que operan, y deja sin decidir el acceso de Onda Corta y qué se les dice a los clientes sobre quién opera la infraestructura compartida. Hasta que eso se resuelva, la regla de ninguna vía de lectura rige dondequiera que exista un contrato, y el resto queda como está escrito.
+**El acceso del operador** está **Abierto**. La especificación de seguridad decidió un acceso de lectura silencioso y registrado a los datos del cliente para el soporte y la depuración del equipo de la plataforma. La decisión del contrato de intercambio prevalece sobre eso para cualquier dato contratado o compartimentado, donde la plataforma no tiene ninguna vía de lectura. La ADR-022 deja sin decidir el acceso de Onda Corta y qué se les dice a los clientes sobre quién opera la infraestructura compartida. Hasta que eso se resuelva, la regla de ninguna vía de lectura rige dondequiera que exista un contrato, y el resto queda como está escrito.
 
 ---
 
@@ -352,7 +351,7 @@ Por mercado, las decisiones vinculantes son: **Puerto Rico** — los regímenes 
 | Constructores | Producen borradores de texto, imágenes o video a partir del encargo de una persona | Solo el encargo, los puntos de mensaje seleccionados y los recursos adjuntos; sin vía hacia contactos, registros de votantes, mensajes, donaciones ni compartimentos | Un borrador en la instancia del cliente, marcado como generado, que entra al flujo de aprobación de su tipo | Texto en la Iteración 7; imagen y video aceptados en los mismos términos |
 | Transporte por canal | Envíos por correo, SMS y WhatsApp; distribución a cuentas de redes sociales | Los mensajes propios del cliente | El destinatario, después de las tres capas del momento del envío | Especificado |
 
-**Los constructores** no tienen ninguna de las características condicionadas del arnés: los invoca una persona, leen lo que se les entrega, devuelven un borrador y nunca un envío, no tienen credencial de transporte por canal, no afirman ningún hecho ni cifra que no esté en su material de origen, y cada llamada se mide. Dos condiciones aplican a imagen y video: una persona real e identificable puede retratarse solo con el consentimiento documentado de esa persona, registrado y adjunto al recurso; los medios generados que se publican llevan metadatos de procedencia (generado, modelo, fecha) y una identificación visible dondequiera que muestren a una persona real o la ley lo exija; un carril puede exigir más. La *edición* de video sigue siendo externa; un video generado es un archivo terminado que entra al redactor como una subida.
+**Los constructores** no tienen ninguna de las características condicionadas del arnés: los invoca una persona, leen lo que se les entrega, devuelven un borrador y nunca un envío, no tienen credencial de transporte por canal, no afirman ningún hecho ni cifra que no esté en su material de origen, y cada llamada se mide. Dos condiciones aplican a imagen y video: una persona real e identificable puede retratarse solo con el consentimiento documentado de esa persona, registrado y adjunto al recurso; los medios generados que se publican llevan metadatos de procedencia (generado, modelo, fecha) y una identificación visible dondequiera que muestren a una persona real o la ley lo exija; el producto puede exigir más. La *edición* de video sigue siendo externa; un video generado es un archivo terminado que entra al redactor como una subida.
 
 Costos medidos: transcripción por minuto, cargos por mensaje de las pasarelas, inferencia y generación. El correo autoalojado tiene costo fijo. Disponibilidad por nivel: Estándar y Reforzado tienen todo; Máximo tiene los servicios que cruzan el perímetro solo con una aceptación explícita; Autoalojado los tiene desactivados por defecto.
 
@@ -378,7 +377,7 @@ Costos medidos: transcripción por minuto, cargos por mensaje de las pasarelas, 
 
 **Decidido.** La capa de plataforma tiene un **catálogo de servicios** (servicio, países, niveles de aislamiento, proveedor, precio unitario trasladado, si los datos salen del perímetro). Activar un servicio crea un **derecho de uso** para ese cliente, con una credencial acotada al cliente y al servicio y un **tope de gasto** (un aviso y un corte). Antes de activar, el cliente ve el precio unitario, el proveedor y una estimación con números; nada viene activado por defecto. Cada llamada emite un **evento de uso** —cliente, servicio, unidad, cantidad, costo del proveedor, actor, contrato—, solo metadatos. Un **estado de cuenta** mensual desglosa cada servicio por unidades y por costo, y muestra el costo, el margen y la comisión en líneas separadas.
 
-**El precio es una regla del carril, no del Core.** El Core mide el costo del proveedor por llamada y nada más; el carril aplica su regla como configuración. Greengrass cobra al costo, más la comisión que cubre el costo de vender. Con BYOM, el proveedor del cliente le factura directamente al cliente y nada se traslada. La cero comisión de la plataforma sobre las donaciones sigue en pie; una comisión porcentual tiene que decir sobre qué base, y una base que incluyera el volumen de donaciones revertiría esa decisión y tendría que decirlo.
+**El precio es configuración del producto, no una regla del Core.** El Core mide el costo del proveedor por llamada y nada más; la regla de precio se aplica encima, como configuración. Greengrass cobra al costo, más la comisión que cubre el costo de vender. Con BYOM, el proveedor del cliente le factura directamente al cliente y nada se traslada. La cero comisión de la plataforma sobre las donaciones sigue en pie; una comisión porcentual tiene que decir sobre qué base, y una base que incluyera el volumen de donaciones revertiría esa decisión y tendría que decirlo.
 
 **Abierto, y no se puede dar por sentado en ninguna cotización, contrato o implementación:** qué incluye el «costo» (solo los cargos de los proveedores, o también una parte del alojamiento y de construir y operar el Core y los módulos); cómo se calcula la comisión (un monto fijo o un porcentaje, y de qué); si el plan gratuito sobrevive, y si incluye alguna asignación medida.
 
@@ -468,43 +467,42 @@ Las capacidades que llevan los demás módulos —trabajo de campo con corte de 
 
 Agrupadas según dónde caería la respuesta. Ninguna lleva aquí una recomendación, ni siquiera donde una ADR la ofrece.
 
-**Producto y carriles**
-1. Un nombre para el Core, y dónde vive su especificación.
-2. El padrón electoral como módulo de Greengrass fuera del Core (la ADR-022 lo recomienda; no está decidido).
-3. Qué pasa con los datos de un módulo desactivado.
-4. El acceso de los operadores, incluido el de Onda Corta, y qué se les dice a los clientes sobre quién opera la infraestructura compartida.
-5. El canal de chat por defecto.
-6. Manejo de crisis y Encuestas y sondeos: nombrados en el catálogo, especificados en ninguna parte.
+**Producto**
+1. El padrón electoral como módulo de Greengrass fuera del Core (la ADR-022 lo recomienda; no está decidido).
+2. Qué pasa con los datos de un módulo desactivado.
+3. El acceso de los operadores, incluido el de Onda Corta, y qué se les dice a los clientes sobre quién opera la infraestructura compartida.
+4. El canal de chat por defecto.
+5. Manejo de crisis y Encuestas y sondeos: nombrados en el catálogo, especificados en ninguna parte.
 
 **Precios**
-7. Qué incluye el «costo»; cómo se calcula la comisión; si el plan gratuito sobrevive y con qué asignación.
+6. Qué incluye el «costo»; cómo se calcula la comisión; si el plan gratuito sobrevive y con qué asignación.
 
 **Coaching**
-8. Quién puede escribir un coach: solo el Administrador de la organización, el personal, los líderes de equipo o una alianza para sus miembros sobre el bus. Es también una pregunta de seguridad, porque las instrucciones escritas se confían por designación.
-9. Quién escribe y mantiene el conocimiento sobre organización del que se nutren los coaches, y en qué idiomas.
-10. Quién paga cuando un voluntario habla con un coach; qué incluye el plan por defecto.
+7. Quién puede escribir un coach: solo el Administrador de la organización, el personal, los líderes de equipo o una alianza para sus miembros sobre el bus. Es también una pregunta de seguridad, porque las instrucciones escritas se confían por designación.
+8. Quién escribe y mantiene el conocimiento sobre organización del que se nutren los coaches, y en qué idiomas.
+9. Quién paga cuando un voluntario habla con un coach; qué incluye el plan por defecto.
 
 **Identidad y el bus**
-11. El registro propio de un donante entre organizaciones; la portabilidad de la cuenta cuando una organización cierra; una baja del intercambio a nivel de persona que obligue a todas las organizaciones.
-12. Cruzar personas entre instancias más allá del índice ciego de supresión.
-13. `Verificar:` la exportación e importación de flujos de NATS entre cuentas, nodos hoja, clústeres y nubes.
-14. La prueba técnica de comprobación (CSV de ida y vuelta del MVC, después supresión entre dos instancias), sin fecha.
+10. El registro propio de un donante entre organizaciones; la portabilidad de la cuenta cuando una organización cierra; una baja del intercambio a nivel de persona que obligue a todas las organizaciones.
+11. Cruzar personas entre instancias más allá del índice ciego de supresión.
+12. `Verificar:` la exportación e importación de flujos de NATS entre cuentas, nodos hoja, clústeres y nubes.
+13. La prueba técnica de comprobación (CSV de ida y vuelta del MVC, después supresión entre dos instancias), sin fecha.
 
 **Conectores**
-15. Parsons como capa de conectores; `Verificar:` su conector de NationBuilder y qué cubre, su licencia, los límites de la API de NationBuilder y sus webhooks.
-16. Si la sincronización de salida de la Fase A entra al piloto.
+14. Parsons como capa de conectores; `Verificar:` su conector de NationBuilder y qué cubre, su licencia, los límites de la API de NationBuilder y sus webhooks.
+15. Si la sincronización de salida de la Fase A entra al piloto.
 
 **Contenido**
-17. Aprobar desde WhatsApp sin ningún agente de por medio.
+16. Aprobar desde WhatsApp sin ningún agente de por medio.
 
 **Artefactos pendientes**
-18. La pantalla de ajustes de proveedores; la faceta de canal del visor de auditoría; sus entradas en el inventario de pantallas y en los wireframes; reclasificar por superficie todos los wireframes.
-19. Una revisión de conciliación de los documentos que todavía dan por sentada una identidad de plataforma compartida.
-20. El framework del backend.
+17. La pantalla de ajustes de proveedores; la faceta de canal del visor de auditoría; sus entradas en el inventario de pantallas y en los wireframes; reclasificar por superficie todos los wireframes.
+18. Una revisión de conciliación de los documentos que todavía dan por sentada una identidad de plataforma compartida.
+19. El framework del backend.
 
 **Seguridad y legal**
-21. El calendario de conservación del nivel Moderado de metadatos; la vista señuelo bajo coacción; el plan completo de respuesta a incidentes; los precios por nivel y cualquier nivel mínimo obligatorio.
-22. Para el asesor legal: constitución y estructura corporativa, FCRA, inscripción ante el TSE, la defensa jurídica de BYOK, la responsabilidad de la plataforma por el contenido, las obligaciones del DPO, la legalidad del warrant canary, la legalidad del cifrado de extremo a extremo, seguros; los campos de los informes de la CEE.
+20. El calendario de conservación del nivel Moderado de metadatos; la vista señuelo bajo coacción; el plan completo de respuesta a incidentes; los precios por nivel y cualquier nivel mínimo obligatorio.
+21. Para el asesor legal: constitución y estructura corporativa, FCRA, inscripción ante el TSE, la defensa jurídica de BYOK, la responsabilidad de la plataforma por el contenido, las obligaciones del DPO, la legalidad del warrant canary, la legalidad del cifrado de extremo a extremo, seguros; los campos de los informes de la CEE.
 
 **Las especificaciones de dominio** llevan sus propias listas abiertas (seguimiento de las papeletas, encuestas a boca de urna, llamadas de voz y video, pauta pagada en redes sociales, servicios de recortes, la base jurídica de la investigación de la oposición, y otras); no se repiten aquí.
 
@@ -517,9 +515,9 @@ El corpus marca las contradicciones en vez de arreglarlas en silencio. Estas son
 | Tema | Una lectura | La otra | Este documento |
 |---|---|---|---|
 | Canal de chat por defecto | ADR-023 § Costo y canal: «Decidido 2026-11-26»: dentro de la app primero, Telegram o Signal por cliente, WhatsApp nunca se da por sentado | CLAUDE.md lo lista Abierto, no se resuelve | Abierto, siguiendo el registro de fase vinculante |
-| Lecturas del Administrador de la plataforma | security.md: acceso de lectura silencioso y registrado para dar soporte | ADR-017: ninguna vía de lectura a los datos contratados, sin excepción de soporte; ADR-022: operadores por carril, abierto | Se reporta como Abierto en § 11, con la regla del contrato en pie donde aplique |
+| Lecturas del Administrador de la plataforma | security.md: acceso de lectura silencioso y registrado para dar soporte | ADR-017: ninguna vía de lectura a los datos contratados, sin excepción de soporte; ADR-022: acceso del operador abierto | Se reporta como Abierto en § 11, con la regla del contrato en pie donde aplique |
 | Organización (*tenant*) frente a cliente | La ADR-018 y harness.md dicen *tenant* | La ADR-022 y la ADR-026 dicen cliente, y la ADR-022 declara equivalentes los dos | Cliente e instancia; *tenant* solo en los nombres del esquema |
-| Quién es «GreenGrass» | Las ADR anteriores: el operador y la plataforma entera | ADR-022: el producto; el Core no tiene nombre | «La plataforma» para la capa compartida y su operador; «el proyecto mismo» donde una ADR dice «GreenGrass construye» |
+| Quién es «GreenGrass» | Las ADR anteriores: el operador y la plataforma entera | ADR-022: el producto | «La plataforma» para la capa compartida y su operador; «el proyecto mismo» donde una ADR dice «GreenGrass construye» |
 | Constructores de imagen y video | El encabezado de la ADR-020 y § Constructores: aceptados | Tres pasajes del cuerpo de la ADR-020 todavía dicen propuestos y condicionados | Aceptados, según el encabezado y el registro de la revisión de la ADR-018 |
 | Coach acotado | Tabla de situación de la ADR-028: decidido | ADR-028 § El coach acotado abre con «Propuesto» | Decidido, según la tabla de situación y CLAUDE.md |
 | Capa de contexto frente a fuentes designadas | harness.md: la capa de contexto es una fuente designada entre varias | ADR-028: la capa deja fuera los datos geográficos y el CRM; coaching.md la trata como todo aquello en lo que se apoya un coach | § 3.2 lista la capa de contexto entre las fuentes designadas; § 3.8 la describe por separado |
@@ -528,7 +526,6 @@ El corpus marca las contradicciones en vez de arreglarlas en silencio. Estas son
 | Dónde vive la supresión mutua | mvp.md: «el primer servicio central de la plataforma» | ADR-024: Entrega del Core, no una entrada del catálogo | Entrega del Core |
 | Conservación de la auditoría | La ADR-004 y compliance.md: 10 años uniformes | ADR-016 §4 y system.md: escalonada, metadatos de auditoría indefinidos | Escalonada, según la decisión posterior |
 | Fusión automática | ADR-004: sin fusión automática | ADR-016 §83: de 95 % en adelante se fusiona automáticamente, con reversión | La regla de tres niveles |
-| El «punto de decisión de la IA» como política de carril | La ADR-022 lo lista entre las políticas que fija el carril | La postura abarca todo el Core después de la revisión | No se lista como configuración de carril |
 | La cifra de 70 a 80 % | ADR-023 § Contexto: del trabajo diario del equipo | ADR-023 § Tres superficies: del trabajo del equipo y de la candidatura, no de campo | Se enuncia sin el número |
 | El candidato como compuerta | Filosofía de press.md: nada sale al público sin que el candidato lo sepa | ADR-021: un Aprobador puede ser final; existe una excepción de emergencia | El mecanismo de la ADR-021 |
 | Funcionalidades de IA anteriores | workflows.md, support.md, geography.md y gotv.md especifican redacción con IA, el concierge, traducción y sugerencias de reasignación sin nombrar el enrutador | ADR-018: toda llamada a un modelo pasa por el enrutador | Rige la regla del enrutador; las cinco funcionalidades quedan como configuraciones acotadas |
