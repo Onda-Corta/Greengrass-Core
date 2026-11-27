@@ -17,7 +17,7 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'docs');
 const ASSETS_SRC = path.join(ROOT, 'site-assets');
 
-const SITE_TITLE = 'Greengrass';   // proper noun - never translated
+const SITE_TITLE = 'Greengrass Core';   // proper noun - never translated
 
 // ---------------------------------------------------------------------------
 // Languages. English sources live at the repo root; every other language

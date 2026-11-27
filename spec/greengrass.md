@@ -1,4 +1,4 @@
-# Greengrass: Specification v2
+# Greengrass Core
 
 **Status:** Draft, 2026-11-27.
 **What this is:** A standalone description of the product as the corpus specifies it today. It replaces no document and decides nothing. Every statement here traces to a spec or an ADR of the [Greengrass corpus](https://onda-corta.github.io/Greengrass/), where the history and the reasoning live. History, rationale and superseded designs are left out on purpose. Where the corpus contradicts itself, [§ 22](#22-where-the-sources-disagree) names both sides and this document takes neither.

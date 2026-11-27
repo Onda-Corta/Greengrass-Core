@@ -1,4 +1,4 @@
-# Greengrass: Especificación v2
+# Greengrass Core
 
 **Estado:** Borrador, 2026-11-27.
 **Qué es este documento:** Una descripción autónoma del producto tal como el corpus lo especifica hoy. No reemplaza ningún documento y no decide nada. Cada afirmación de aquí se remonta a una especificación o a una ADR del [corpus de Greengrass](https://onda-corta.github.io/Greengrass/), donde viven la historia y el razonamiento. La historia, los fundamentos y los diseños que quedaron sin efecto se dejan fuera a propósito. Donde el corpus se contradice, el [§ 22](#22-dónde-discrepan-las-fuentes) nombra los dos lados y este documento no toma ninguno.
