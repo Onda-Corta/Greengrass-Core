@@ -1,0 +1,15 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*.swo
+*~
+
+# Claude Code local state
+.claude/projects/
+.claude/settings.local.json
+
+# Node / docs site build (docs/ is committed intentionally)
+node_modules/
