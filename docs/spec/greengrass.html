@@ -48,33 +48,6 @@
 <hr>
 <h2 id="1-the-product" tabindex="-1"><a class="heading-anchor" href="#1-the-product" aria-hidden="true">#</a> 1. The product</h2>
 <p><strong>Decided.</strong> Greengrass is a product for political organizations — community movements, unions, political parties and alliances of parties — built on shared infrastructure: a headless Core that every deployment has, plus a catalogue of modules that each client switches on individually. Each client runs its own instance, with its own database, application, keys, identity service and accounts.</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Greengrass</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Run by</td>
-<td><a href="http://Blimp.io" target="_blank" rel="noopener noreferrer">Blimp.io</a> and Onda Corta</td>
-</tr>
-<tr>
-<td>For</td>
-<td>Community movements, unions, political parties, alliances of parties</td>
-</tr>
-<tr>
-<td>First clients</td>
-<td>PIP, MVC, the Alianza de País</td>
-</tr>
-<tr>
-<td>Price</td>
-<td>Cost, plus a commission that covers the cost of selling</td>
-</tr>
-</tbody>
-</table>
-<p>Greengrass is a <strong>lane</strong> on the Core: configuration over one codebase, never a fork — brand, vocabulary, which modules the catalogue shows, price rules, policy defaults. The Core itself is lane-neutral, nothing electoral lives in it, and it has no name of its own yet; &quot;Greengrass&quot; names the product, not the infrastructure.</p>
 <p><strong>The Core is a per-tenant agent harness, and the chat is its primary interface.</strong> Every instance carries one harness. It acts only as a person's hands, inside that person's own permissions, and every write it makes is confirmed by that person at the moment it happens. Every model call in the product passes through the instance's own model router, under a provider policy the client sets — including a model the client hosts itself. <a href="#3-the-agent-harness">§ 3</a> specifies this. It is the single most consequential decision in the corpus and it binds the whole Core.</p>
 <p><strong>Target markets.</strong> Puerto Rico first (Spanish and English), then pilots in Brazil (Portuguese), Thailand (Thai), India (Hindi, English and regional languages) and Lebanon (Arabic, French, English; right-to-left). Every first client is Puerto Rican.</p>
 <p><strong>The demonstrations.</strong> Two things exist today as working demonstrations, and neither is specified capability. The first is the pre-MVP pitch: a campaign assistant on Telegram drafts the day's posts and a real candidate approves each one from their phone. Its code lives in a separate private repository; it holds no voter, donor or member records and publishes nothing. Its assistant is what the corpus calls the Campaign Agent: the chat with the content modules enabled, a persona and a module set, not a module. The second is the <strong>Media Monitor</strong>, the same kind of thing: a working demonstration, not specified capability. It monitors broadcast media in Puerto Rico — radio and TV streams and weekly podcasts — captures them on a schedule, transcribes them locally with Whisper, publishes a machine-readable corpus, and summarizes each programme and the day with a language model, chosen in configuration and switchable at runtime. On top of the neutral summary it applies lenses, one per client's reading of the day, the Alianza's first, and it catalogues every commercial message in the transcripts by ad and advertiser. Readers see a Spanish-language page; the corpus is behind a token-gated API. Its code lives in a second private repository, <code>Onda-Corta/monitor</code>. What the corpus specifies as monitoring is the Capture service and the three modules on it (<a href="#6-modules">§ 6</a>, <a href="#13-central-services-and-builders">§ 13</a>), and that build stays gated on the Iteration 0 corpus probe; the demonstration is the standing proof that the capture and transcription part works for one country.</p>

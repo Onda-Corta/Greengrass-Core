@@ -48,33 +48,6 @@
 <hr>
 <h2 id="1-el-producto" tabindex="-1"><a class="heading-anchor" href="#1-el-producto" aria-hidden="true">#</a> 1. El producto</h2>
 <p><strong>Decidido.</strong> Greengrass es un producto para organizaciones políticas —movimientos comunitarios, sindicatos, partidos políticos y alianzas de partidos— construido sobre una infraestructura compartida: un producto central (Core) headless (sin interfaz propia: todo es primero una operación de la API) que toda instalación tiene, más un catálogo de módulos que cada cliente activa uno por uno. Cada cliente corre su propia instancia, con su propia base de datos, su aplicación, sus llaves, su servicio de identidad y sus cuentas.</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Greengrass</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Manejado por</td>
-<td><a href="http://Blimp.io" target="_blank" rel="noopener noreferrer">Blimp.io</a> y Onda Corta</td>
-</tr>
-<tr>
-<td>Para</td>
-<td>Movimientos comunitarios, sindicatos, partidos políticos, alianzas de partidos</td>
-</tr>
-<tr>
-<td>Primeros clientes</td>
-<td>PIP, MVC, la Alianza de País</td>
-</tr>
-<tr>
-<td>Precio</td>
-<td>Al costo, más una comisión que cubre el costo de vender</td>
-</tr>
-</tbody>
-</table>
-<p>Greengrass es un <strong>carril</strong> sobre el Core: configuración sobre una sola base de código, nunca una bifurcación —marca, vocabulario, qué módulos muestra el catálogo, reglas de precio, políticas por defecto. El Core en sí es neutral respecto al carril, nada electoral vive en él, y todavía no tiene nombre propio; «Greengrass» nombra el producto, no la infraestructura.</p>
 <p><strong>El Core es un arnés de agentes por cliente, y el chat es su interfaz principal.</strong> Cada instancia lleva un arnés. Actúa solo como las manos de una persona, dentro de los permisos propios de esa persona, y cada escritura que hace la confirma esa persona en el momento en que ocurre. Cada llamada a un modelo en el producto pasa por el enrutador de modelos de la propia instancia, bajo una política de proveedores que fija el cliente —incluido un modelo que el cliente aloja por su cuenta. El <a href="#3-el-arn%C3%A9s-de-agentes">§ 3</a> lo especifica. Es la decisión de mayores consecuencias en todo el corpus y vincula al Core entero.</p>
 <p><strong>Mercados objetivo.</strong> Puerto Rico primero (español e inglés), después pilotos en Brasil (portugués), Tailandia (tailandés), India (hindi, inglés e idiomas regionales) y Líbano (árabe, francés, inglés; escritura de derecha a izquierda). Todos los primeros clientes son puertorriqueños.</p>
 <p><strong>Las demostraciones.</strong> Hoy existen dos cosas como demostraciones que funcionan, y ninguna de las dos es capacidad especificada. La primera es la presentación pre-MVP: un asistente de campaña en Telegram redacta las piezas del día y una candidata o un candidato real aprueba cada una desde su celular. Su código vive en un repositorio privado aparte; no guarda registros de votantes, donantes ni miembros y no publica nada. Su asistente es lo que el corpus llama el Agente de Campaña: el chat con los módulos de contenido activados, una persona y un conjunto de módulos, no un módulo. La segunda es el <strong>Monitor de medios</strong>, algo del mismo tipo: una demostración que funciona, no capacidad especificada. Monitorea los medios de difusión de Puerto Rico —transmisiones de radio y TV y pódcasts semanales—, los captura según una programación, los transcribe localmente con Whisper, publica un corpus legible por máquina y resume cada programa y el día con un modelo de lenguaje, elegido en la configuración y que se puede cambiar en tiempo de ejecución. Sobre el resumen neutral aplica lentes, una por la lectura del día de cada cliente, la de la Alianza primero, y cataloga cada mensaje comercial de las transcripciones por anuncio y anunciante. Quien lo lee ve una página en español; el corpus está detrás de una API protegida con token. Su código vive en un segundo repositorio privado, <code>Onda-Corta/monitor</code>. Lo que el corpus especifica como monitoreo es el servicio de captura y los tres módulos que se apoyan en él (<a href="#6-m%C3%B3dulos">§ 6</a>, <a href="#13-servicios-centrales-y-constructores">§ 13</a>), y esa construcción sigue condicionada al sondeo de corpus de la Iteración 0; la demostración es la prueba permanente de que la parte de captura y transcripción funciona para un país.</p>

@@ -11,21 +11,11 @@
 
 **Decidido.** Greengrass es un producto para organizaciones políticas —movimientos comunitarios, sindicatos, partidos políticos y alianzas de partidos— construido sobre una infraestructura compartida: un producto central (Core) headless (sin interfaz propia: todo es primero una operación de la API) que toda instalación tiene, más un catálogo de módulos que cada cliente activa uno por uno. Cada cliente corre su propia instancia, con su propia base de datos, su aplicación, sus llaves, su servicio de identidad y sus cuentas.
 
-| | Greengrass |
-|---|---|
-| Manejado por | Blimp.io y Onda Corta |
-| Para | Movimientos comunitarios, sindicatos, partidos políticos, alianzas de partidos |
-| Primeros clientes | PIP, MVC, la Alianza de País |
-| Precio | Al costo, más una comisión que cubre el costo de vender |
-
-Greengrass es un **carril** sobre el Core: configuración sobre una sola base de código, nunca una bifurcación —marca, vocabulario, qué módulos muestra el catálogo, reglas de precio, políticas por defecto. El Core en sí es neutral respecto al carril, nada electoral vive en él, y todavía no tiene nombre propio; «Greengrass» nombra el producto, no la infraestructura.
-
 **El Core es un arnés de agentes por cliente, y el chat es su interfaz principal.** Cada instancia lleva un arnés. Actúa solo como las manos de una persona, dentro de los permisos propios de esa persona, y cada escritura que hace la confirma esa persona en el momento en que ocurre. Cada llamada a un modelo en el producto pasa por el enrutador de modelos de la propia instancia, bajo una política de proveedores que fija el cliente —incluido un modelo que el cliente aloja por su cuenta. El [§ 3](#3-el-arnés-de-agentes) lo especifica. Es la decisión de mayores consecuencias en todo el corpus y vincula al Core entero.
 
 **Mercados objetivo.** Puerto Rico primero (español e inglés), después pilotos en Brasil (portugués), Tailandia (tailandés), India (hindi, inglés e idiomas regionales) y Líbano (árabe, francés, inglés; escritura de derecha a izquierda). Todos los primeros clientes son puertorriqueños.
 
 **Las demostraciones.** Hoy existen dos cosas como demostraciones que funcionan, y ninguna de las dos es capacidad especificada. La primera es la presentación pre-MVP: un asistente de campaña en Telegram redacta las piezas del día y una candidata o un candidato real aprueba cada una desde su celular. Su código vive en un repositorio privado aparte; no guarda registros de votantes, donantes ni miembros y no publica nada. Su asistente es lo que el corpus llama el Agente de Campaña: el chat con los módulos de contenido activados, una persona y un conjunto de módulos, no un módulo. La segunda es el **Monitor de medios**, algo del mismo tipo: una demostración que funciona, no capacidad especificada. Monitorea los medios de difusión de Puerto Rico —transmisiones de radio y TV y pódcasts semanales—, los captura según una programación, los transcribe localmente con Whisper, publica un corpus legible por máquina y resume cada programa y el día con un modelo de lenguaje, elegido en la configuración y que se puede cambiar en tiempo de ejecución. Sobre el resumen neutral aplica lentes, una por la lectura del día de cada cliente, la de la Alianza primero, y cataloga cada mensaje comercial de las transcripciones por anuncio y anunciante. Quien lo lee ve una página en español; el corpus está detrás de una API protegida con token. Su código vive en un segundo repositorio privado, `Onda-Corta/monitor`. Lo que el corpus especifica como monitoreo es el servicio de captura y los tres módulos que se apoyan en él ([§ 6](#6-módulos), [§ 13](#13-servicios-centrales-y-constructores)), y esa construcción sigue condicionada al sondeo de corpus de la Iteración 0; la demostración es la prueba permanente de que la parte de captura y transcripción funciona para un país.
-
 
 ---
 
@@ -55,7 +45,6 @@ El vocabulario está *Propuesto* en la ADR-022, salvo donde aquello que un térm
 | **Flujo de eventos** | El flujo por instancia de eventos de dominio y de uso; la columna vertebral de integración. |
 | **El bus** | Exportaciones filtradas por contrato del flujo de una instancia hacia las instancias con las que tiene contratos. |
 | **Derecho de uso** | Un registro por cliente y por servicio central, creado cuando un OA lo activa; lleva una credencial acotada y un tope de gasto. |
-
 
 ---
 
@@ -125,7 +114,6 @@ Ningún paso del arnés está en un camino que tenga que funcionar sin conexión
 
 **Permitido bajo la postura, todavía sin especificar.** Cada una de estas cosas necesita su propia especificación antes de salir, y ninguna se describe aquí como capacidad: los resúmenes del día (una programación que una persona fijó, sobre fuentes designadas y el alcance de la persona suscriptora); las acciones recomendadas; actuar desde un coach (*Añadir tarea*, *Contactar*, como escrituras declaradas con una tarjeta); las lecturas de registros (operaciones de lectura declaradas dentro del alcance de la persona); los coaches en Telegram o Signal.
 
-
 ---
 
 ## 4. El Core
@@ -147,7 +135,6 @@ Toda instancia recibe todo esto, siempre, sin importar qué módulos active el c
 
 El CRM está en el Core porque un solo registro por persona, el consentimiento y la deduplicación sostienen casi todos los módulos, y mantenerlos en un solo lugar es lo que hace que la baja de una persona valga en todas partes dentro de una instancia. Un módulo que no usa el CRM corre igual, con el CRM vacío. Dos primitivas de la inteligencia de comunicaciones están *Propuestas* como Core: el grafo de actores (medios, propiedad, periodistas, analistas) como entidades y relaciones del CRM, y el libro de afirmaciones (afirmación, fuentes, estado de verificación, respuesta aprobada) como una pieza de contenido. El expediente compartimentado sigue siendo propio de un módulo. Nada electoral vive en el Core; la ubicación del padrón electoral está **Abierta** ([§ 6](#6-módulos)).
 
-
 ---
 
 ## 5. Superficies
@@ -161,7 +148,6 @@ El CRM está en el Core porque un solo registro por persona, el consentimiento y
 | **La app de campo** | Trabajo de campo, inscripción de votantes, registro de entrada a eventos, resultados de observadores electorales. La superficie sin conexión. |
 
 **Abierto:** el canal de chat por defecto —dentro de la app, Telegram, Signal, o decidido por cliente. Los términos comerciales de WhatsApp excluyen a los partidos políticos, así que nunca se da por sentado. Ver el [§ 22](#22-dónde-discrepan-las-fuentes) para las dos lecturas que hay en el corpus. También se debe: reclasificar por superficie cada pantalla con wireframe.
-
 
 ---
 
@@ -207,7 +193,6 @@ Los módulos propios vienen en la imagen de despliegue y se activan por derecho 
 
 No son módulos: el Agente de Campaña (una persona más un conjunto de módulos) y los conectores.
 
-
 ---
 
 ## 7. Entre organizaciones
@@ -224,7 +209,6 @@ No son módulos: el Agente de Campaña (una persona más un conjunto de módulos
 
 **`alliance_pays`.** Una afiliación lleva `billing_mode`: `member_pays` (por defecto) o `alliance_pays`, en el que la alianza paga los costos medidos de sus miembros. Los resultados aterrizan en la instancia del miembro bajo las llaves del miembro; quien paga ve servicio, unidades y costo, nunca contenido. Se fija en la puesta en marcha y se muestra en cada solicitud de afiliación; cambiarlo en una afiliación activa requiere a los dos Administradores de la organización.
 
-
 ---
 
 ## 8. Identidad
@@ -232,7 +216,6 @@ No son módulos: el Agente de Campaña (una persona más un conjunto de módulos
 **Decidido.** Cada instancia corre su propio servicio de identidad —almacén de credenciales, gestor de sesiones, servicio de recuperación— y guarda sus propias cuentas. Una cuenta (credenciales, nombre, datos de contacto, idioma preferido) existe en una sola instancia. Una persona que trabaja en dos organizaciones tiene dos cuentas, sin selector de organización y sin inicio de sesión único; el SSO, si alguna vez se agrega, es una confianza opcional entre instancias, nunca un servicio compartido. El consentimiento y las preferencias de comunicación viven en el CRM del Core de cada instancia; una baja vale en toda su instancia y llega a otra organización solo bajo un contrato, por el bus. Los datos de identidad viven con los datos del cliente, en el mismo país, el mismo nivel y las mismas llaves. La recuperación de un Administrador de la organización que perdió el acceso es un procedimiento del operador de cada instancia: verificación por el canal de registro, un período de espera de 72 horas, notificación a todos los contactos de la organización.
 
 Tres cosas que daba la identidad compartida anterior no tienen ahora reemplazo y están **Abiertas**: el registro del propio donante entre organizaciones; la portabilidad de la cuenta cuando una organización cierra; una sola baja del intercambio a nivel de la persona que obligue a todas las organizaciones a la vez.
-
 
 ---
 
@@ -290,7 +273,6 @@ Las tres clases del enrutador —pública, personal, compartimentada— y adónd
 
 Una solicitud de eliminación purga el contenido operativo y conserva el esqueleto de metadatos; una retención por cumplimiento bloquea la purga hasta que pase el mínimo legal. Los expedientes de la investigación de la oposición expiran al final del ciclo electoral.
 
-
 ---
 
 ## 10. Sin conexión y sincronización
@@ -300,7 +282,6 @@ Una solicitud de eliminación purga el contenido operativo y conserva el esquele
 El modelo es event sourcing (el estado se deriva de un registro inmutable de eventos): cada modificación es un evento inmutable (quién, qué, cuándo, desde qué dispositivo); el estado es una vista materializada; los eventos se reproducen en el servidor en orden y con idempotencia; el registro de eventos es el registro de auditoría. En el dispositivo: SQLite con SQLCipher, con la llave derivada del token de sesión de campo y destruida al terminar la sesión o al revocarla. Al dispositivo van solo datos operativos —nombre, dirección, edad, resultado del contacto anterior, guion—, nunca notas, puntajes, donaciones, identificaciones ni historial de comunicaciones. Una lista de recorrido tiene de 50 a 200 direcciones; las teselas de mapa se precargan para el territorio más un margen de 500 m.
 
 El protocolo: descarga antes del turno (lista de recorrido, guion, lista del equipo, punto de control) → cola local durante el turno, que empuja y trae cambios cuando hay conexión → sincronización final al terminar el turno, evento de turno, borrado. Las listas de recorrido se actualizan por push del servidor a los dispositivos conectados (los votantes que ya votaron salen de la lista), con deslizar para actualizar como alternativa de reserva. Cinco estados de conectividad —Conectado, Desactualizado, Sincronizando, Sin conexión, Error—, con la marca de tiempo de la sincronización siempre visible en modo de campo, en ámbar después de 12 minutos sin conexión, y niveles de desactualización de los registros a una hora, un día y una semana. La sincronización es consciente de la batería. Los duplicados de registro de entrada sin conexión se resuelven a favor de la marca de tiempo más temprana, y el duplicado queda registrado. En el bus, los consumidores duraderos permiten que una instancia que estuvo sin conexión se ponga al día.
-
 
 ---
 
@@ -335,7 +316,6 @@ La protección de metadatos es un eje aparte: Moderada por defecto (registros de
 
 **El acceso del operador** está **Abierto**. La especificación de seguridad decidió un acceso de lectura silencioso y registrado a los datos del cliente para el soporte y la depuración del equipo de la plataforma. La decisión del contrato de intercambio prevalece sobre eso para cualquier dato contratado o compartimentado, donde la plataforma no tiene ninguna vía de lectura. La ADR-022 propone que los operadores queden acotados al carril que operan, y deja sin decidir el acceso de Onda Corta y qué se les dice a los clientes sobre quién opera la infraestructura compartida. Hasta que eso se resuelva, la regla de ninguna vía de lectura rige dondequiera que exista un contrato, y el resto queda como está escrito.
 
-
 ---
 
 ## 12. Cumplimiento
@@ -359,7 +339,6 @@ La protección de metadatos es un eje aparte: Moderada por defecto (registros de
 
 Por mercado, las decisiones vinculantes son: **Puerto Rico** — los regímenes de la FEC y de la CEE, la prohibición a los nacionales extranjeros, el desglose por encima de $200 con empleador y ocupación, la TCPA y el CAN-SPAM, el aviso de brecha de la Ley 111-2005; **Brasil** — gestión de canales según las reglas del TSE, que las aplica (límites de volumen, restricciones de contenido, sin envíos masivos por WhatsApp) solo durante el período de campaña configurado, la LGPD con la opinión política como dato sensible, reportes en tiempo real a DivulgaCandContas, sin donaciones corporativas, PIX; **Tailandia** — advertencias visibles de lesa majestad (un delito penal grave en Tailandia) con el cliente como responsable y sin filtrado automático, la PDPA, y BYOK más el nivel agresivo de metadatos porque el Computer Crime Act puede exigir las llaves por vía legal, PromptPay; **India** — posicionamiento como proveedor de tecnología bajo la FCRA, que requiere una opinión legal india formal antes de cualquier piloto, la DPDPA, aplicación del Model Code of Conduct en el período de campaña, datos localizados en India, BYOK frente a las exigencias de descifrado de la sección 69 del IT Act, UPI; **Líbano** — el GDPR como línea base contractual, los topes de gasto y la declaración a los 60 días de la elección de la Ley 44/2017, efectivo y OMT, y la opción autoalojada y el nivel agresivo como esenciales.
 
-
 ---
 
 ## 13. Servicios centrales y constructores
@@ -377,13 +356,11 @@ Por mercado, las decisiones vinculantes son: **Puerto Rico** — los regímenes 
 
 Costos medidos: transcripción por minuto, cargos por mensaje de las pasarelas, inferencia y generación. El correo autoalojado tiene costo fijo. Disponibilidad por nivel: Estándar y Reforzado tienen todo; Máximo tiene los servicios que cruzan el perímetro solo con una aceptación explícita; Autoalojado los tiene desactivados por defecto.
 
-
 ---
 
 ## 14. El flujo de contenido
 
 **Decidido.** Cada pieza de contenido —publicación, comunicado, aviso a medios, declaración, correo— pasa por `pendiente → borrador → en revisión → cambios pedidos → aprobado → publicado`. Un pedido de cambios devuelve la pieza y exige un comentario; abre una ronda, y el recurso de cada ronda se guarda como una versión y se muestra junto a la anterior con las diferencias marcadas. Dos plantillas de personal por defecto: un **Editor** revisa, pide cambios y puede escalar a un Aprobador sin pasar la pieza a aprobación; un **Aprobador** da la aprobación final, o pide cambios o rechaza. Donde la organización así lo disponga, el candidato es el aprobador final. La aprobación en bloque funciona como para las publicaciones programadas. La aprobación es obligatoria por defecto; un Administrador de la organización puede relajarla, y existe una excepción de emergencia, que queda registrada. Publicar es la acción de una persona o la programación de una persona; una versión nueva anula una aprobación anterior, y una pieza sin aprobar a su hora no sale. Los borradores del constructor entran como cualquier otra pieza. Los recursos versionados son el núcleo de una biblioteca compartida de contenidos y están en la primera construcción. **Abierto:** si una persona puede aprobar desde WhatsApp sin ningún agente de por medio.
-
 
 ---
 
@@ -395,7 +372,6 @@ Costos medidos: transcripción por minuto, cargos por mensaje de las pasarelas, 
 
 **Abierto:** Parsons como capa de conectores, a la espera de tres comprobaciones: `Verificar:` que Parsons tiene un conector de NationBuilder y qué cubre (solo personas, o también donaciones y eventos); `Verificar:` la licencia de Parsons; `Verificar:` los límites de solicitudes de la API de NationBuilder y qué cubren sus webhooks. El alcance de Parsons se centra en Estados Unidos, y los otros cuatro mercados necesitarían conectores que no tiene. También abierto: si la mitad de salida de la Fase A entra al piloto de solo ingesta, y una prueba técnica de comprobación sin fecha (una ida y vuelta real con una exportación del MVC, y después la supresión mutua entre dos instancias sobre el bus).
 
-
 ---
 
 ## 16. Comercio y precios
@@ -405,7 +381,6 @@ Costos medidos: transcripción por minuto, cargos por mensaje de las pasarelas, 
 **El precio es una regla del carril, no del Core.** El Core mide el costo del proveedor por llamada y nada más; el carril aplica su regla como configuración. Greengrass cobra al costo, más la comisión que cubre el costo de vender. Con BYOM, el proveedor del cliente le factura directamente al cliente y nada se traslada. La cero comisión de la plataforma sobre las donaciones sigue en pie; una comisión porcentual tiene que decir sobre qué base, y una base que incluyera el volumen de donaciones revertiría esa decisión y tendría que decirlo.
 
 **Abierto, y no se puede dar por sentado en ninguna cotización, contrato o implementación:** qué incluye el «costo» (solo los cargos de los proveedores, o también una parte del alojamiento y de construir y operar el Core y los módulos); cómo se calcula la comisión (un monto fijo o un porcentaje, y de qué); si el plan gratuito sobrevive, y si incluye alguna asignación medida.
-
 
 ---
 
@@ -437,7 +412,6 @@ Un clúster de Kubernetes por país aloja las instancias de ese país más los s
 
 La **API pública** es REST, documentada, versionada, con OAuth2 y CRUD completo acotado por el rol y los ámbitos de quien llama: la misma API que usan los frontends, sin ninguna puerta trasera privada. Límites de solicitudes por instancia y por llave, que el Administrador de la organización puede ajustar, y encabezados `X-RateLimit-*`. **Webhooks** hacia endpoints que configura el cliente, para los eventos de dominio. El **centro de integraciones** le da a cada sistema externo un adaptador por instancia (autenticación, límites de solicitudes, mapeo) con registro de auditoría y estados de la integración (Conectada, Degradada, Fallida; alerta en la app, después correo tras tres fallos, después un banner para las integraciones críticas); los servicios centrales se consumen por el mismo centro. Los **pagos** pasan por una interfaz de adaptadores (crear la intención de pago, procesar, reembolsar, estado, listar, informe de cumplimiento) con Stripe a nivel global más ATH Móvil, PIX, PromptPay, UPI, OMT y efectivo; el cliente es el comerciante registrado y contrata su propio procesador; se aceptan varias monedas y se liquida en una sola, con la tasa de cambio registrada. Los adaptadores de **comunicaciones** cubren el correo autoalojado por país (SPF, DKIM y DMARC por cliente, calentamiento de IP), SMS y WhatsApp independientes del proveedor (Twilio, Vonage, proveedores locales), y la publicación, la programación y la analítica en redes sociales, con copiar y pegar como alternativa de reserva obligatoria. Los **datos electorales** siguen un esquema estándar (centros de votación, candidaturas, límites, resultados) con conectores por jurisdicción donde existan fuentes de datos y con importación por CSV en todas partes.
 
-
 ---
 
 ## 18. Requisitos no funcionales
@@ -453,7 +427,6 @@ La **API pública** es REST, documentada, versionada, con OAuth2 y CRUD completo
 | Accesibilidad | WCAG 2.1 AA; perfiles públicos renderizados en el servidor |
 | Conservación de los datos del día de elecciones | 10 años |
 | Escala | El electorado de India (más de 900 millones) se nombra como un reto de almacenamiento y rendimiento, todavía sin especificar |
-
 
 ---
 
@@ -479,7 +452,6 @@ La **API pública** es REST, documentada, versionada, con OAuth2 y CRUD completo
 
 Toda plantilla de rol salvo Simpatizante tiene un coach del rol ([§ 3.8](#38-personas-y-coaches)). El corpus registra un vacío y lo deja: no hay rol para quien dirige un grupo local estable.
 
-
 ---
 
 ## 20. El MVP
@@ -489,7 +461,6 @@ Toda plantilla de rol salvo Simpatizante tiene un coach del rol ([§ 3.8](#38-pe
 La construcción son unas doce pantallas: autenticación, una puesta en marcha recortada con BYOK, importación, el contrato de intercambio, miembros, el universo compartido, un registro de auditoría multilateral y un libro de contribuciones. Sin migración, sin app de campo, sin modo sin conexión. Se conserva del diseño completo: BYOK, el registro de auditoría inmutable, el event sourcing y el esquema general de contratos detrás de una UI angosta. Gobernanza: sin organización líder; un custodio por miembro; unanimidad para ampliar, decisión unilateral para restringir; el estancamiento es una funcionalidad; la plataforma nunca desempata; una vista compartida, nunca un maestro compartido; una salida ensayada con exportación completa. Las fases van de una etapa manual de Mago de Oz (de noviembre de 2026 a enero de 2027) a la construcción (de febrero a junio de 2027), un piloto en vivo (de julio de 2027 a enero de 2028) y una prueba de retiro (febrero de 2028), con un punto de decisión en marzo de 2028, nunca durante la campaña de 2028. Los criterios de cancelación están predefinidos. La inteligencia de comunicaciones espera a ese punto de decisión, salvo la Iteración 0, el sondeo de corpus en Brasil y en India o Líbano, que corre ahora.
 
 Las capacidades que llevan los demás módulos —trabajo de campo con corte de territorios y guiones con ramificaciones, jornadas de inscripción de votantes, jornadas de llamadas desde los teléfonos propios de los voluntarios, GOTV con puntos de concentración, llamadas de seguimiento, transporte a las urnas y observación electoral, recaudación de fondos con donaciones recurrentes, promesas de donación, cadena de custodia del efectivo y repartos entre alianzas, eventos con registro de entrada sin conexión, operaciones de prensa con comunicados, listas de medios, voceros y registro de cobertura, acciones de activismo y peticiones, mensajería interna cifrada de extremo a extremo con un centro de mando— están especificadas en las especificaciones de dominio y todas son posteriores al MVP.
-
 
 ---
 
@@ -561,5 +532,3 @@ El corpus marca las contradicciones en vez de arreglarlas en silencio. Estas son
 | La cifra de 70 a 80 % | ADR-023 § Contexto: del trabajo diario del equipo | ADR-023 § Tres superficies: del trabajo del equipo y de la candidatura, no de campo | Se enuncia sin el número |
 | El candidato como compuerta | Filosofía de press.md: nada sale al público sin que el candidato lo sepa | ADR-021: un Aprobador puede ser final; existe una excepción de emergencia | El mecanismo de la ADR-021 |
 | Funcionalidades de IA anteriores | workflows.md, support.md, geography.md y gotv.md especifican redacción con IA, el concierge, traducción y sugerencias de reasignación sin nombrar el enrutador | ADR-018: toda llamada a un modelo pasa por el enrutador | Rige la regla del enrutador; las cinco funcionalidades quedan como configuraciones acotadas |
-
-

@@ -11,21 +11,11 @@
 
 **Decided.** Greengrass is a product for political organizations — community movements, unions, political parties and alliances of parties — built on shared infrastructure: a headless Core that every deployment has, plus a catalogue of modules that each client switches on individually. Each client runs its own instance, with its own database, application, keys, identity service and accounts.
 
-| | Greengrass |
-|---|---|
-| Run by | Blimp.io and Onda Corta |
-| For | Community movements, unions, political parties, alliances of parties |
-| First clients | PIP, MVC, the Alianza de País |
-| Price | Cost, plus a commission that covers the cost of selling |
-
-Greengrass is a **lane** on the Core: configuration over one codebase, never a fork — brand, vocabulary, which modules the catalogue shows, price rules, policy defaults. The Core itself is lane-neutral, nothing electoral lives in it, and it has no name of its own yet; "Greengrass" names the product, not the infrastructure.
-
 **The Core is a per-tenant agent harness, and the chat is its primary interface.** Every instance carries one harness. It acts only as a person's hands, inside that person's own permissions, and every write it makes is confirmed by that person at the moment it happens. Every model call in the product passes through the instance's own model router, under a provider policy the client sets — including a model the client hosts itself. [§ 3](#3-the-agent-harness) specifies this. It is the single most consequential decision in the corpus and it binds the whole Core.
 
 **Target markets.** Puerto Rico first (Spanish and English), then pilots in Brazil (Portuguese), Thailand (Thai), India (Hindi, English and regional languages) and Lebanon (Arabic, French, English; right-to-left). Every first client is Puerto Rican.
 
 **The demonstrations.** Two things exist today as working demonstrations, and neither is specified capability. The first is the pre-MVP pitch: a campaign assistant on Telegram drafts the day's posts and a real candidate approves each one from their phone. Its code lives in a separate private repository; it holds no voter, donor or member records and publishes nothing. Its assistant is what the corpus calls the Campaign Agent: the chat with the content modules enabled, a persona and a module set, not a module. The second is the **Media Monitor**, the same kind of thing: a working demonstration, not specified capability. It monitors broadcast media in Puerto Rico — radio and TV streams and weekly podcasts — captures them on a schedule, transcribes them locally with Whisper, publishes a machine-readable corpus, and summarizes each programme and the day with a language model, chosen in configuration and switchable at runtime. On top of the neutral summary it applies lenses, one per client's reading of the day, the Alianza's first, and it catalogues every commercial message in the transcripts by ad and advertiser. Readers see a Spanish-language page; the corpus is behind a token-gated API. Its code lives in a second private repository, `Onda-Corta/monitor`. What the corpus specifies as monitoring is the Capture service and the three modules on it ([§ 6](#6-modules), [§ 13](#13-central-services-and-builders)), and that build stays gated on the Iteration 0 corpus probe; the demonstration is the standing proof that the capture and transcription part works for one country.
-
 
 ---
 
@@ -55,7 +45,6 @@ The vocabulary is *Proposed* in ADR-022 except where a term's referent is itself
 | **Event stream** | The per-instance stream of domain and usage events; the integration spine. |
 | **The bus** | Contract-filtered exports of one instance's stream to the instances it has contracts with. |
 | **Entitlement** | One record per client per central service, created when an Org Admin enables it; carries one scoped credential and a spend cap. |
-
 
 ---
 
@@ -125,7 +114,6 @@ No harness step sits on any offline-required path: canvassing, voter registratio
 
 **Permitted under the posture, not yet specified.** Each of these needs its own spec before it ships, and none is described here as capability: briefings (a schedule a person set, over designated sources and the subscriber's scope); recommended actions; acting from a coach (*Add task*, *Reach out*, as declared writes with a card); record reads (declared read operations within the person's scope); coaches on Telegram or Signal.
 
-
 ---
 
 ## 4. The Core
@@ -147,7 +135,6 @@ Every instance gets all of this, always, whatever modules the client enables. Th
 
 The CRM is in the Core because one person record, consent and dedup underlie nearly every module, and keeping them in one place is what makes a person's opt-out hold everywhere inside an instance. A module that does not use the CRM still runs with it empty. Two comms-intelligence primitives are *Proposed* as Core: the actor graph (outlets, ownership, journalists, analysts) as CRM entities and relationships, and the claims ledger (claim, sources, verification status, approved response) as a content item. The compartmented dossier stays module-specific. Nothing electoral lives in the Core; the voter file's placement is **Open** ([§ 6](#6-modules)).
 
-
 ---
 
 ## 5. Surfaces
@@ -161,7 +148,6 @@ The CRM is in the Core because one person record, consent and dedup underlie nea
 | **The field app** | Canvassing, voter registration, event check-in, poll-watcher results. The offline surface. |
 
 **Open:** the default chat channel — in-app, Telegram, Signal, or decided per client. WhatsApp's business terms bar political parties, so it is never assumed. See [§ 22](#22-where-the-sources-disagree) for the two readings in the corpus. Also owed: re-tagging each wireframed screen by surface.
-
 
 ---
 
@@ -207,7 +193,6 @@ First-party modules ship in the deployment image and are switched on by entitlem
 
 Not modules: the Campaign Agent (a persona plus a module set) and connectors.
 
-
 ---
 
 ## 7. Between organizations
@@ -224,7 +209,6 @@ Not modules: the Campaign Agent (a persona plus a module set) and connectors.
 
 **`alliance_pays`.** An affiliation carries `billing_mode`: `member_pays` (default) or `alliance_pays`, in which the alliance pays its members' metered costs. Results land in the member's instance under the member's keys; the payer sees service, units and cost, never content. Set at onboarding and shown on each affiliation request; changing it on a live affiliation needs both Org Admins.
 
-
 ---
 
 ## 8. Identity
@@ -232,7 +216,6 @@ Not modules: the Campaign Agent (a persona plus a module set) and connectors.
 **Decided.** Each instance runs its own identity service — credential store, session manager, recovery service — and holds its own accounts. An account (credentials, name, contact details, language preference) exists in one instance only. A person who works in two organizations has two accounts, with no tenant selector and no single sign-on; SSO, if ever added, is an opt-in trust between instances, never a shared service. Consent and communication preferences live in the Core CRM of each instance; an opt-out holds across its instance and reaches another organization only under a contract, over the bus. Identity data lives with the client's data, in the same country, tier and keys. Locked-out Org Admin recovery is a per-instance operator procedure: verification through the registration channel, a 72-hour cooling-off, notification of all organization contacts.
 
 Three things the earlier shared identity provided now have no replacement and are **Open**: a donor's own record across organizations; account portability when an organization closes; a single person-level sharing opt-out binding every organization at once.
-
 
 ---
 
@@ -290,7 +273,6 @@ The router's three classes — public, personal, compartmented — and where eac
 
 A deletion request purges operational content and keeps the metadata skeleton; a compliance hold blocks purge until the legal minimum passes. Dossiers from opposition research expire at the end of the election cycle.
 
-
 ---
 
 ## 10. Offline and sync
@@ -300,7 +282,6 @@ A deletion request purges operational content and keeps the metadata skeleton; a
 The model is event sourcing: every mutation is an immutable event (who, what, when, which device); state is a materialized view; events replay to the server in order with idempotency; the event log is the audit trail. On the device: SQLite with SQLCipher, the key derived from the field session token and destroyed at session end or revocation. Only operational data goes to a device — name, address, age, prior contact result, script — never notes, scores, donations, IDs or communication history. A walk list is 50 to 200 addresses; map tiles are pre-cached for the turf plus a 500 m buffer.
 
 The protocol: pre-shift download (walk list, script, roster, checkpoint) → local queue during the shift, pushing and pulling when connected → end-of-shift final sync, shift event, wipe. Walk lists refresh by server push to connected devices (voters who have voted drop off) with pull-to-refresh as fallback. Five connectivity states — Connected, Stale, Syncing, Offline, Error — with the sync timestamp always shown in field mode, amber after 12 minutes offline, and record staleness tiers at one hour, one day and one week. Sync is battery-aware. Offline check-in duplicates resolve to the earliest timestamp, with the duplicate logged. On the bus, durable consumers let an instance that was offline catch up.
-
 
 ---
 
@@ -335,7 +316,6 @@ Metadata protection is a separate axis: Moderate by default (detailed access log
 
 **Operator access** is **Open**. The security spec decided silent, logged read access to client data for the platform team's support and debugging. The sharing-contract decision overrides that for any contracted or compartmented data, where the platform has no read path at all. ADR-022 proposes that operators be scoped to the lane they run, and leaves Onda Corta's access, and what clients are told about who operates the shared infrastructure, undecided. Until that is settled, the no-read-path rule holds wherever a contract exists and the rest stands as written.
 
-
 ---
 
 ## 12. Compliance
@@ -359,7 +339,6 @@ Metadata protection is a separate axis: Moderate by default (detailed access log
 
 Per market, the binding decisions are: **Puerto Rico** — FEC and CEE regimes, the foreign-national ban, itemization above $200 with employer and occupation, TCPA and CAN-SPAM, Act 111-2005 breach notice; **Brazil** — TSE-aware channel management that enforces TSE rules (volume limits, content restrictions, no bulk WhatsApp) only during the configured campaign period, LGPD with political opinion as sensitive data, real-time DivulgaCandContas reporting, no corporate donations, PIX; **Thailand** — prominent lèse-majesté warnings with the client responsible and no automated filtering, PDPA, and BYOK plus the aggressive metadata tier because the Computer Crime Act can compel keys, PromptPay; **India** — technology-vendor positioning under FCRA that requires a formal Indian legal opinion before any pilot, DPDPA, Model Code of Conduct enforcement in the campaign period, data localized in India, BYOK against IT Act §69 decryption demands, UPI; **Lebanon** — GDPR as a contractual baseline, Law 44/2017 spending caps and 60-day post-election disclosure, cash and OMT, and the self-hosted option and aggressive tier as essentials.
 
-
 ---
 
 ## 13. Central services and builders
@@ -377,13 +356,11 @@ Per market, the binding decisions are: **Puerto Rico** — FEC and CEE regimes, 
 
 Metered costs: transcription per minute, gateway per-message charges, inference and generation. Self-hosted email is flat. Availability by tier: Standard and Enhanced get everything; Maximum gets perimeter-crossing services only with an explicit acknowledgement; Self-hosted has them disabled by default.
 
-
 ---
 
 ## 14. The content pipeline
 
 **Decided.** Every content item — post, release, advisory, statement, email — moves through `pending → draft → under review → revision requested → approved → published`. A revision request sends the piece back and requires a comment; it opens a round, and every round's asset is kept as a version and shown beside the previous one with the differences marked. Two default staff templates: an **Editor** reviews, requests revisions and may escalate to an Approver without moving the piece to approval; an **Approver** gives final approval, or revises or rejects. Where the organization routes it, the candidate is the final approver. Batch approval works as for scheduled posts. Approval is required by default; an Org Admin may relax it, and an emergency bypass exists and is logged. Publishing is a person's action or a person's schedule; a new version voids an earlier approval, and a piece unapproved by its time does not go. Builder drafts enter like any other piece. Versioned assets are the core of a shared content library and are in the first build. **Open:** whether a person can approve from WhatsApp with no agent in the loop.
-
 
 ---
 
@@ -395,7 +372,6 @@ Metered costs: transcription per minute, gateway per-message charges, inference 
 
 **Open:** Parsons as the connector layer, pending three checks — `Verify:` that Parsons has a NationBuilder connector and what it covers (people only, or donations and events too); `Verify:` Parsons' licence; `Verify:` NationBuilder's API rate limits and webhook coverage. Parsons' reach is US-centric and the other four markets would need connectors it lacks. Also open: whether Phase A's outbound half joins the ingest-only pilot, and an unscheduled proving spike (a real MVC export round trip, then mutual suppression between two instances over the bus).
 
-
 ---
 
 ## 16. Commerce and pricing
@@ -405,7 +381,6 @@ Metered costs: transcription per minute, gateway per-message charges, inference 
 **Pricing is a lane rule, not a Core rule.** The Core meters supplier cost per call and nothing else; the lane applies its rule as configuration. Greengrass charges cost plus a commission that covers the cost of selling. Under BYOM the client's provider bills the client directly and nothing passes through. The zero platform fee on donations stands; a percentage commission must state its base, and a base that included donation volume would reverse that decision and must say so.
 
 **Open, and not to be assumed in any quote, contract or implementation:** what "cost" includes (supplier charges only, or a share of hosting and of building and running the Core and the modules); how the commission is calculated (fixed or percentage, and of what); whether a free tier survives, and whether it carries any metered allowance.
-
 
 ---
 
@@ -437,7 +412,6 @@ A Kubernetes cluster per country holds that country's instances plus local platf
 
 The **public API** is REST, documented, versioned, OAuth2, with full CRUD scoped by the caller's role and scopes — the same API the frontends use, with no private backdoor. Per-instance, per-key rate limits with Org Admin overrides and `X-RateLimit-*` headers. **Webhooks** on client-configured endpoints for domain events. The **integration hub** gives every external system a per-instance adapter (auth, rate limits, mapping) with audit logging and health states (Connected, Degraded, Failed; in-app alert, then email after three failures, then a banner for critical integrations); central services are consumed through the same hub. **Payments** go through an adapter interface (create intent, process, refund, status, list, compliance report) with Stripe globally plus ATH Móvil, PIX, PromptPay, UPI, OMT and cash; the client is the merchant of record and contracts its own processor; multi-currency acceptance settles in one currency with the rate logged. **Communications** adapters cover self-hosted email per country (SPF, DKIM and DMARC per client, IP warm-up), provider-agnostic SMS and WhatsApp (Twilio, Vonage, local providers), and social publishing, scheduling and analytics with copy-paste as a mandatory fallback. **Electoral data** follows a standard schema (polling places, candidates, boundaries, results) with per-jurisdiction connectors where feeds exist and CSV import everywhere.
 
-
 ---
 
 ## 18. Non-functional requirements
@@ -453,7 +427,6 @@ The **public API** is REST, documented, versioned, OAuth2, with full CRUD scoped
 | Accessibility | WCAG 2.1 AA; public profiles server-rendered |
 | Retention of election-day data | 10 years |
 | Scale | India's electorate (900M+) is named as a storage and performance challenge, not yet specified |
-
 
 ---
 
@@ -479,7 +452,6 @@ The **public API** is REST, documented, versioned, OAuth2, with full CRUD scoped
 
 Every role template except Supporter has a role coach ([§ 3.8](#38-personas-and-coaches)). The corpus records one gap and leaves it: there is no role for a standing local-group leader.
 
-
 ---
 
 ## 20. The MVP
@@ -489,7 +461,6 @@ Every role template except Supporter has a role coach ([§ 3.8](#38-personas-and
 The build is about twelve screens: authentication, a trimmed setup with BYOK, import, the sharing contract, members, the shared universe, a multilateral audit log and a contribution ledger. No migration, no field app, no offline mode. Kept from the full design: BYOK, the immutable audit trail, event sourcing, and the general contract schema behind a narrow UI. Governance: no lead organization; a steward per member; unanimous to expand, unilateral to contract; deadlock is a feature; the platform never tiebreaks; a shared view, never a shared master; a rehearsed exit with a full export. Phases run from a manual Wizard-of-Oz stage (November 2026 to January 2027) through build (February to June 2027), a live pilot (July 2027 to January 2028) and a withdrawal test (February 2028), with a gate in March 2028 — never during the 2028 campaign. Kill criteria are predefined. Comms intelligence waits on that gate, except Iteration 0, the corpus probe in Brazil and one of India or Lebanon, which runs now.
 
 The capabilities the other modules carry — canvassing with turf cutting and branching scripts, voter registration drives, phone banking on volunteers' own phones, GOTV with staging locations, chase calls, rides to polls and poll watching, fundraising with recurring gifts, pledges, cash chain of custody and alliance splits, events with offline check-in, press operations with releases, media lists, spokespersons and coverage logging, activism actions and petitions, internal end-to-end messaging with a war room — are specified in the domain specs and are all post-MVP.
-
 
 ---
 
@@ -561,4 +532,3 @@ The corpus marks contradictions rather than fixing them silently. These are the 
 | The 70–80% figure | ADR-023 § Context: of daily staff work | ADR-023 § Three surfaces: of staff and candidate work, not field | Stated without the number |
 | Candidate as gate | press.md philosophy: nothing goes public without the candidate's awareness | ADR-021: an Approver may be final; an emergency bypass exists | ADR-021's mechanism |
 | Earlier AI features | workflows.md, support.md, geography.md, gotv.md specify AI drafting, the concierge, translation and reallocation suggestions without naming the router | ADR-018: every model call goes through the router | The router rule governs; the five features stand as narrow configurations |
-
