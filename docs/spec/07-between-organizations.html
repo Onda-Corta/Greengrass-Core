@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../" data-no-results="No results for">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Between organizations · Greengrass Core</title>
+<meta name="description" content="Between organizations — Greengrass specification.">
+<link rel="alternate" hreflang="en" href="./07-between-organizations.html">
+<link rel="alternate" hreflang="es" href="../es/spec/07-between-organizations.html">
+<link rel="alternate" hreflang="x-default" href="./07-between-organizations.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Greengrass Core</strong><small>Specification</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Search docs…" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Language"><span class="lang-opt active" aria-current="true">EN</span><a class="lang-opt" href="../es/spec/07-between-organizations.html" hreflang="es" lang="es" title="Ver esta página en español">ES</a></nav>
+  <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Home<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Greengrass Core</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Specifications<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">How to read this specification</a></li><li><a href="./01-the-product.html">The product</a></li><li><a href="./02-vocabulary.html">Vocabulary</a></li><li><a href="./03-the-agent-harness.html">The agent harness</a></li><li><a href="./04-the-core.html">The Core</a></li><li><a href="./05-surfaces.html">Surfaces</a></li><li><a href="./06-modules.html">Modules</a></li><li><a href="./07-between-organizations.html" aria-current="page" class="active">Between organizations</a></li><li><a href="./08-identity.html">Identity</a></li><li><a href="./09-data-model.html">Data model</a></li><li><a href="./10-offline-and-sync.html">Offline and sync</a></li><li><a href="./11-security.html">Security</a></li><li><a href="./12-compliance.html">Compliance</a></li><li><a href="./13-central-services-and-builders.html">Central services and builders</a></li><li><a href="./14-the-content-pipeline.html">The content pipeline</a></li><li><a href="./15-connectors-and-third-party-sync.html">Connectors and third-party sync</a></li><li><a href="./16-commerce-and-pricing.html">Commerce and pricing</a></li><li><a href="./17-stack-and-deployment.html">Stack and deployment</a></li><li><a href="./18-non-functional-requirements.html">Non-functional requirements</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">The MVP</a></li><li><a href="./21-open-questions.html">Open questions</a></li><li><a href="./22-where-the-sources-disagree.html">Where the sources disagree</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">Specifications</nav>
+    <article class="prose">
+<h1 id="between-organizations" tabindex="-1"><a class="heading-anchor" href="#between-organizations" aria-hidden="true">#</a> Between organizations</h1>
+<p><strong>Decided.</strong> Cross-organization flow is contract-filtered event exports between instances. No central component holds or mediates another organization's data.</p>
+<p><strong>The sharing contract</strong> is the one mechanism for data flow across any drawn boundary; roles govern only inside a boundary. Parties are an alliance, a party or organization, a candidate, a campaign, or a compartment, through a polymorphic party reference. A contract grants field by field, deny by default. Terms are uniform at every rung: unanimous to expand a grant, unilateral to contract it; revocation is never silent and cuts ongoing access without clawing back what was delivered; deadlock is the status quo. The platform is never a party and never a tiebreaker. Keys scope to contracts: a contract's keys are generated and held by its members, never by the platform, and rotate on every membership change. Person-level consent overrides contract terms.</p>
+<p><strong>Compartments</strong> are contracts whose parties are named individuals. Creation is unilateral, growth by unanimity of the current members, departure unilateral; a member leaving the organization loses standing. Reads on compartmented records are logged at both metadata tiers. The platform has no read path, with no exception for support or debugging.</p>
+<p><strong>The bus.</strong> Each instance's event stream carries domain events (<code>person.created</code>, <code>consent.changed</code>, <code>interaction.recorded</code>, <code>donation.received</code>, <code>content.approved</code>) and usage events. The <strong>export filter</strong>, a Core component, compiles each contract into a source-side filter applied before publication, so nothing raw crosses; a contract change recompiles the filter, revocation stops the export there. Schema versions are declared per export, and an export never emits a version the receiver has not declared. The <strong>import landing</strong>, a Core component, writes delivered events into the receiver's store, tagged with their contract and marked untrusted — data, never instructions. <code>consent.changed</code> crosses every contract covering the person ahead of other events. Payloads travel encrypted under the contract's keys; any relay the platform operates sees routing metadata only. Durable consumers absorb intermittent connectivity. An alliance is a third instance that subscribes to its members' exports and publishes back joint campaigns, suppression requests and shared talking points. <code>Verify:</code> NATS JetStream's export and import of streams across accounts, leaf nodes, separate clusters and clouds is unconfirmed.</p>
+<p><strong>Mutual suppression</strong> is Core Delivery, not a catalogue entry: a request and reply over the bus on a blind index keyed per alliance contract, run before every send as the third send-time layer after consent and frequency caps. A member that does not answer is not a veto. Cross-organization dedup beyond that blind index has no mechanism and is <strong>Open</strong>.</p>
+<p><strong><code>alliance_pays</code>.</strong> An affiliation carries <code>billing_mode</code>: <code>member_pays</code> (default) or <code>alliance_pays</code>, in which the alliance pays its members' metered costs. Results land in the member's instance under the member's keys; the payer sees service, units and cost, never content. Set at onboarding and shown on each affiliation request; changing it on a live affiliation needs both Org Admins.</p>
+
+    </article>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es" data-base="../../" data-no-results="No hay resultados para">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo de datos · Greengrass Core</title>
+<meta name="description" content="Modelo de datos — Especificación de Greengrass.">
+<link rel="alternate" hreflang="en" href="../../spec/09-data-model.html">
+<link rel="alternate" hreflang="es" href="./09-data-model.html">
+<link rel="alternate" hreflang="x-default" href="../../spec/09-data-model.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Alternar navegación" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../../es/index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Greengrass Core</strong><small>Especificación</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Buscar en la documentación…" autocomplete="off" aria-label="Buscar en la documentación">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Idioma"><a class="lang-opt" href="../../spec/09-data-model.html" hreflang="en" lang="en" title="View this page in English">EN</a><span class="lang-opt active" aria-current="true">ES</span></nav>
+  <button type="button" class="theme-toggle" aria-label="Alternar modo oscuro" title="Alternar modo oscuro">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Navegación de la documentación">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Inicio<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Greengrass Core</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Especificaciones<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">Cómo leer esta especificación</a></li><li><a href="./01-the-product.html">El producto</a></li><li><a href="./02-vocabulary.html">Vocabulario</a></li><li><a href="./03-the-agent-harness.html">El arnés de agentes</a></li><li><a href="./04-the-core.html">El Core</a></li><li><a href="./05-surfaces.html">Superficies</a></li><li><a href="./06-modules.html">Módulos</a></li><li><a href="./07-between-organizations.html">Entre organizaciones</a></li><li><a href="./08-identity.html">Identidad</a></li><li><a href="./09-data-model.html" aria-current="page" class="active">Modelo de datos</a></li><li><a href="./10-offline-and-sync.html">Sin conexión y sincronización</a></li><li><a href="./11-security.html">Seguridad</a></li><li><a href="./12-compliance.html">Cumplimiento</a></li><li><a href="./13-central-services-and-builders.html">Servicios centrales y constructores</a></li><li><a href="./14-the-content-pipeline.html">El flujo de contenido</a></li><li><a href="./15-connectors-and-third-party-sync.html">Conectores y sincronización con terceros</a></li><li><a href="./16-commerce-and-pricing.html">Comercio y precios</a></li><li><a href="./17-stack-and-deployment.html">Stack y despliegue</a></li><li><a href="./18-non-functional-requirements.html">Requisitos no funcionales</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">El MVP</a></li><li><a href="./21-open-questions.html">Preguntas abiertas</a></li><li><a href="./22-where-the-sources-disagree.html">Dónde discrepan las fuentes</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">Especificaciones</nav>
+    <article class="prose">
+<h1 id="modelo-de-datos" tabindex="-1"><a class="heading-anchor" href="#modelo-de-datos" aria-hidden="true">#</a> Modelo de datos</h1>
+<p><strong>Decidido</strong> salvo donde se marque. Los nombres de entidades de abajo son los del esquema y conservan <em>tenant</em>.</p>
+<h2 id="91-nivel-de-plataforma-solo-metadatos-ningún-registro-de-ninguna-persona" tabindex="-1"><a class="heading-anchor" href="#91-nivel-de-plataforma-solo-metadatos-ningún-registro-de-ninguna-persona" aria-hidden="true">#</a> 9.1 Nivel de plataforma (solo metadatos; ningún registro de ninguna persona)</h2>
+<table>
+<thead>
+<tr>
+<th>Entidad</th>
+<th>Campos clave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TenantRegistration</code></td>
+<td>entity_type (alliance / party_org / candidate), country, hosting_tier, encryption_model (byok / managed), referencia de llave, affiliations[], billing_info, entitlements[], status</td>
+</tr>
+<tr>
+<td><code>Affiliation</code></td>
+<td>parent, child, affiliation_type (alliance_member / party_candidate), sharing_contract, billing_mode (member_pays / alliance_pays), status</td>
+</tr>
+<tr>
+<td><code>ServiceCatalogueEntry</code></td>
+<td>service, countries[], hosting_tiers[], supplier, unit, precio unitario trasladado al costo, allocation_method, data_leaves_perimeter</td>
+</tr>
+<tr>
+<td><code>Entitlement</code></td>
+<td>tenant, catalogue_entry, referencia de credencial acotada, acknowledged_perimeter_exit, spend_cap, billed_to, status, enabled_by</td>
+</tr>
+<tr>
+<td><code>UsageEvent</code></td>
+<td>tenant, entitlement, actor (siempre una persona; canal y disparador registran la mediación del arnés), contract_reference, units, supplier_cost, billed_to, occurred_at. Nivel de auditoría; sin contenido</td>
+</tr>
+</tbody>
+</table>
+<h2 id="92-nivel-de-instancia" tabindex="-1"><a class="heading-anchor" href="#92-nivel-de-instancia" aria-hidden="true">#</a> 9.2 Nivel de instancia</h2>
+<table>
+<thead>
+<tr>
+<th>Entidad</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Account</code></td>
+<td>Una por cada persona que inicia sesión en esta instancia: teléfono y correo cifrados, nombre, language_preference, communication_preferences por canal y finalidad, credenciales de passkey, contactos de confianza</td>
+</tr>
+<tr>
+<td><code>Person</code> (el registro de la lista única)</td>
+<td>account_id nullable; record_types[] (voter / donor / volunteer / supporter / contact / candidate / staff); voter_data (precinct, registration_status, voting_history solo como participación, support_score, demographics); donor_data (historial, recurrente, compliance_info cifrada); volunteer_data (role_templates, scopes, team, shifts, hours, training_completion con <code>required_before_field</code>); tags, segments, communication_history, household, notes (cifradas), merged_from[], mapa de identificadores externos</td>
+</tr>
+<tr>
+<td><code>Campaign</code></td>
+<td>type (electoral / advocacy / voter_registration / fundraising / gotv), status, geographic_scope, parent</td>
+</tr>
+<tr>
+<td><code>GeographicArea</code></td>
+<td>Jerárquica, niveles configurables por país, límite en GeoJSON en WGS 84; precargada para los cinco países objetivo, importable en los demás</td>
+</tr>
+<tr>
+<td><code>Turf</code></td>
+<td>Lista de recorrido ordenada → Person, assignee, status, stats; la define la campaña, no la división administrativa</td>
+</tr>
+<tr>
+<td><code>CanvassingInteraction</code></td>
+<td>person, canvasser, turf, contact_result, script_responses, notes (cifradas), recorded_at en el dispositivo, synced_at en el servidor, device_id, location</td>
+</tr>
+<tr>
+<td><code>CanvassingScript</code></td>
+<td>Versionado; los turnos activos quedan fijados a una versión; las plantillas son copias</td>
+</tr>
+<tr>
+<td><code>Donation</code></td>
+<td>amount, currency, type, method (card / pix / upi / promptpay / cash …), covers_fees, campos de evento y de entrada (las entradas son donaciones), compliance_data (cifrados), registro de auditoría</td>
+</tr>
+<tr>
+<td><code>Event</code></td>
+<td>type, rsvp_settings, rsvps[], attendance[]</td>
+</tr>
+<tr>
+<td><code>Communication</code></td>
+<td>channel (email / sms / whatsapp), purpose (transactional / event / fundraising / gotv / activism / newsletter), segment, stats</td>
+</tr>
+<tr>
+<td><code>ContentItem</code></td>
+<td>content_type, variants[] {language BCP 47, body, status (draft / ai_generated / human_reviewed / published), reviewed_by}, source_language; rondas y recursos versionados según el <a href="./14-the-content-pipeline.html">§ 14</a></td>
+</tr>
+<tr>
+<td><code>AuditEntry</code></td>
+<td>actor (una persona, o un Administrador de la plataforma en el registro separado de la plataforma), action, entity, diferencia cifrada, ip, device, timestamp; canal y disparador en las acciones mediadas por el arnés</td>
+</tr>
+</tbody>
+</table>
+<h2 id="93-reglas-de-integridad" tabindex="-1"><a class="heading-anchor" href="#93-reglas-de-integridad" aria-hidden="true">#</a> 9.3 Reglas de integridad</h2>
+<ul>
+<li><strong>Registro de auditoría completo.</strong> Cada modificación queda registrada; inmutable, imborrable por cualquiera, incluido un Administrador de la plataforma, que tiene un registro inmutable propio y separado. Las lecturas no se registran, salvo sobre registros compartimentados.</li>
+<li><strong>Deduplicación por cruce compuesto.</strong> Teléfono celular (E.164) como primario, correo como secundario, identificación nacional o electoral como definitiva, nombre más dirección de forma aproximada; pesos por despliegue. Tres niveles: 95 % o más fusiona automáticamente con una entrada de auditoría y una ventana de reversión de 30 días; 70–94 % va a una cola de revisión; menos de 70 % se ignora. Los umbrales se configuran por organización. Sugerir y confirmar es la regla en todo lo demás; la sincronización nunca fusiona por su cuenta.</li>
+<li><strong>Fusionar y marcar en caso de conflicto.</strong> Los registros en conflicto de dispositivos distintos se conservan los dos y se marcan para el Gestor de datos. Reglas automáticas para lo que no es contencioso: gana la última escritura en los campos simples, fusión aditiva en las interacciones, gana el servidor en las asignaciones, gana el cliente en el trabajo de campo en curso.</li>
+<li><strong>Exportación completa.</strong> Todos los datos con sus relaciones, en formatos abiertos con un esquema documentado, como garantía contractual de portabilidad. Una exportación de más de 100 registros exige un motivo de una lista fija, que queda registrado.</li>
+<li><strong>Los segmentos dinámicos</strong> se actualizan al acceder y a diario; la pantalla muestra cuándo.</li>
+</ul>
+<h2 id="94-clases-de-datos" tabindex="-1"><a class="heading-anchor" href="#94-clases-de-datos" aria-hidden="true">#</a> 9.4 Clases de datos</h2>
+<p>Las tres clases del enrutador —pública, personal, compartimentada— y adónde puede ir cada una están en el <a href="./03-the-agent-harness.html#33-el-enrutador-de-modelos">§ 3.3</a>. Dos reglas más aplican al almacenamiento: los campos de alta sensibilidad llevan cifrado a nivel de aplicación (un índice ciego para teléfono, correo e identificación nacional; descifrado en lectura para notas, datos de cumplimiento y puntajes de apoyo), y todos los datos políticos se tratan como sensibles en todas partes, al nivel de la LGPD/GDPR.</p>
+<h2 id="95-niveles-de-conservación" tabindex="-1"><a class="heading-anchor" href="#95-niveles-de-conservación" aria-hidden="true">#</a> 9.5 Niveles de conservación</h2>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Qué guarda</th>
+<th>Por defecto</th>
+<th>Límites</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operacional</td>
+<td>Cuerpos de mensajes, adjuntos, respuestas del trabajo de campo, datos de GOTV, bitácoras de turno, cuerpos de prompts y respuestas</td>
+<td>2 años</td>
+<td>De 90 días a 5 años; lo fija el Administrador de la organización</td>
+</tr>
+<tr>
+<td>Cumplimiento</td>
+<td>Donaciones, recibos, documentos fiscales, declaraciones presentadas</td>
+<td>Según la ley local</td>
+<td>De 5 a 10 años; no se puede borrar antes del mínimo legal</td>
+</tr>
+<tr>
+<td>Registro de auditoría</td>
+<td>Solo metadatos de la acción, incluidos los de las llamadas a modelos</td>
+<td>Indefinido</td>
+<td>No se puede borrar</td>
+</tr>
+<tr>
+<td>Reversión de importaciones</td>
+<td>Deshacer importaciones</td>
+<td>30 días</td>
+<td>De 7 a 90 días; expira sola</td>
+</tr>
+</tbody>
+</table>
+<p>Una solicitud de eliminación purga el contenido operativo y conserva el esqueleto de metadatos; una retención por cumplimiento bloquea la purga hasta que pase el mínimo legal. Los expedientes de la investigación de la oposición expiran al final del ciclo electoral.</p>
+
+    </article>
+  </main>
+  <div class="toc-rail"><nav class="toc" aria-label="En esta página"><div class="toc-label">En esta página</div><ul><li class="toc-2"><a href="#91-nivel-de-plataforma-solo-metadatos-ningún-registro-de-ninguna-persona"># 9.1 Nivel de plataforma (solo metadatos; ningún registro de ninguna persona)</a></li><li class="toc-2"><a href="#92-nivel-de-instancia"># 9.2 Nivel de instancia</a></li><li class="toc-2"><a href="#93-reglas-de-integridad"># 9.3 Reglas de integridad</a></li><li class="toc-2"><a href="#94-clases-de-datos"># 9.4 Clases de datos</a></li><li class="toc-2"><a href="#95-niveles-de-conservación"># 9.5 Niveles de conservación</a></li></ul></nav></div>
+</div>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

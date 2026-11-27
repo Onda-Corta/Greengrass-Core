@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../" data-no-results="No results for">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security · Greengrass Core</title>
+<meta name="description" content="Security — Greengrass specification.">
+<link rel="alternate" hreflang="en" href="./11-security.html">
+<link rel="alternate" hreflang="es" href="../es/spec/11-security.html">
+<link rel="alternate" hreflang="x-default" href="./11-security.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Greengrass Core</strong><small>Specification</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Search docs…" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Language"><span class="lang-opt active" aria-current="true">EN</span><a class="lang-opt" href="../es/spec/11-security.html" hreflang="es" lang="es" title="Ver esta página en español">ES</a></nav>
+  <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Home<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Greengrass Core</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Specifications<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">How to read this specification</a></li><li><a href="./01-the-product.html">The product</a></li><li><a href="./02-vocabulary.html">Vocabulary</a></li><li><a href="./03-the-agent-harness.html">The agent harness</a></li><li><a href="./04-the-core.html">The Core</a></li><li><a href="./05-surfaces.html">Surfaces</a></li><li><a href="./06-modules.html">Modules</a></li><li><a href="./07-between-organizations.html">Between organizations</a></li><li><a href="./08-identity.html">Identity</a></li><li><a href="./09-data-model.html">Data model</a></li><li><a href="./10-offline-and-sync.html">Offline and sync</a></li><li><a href="./11-security.html" aria-current="page" class="active">Security</a></li><li><a href="./12-compliance.html">Compliance</a></li><li><a href="./13-central-services-and-builders.html">Central services and builders</a></li><li><a href="./14-the-content-pipeline.html">The content pipeline</a></li><li><a href="./15-connectors-and-third-party-sync.html">Connectors and third-party sync</a></li><li><a href="./16-commerce-and-pricing.html">Commerce and pricing</a></li><li><a href="./17-stack-and-deployment.html">Stack and deployment</a></li><li><a href="./18-non-functional-requirements.html">Non-functional requirements</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">The MVP</a></li><li><a href="./21-open-questions.html">Open questions</a></li><li><a href="./22-where-the-sources-disagree.html">Where the sources disagree</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">Specifications</nav>
+    <article class="prose">
+<h1 id="security" tabindex="-1"><a class="heading-anchor" href="#security" aria-hidden="true">#</a> Security</h1>
+<p><strong>Decided</strong> unless marked.</p>
+<p><strong>Threat model.</strong> Five tiers of actor: state actors (interception, ISP compulsion, cloud access, Pegasus-class spyware, device seizure) as the defining threat; non-state geopolitical actors; political opponents, through social engineering, insiders and leaks; criminal actors; insiders among staff, volunteers and affiliated organizations. The harness is an attack surface, not a tier (<a href="./03-the-agent-harness.html#35-security">§ 3.5</a>). Principles: assume breach, minimize blast radius, minimize collection, encrypt everything, audit everything, default to private, sovereign data and infrastructure, no single point of compromise.</p>
+<p><strong>Isolation tiers</strong>, chosen at provisioning, upgradable without migration downtime:</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard</td>
+<td>Dedicated containers and namespace on a shared Kubernetes cluster; separate database instance</td>
+</tr>
+<tr>
+<td>Enhanced</td>
+<td>Dedicated node pool or separate cluster; separate database</td>
+</tr>
+<tr>
+<td>Maximum</td>
+<td>Separate cloud account; device-bound passkeys may be required; perimeter-exit acknowledgement for every central service</td>
+</tr>
+<tr>
+<td>Self-hosted</td>
+<td>The client's own infrastructure; remote central-service calls disabled by default</td>
+</tr>
+</tbody>
+</table>
+<p>Metadata protection is a separate axis: Moderate by default (detailed access logs purged on a schedule, aggregated analytics, metadata stored apart from content) and Aggressive by opt-in (traffic padding, timing obfuscation, minimal logging, Tor access, domain fronting, duress mode — a secondary passkey opens a sanitized decoy view and silently alerts trusted contacts and the Org Admin).</p>
+<p><strong>Keys.</strong> A platform master key, HSM-backed, sits above per-instance keys. BYOK is the default: the client generates its master key on an Org Admin's device, backs it up by Shamir's secret sharing (N shares, K threshold, as QR or printable cards), and it never touches the platform's infrastructure. Managed keys, held in Vault, are the opt-in. Envelope encryption: data encryption keys per table or field, encrypted under the client's master key and stored beside the data; messaging keys for end-to-end messaging. Contract keys (<a href="./07-between-organizations.html">§ 7</a>) are held by members only. Rotation is the client's decision, with prompts on security events and a reminder at twelve months; it re-encrypts the DEKs only. Loss of a BYOK key means unrecoverable data, by design. There is no identity-service key and no federation key.</p>
+<p><strong>Transport and storage.</strong> TLS 1.2 or later with 1.3 preferred, HSTS, certificate pinning in mobile, mutual TLS between servers. Storage-level encryption everywhere plus application-level encryption on high-sensitivity fields.</p>
+<p><strong>Authentication.</strong> Passkeys by default, cloud-synced below the Maximum tier and device-bound at it; TOTP as an opt-in at Enhanced and Maximum; a magic link as automatic fallback below Android 9, iOS 16 or Chrome 109; password with argon2id for legacy only; no social login. Short-lived access tokens carrying account, instance, role templates and scopes, validated against the instance's own identity service on every request; session length by role; immediate remote revocation; a shift-length token validated locally for field mode. Recovery through trusted contacts within 24 hours. Destructive operations (deleting the organization, revoking all API keys, lowering the tier, removing the last critical integration) need a second Org Admin, or a 48-hour cooling-off with email confirmation for single-admin organizations.</p>
+<p><strong>Authorization.</strong> Stackable role templates (additive, explicit revocations win) crossed with scopes — geographic, team, campaign — enforced server-side at the query layer on every request, with decisions logged.</p>
+<p><strong>End-to-end messaging.</strong> Internal direct messages and groups are end-to-end encrypted by default (Signal Protocol or equivalent); device key pairs are generated at onboarding, public keys registered with the identity service, private keys never leave the device, and a new device is authorized by an existing one. Organization-level key escrow is an opt-in, disclosed in the UI, and is the only way to get full-text search; without it, search is metadata-only plus a local cache. Broadcasts are server-side encrypted under the instance's envelope key, disclosed as such, with no replies. No read receipts; no disappearing messages.</p>
+<p><strong>Operations and disclosure.</strong> Incident response notifies affected clients within hours, an incomplete first notice being acceptable, through several channels, with a pre-arranged external forensics firm. Responsible disclosure from day one, a bug bounty after the pilot. Volunteer devices get warn-but-don't-block on compromise indicators; staff device attestation is an opt-in per organization or role. Application code, data models, APIs, cryptography, clients and authorization are open source; monitoring configuration, anti-surveillance details, provisioning automation and runbooks are not. Incorporation in a privacy-strong jurisdiction (Estonia or Switzerland are the candidates), with architectural inability to comply as the first line (BYOK), a warrant canary and an annual transparency report.</p>
+<p><strong>Operator access</strong> is <strong>Open</strong>. The security spec decided silent, logged read access to client data for the platform team's support and debugging. The sharing-contract decision overrides that for any contracted or compartmented data, where the platform has no read path at all. ADR-022 leaves Onda Corta's access, and what clients are told about who operates the shared infrastructure, undecided. Until that is settled, the no-read-path rule holds wherever a contract exists and the rest stands as written.</p>
+
+    </article>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

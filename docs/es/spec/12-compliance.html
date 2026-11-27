@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es" data-base="../../" data-no-results="No hay resultados para">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cumplimiento · Greengrass Core</title>
+<meta name="description" content="Cumplimiento — Especificación de Greengrass.">
+<link rel="alternate" hreflang="en" href="../../spec/12-compliance.html">
+<link rel="alternate" hreflang="es" href="./12-compliance.html">
+<link rel="alternate" hreflang="x-default" href="../../spec/12-compliance.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Alternar navegación" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../../es/index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Greengrass Core</strong><small>Especificación</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Buscar en la documentación…" autocomplete="off" aria-label="Buscar en la documentación">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Idioma"><a class="lang-opt" href="../../spec/12-compliance.html" hreflang="en" lang="en" title="View this page in English">EN</a><span class="lang-opt active" aria-current="true">ES</span></nav>
+  <button type="button" class="theme-toggle" aria-label="Alternar modo oscuro" title="Alternar modo oscuro">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Navegación de la documentación">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Inicio<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Greengrass Core</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Especificaciones<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">Cómo leer esta especificación</a></li><li><a href="./01-the-product.html">El producto</a></li><li><a href="./02-vocabulary.html">Vocabulario</a></li><li><a href="./03-the-agent-harness.html">El arnés de agentes</a></li><li><a href="./04-the-core.html">El Core</a></li><li><a href="./05-surfaces.html">Superficies</a></li><li><a href="./06-modules.html">Módulos</a></li><li><a href="./07-between-organizations.html">Entre organizaciones</a></li><li><a href="./08-identity.html">Identidad</a></li><li><a href="./09-data-model.html">Modelo de datos</a></li><li><a href="./10-offline-and-sync.html">Sin conexión y sincronización</a></li><li><a href="./11-security.html">Seguridad</a></li><li><a href="./12-compliance.html" aria-current="page" class="active">Cumplimiento</a></li><li><a href="./13-central-services-and-builders.html">Servicios centrales y constructores</a></li><li><a href="./14-the-content-pipeline.html">El flujo de contenido</a></li><li><a href="./15-connectors-and-third-party-sync.html">Conectores y sincronización con terceros</a></li><li><a href="./16-commerce-and-pricing.html">Comercio y precios</a></li><li><a href="./17-stack-and-deployment.html">Stack y despliegue</a></li><li><a href="./18-non-functional-requirements.html">Requisitos no funcionales</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">El MVP</a></li><li><a href="./21-open-questions.html">Preguntas abiertas</a></li><li><a href="./22-where-the-sources-disagree.html">Dónde discrepan las fuentes</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">Especificaciones</nav>
+    <article class="prose">
+<h1 id="cumplimiento" tabindex="-1"><a class="heading-anchor" href="#cumplimiento" aria-hidden="true">#</a> Cumplimiento</h1>
+<p><strong>Decidido</strong> salvo donde se marque. Diseñar primero para la jurisdicción más estricta; cumplimiento arquitectónico antes que política; asesoría legal local antes de cada lanzamiento.</p>
+<table>
+<thead>
+<tr>
+<th>Restricción</th>
+<th>Enunciado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Roles</td>
+<td>La plataforma es encargada del tratamiento; el cliente es responsable. Un DPA por cliente; una lista de subencargados que cubre alojamiento, correo, pagos y proveedores de modelos; una plantilla de DPIA.</td>
+</tr>
+<tr>
+<td>Derechos del interesado</td>
+<td>Acceso por exportación autogestionada; corrección; eliminación mediante un flujo de solicitud con retenciones por cumplimiento que decide el cliente, con orientación por jurisdicción y temporizadores de SLA; portabilidad en JSON y CSV; oposición; retiro del consentimiento en un clic. El cliente atiende cada solicitud de un simpatizante; la plataforma aporta las herramientas.</td>
+</tr>
+<tr>
+<td>Transfronterizo</td>
+<td>Los datos del cliente se quedan en su país por defecto. El intercambio dentro de una alianza que cruza una frontera necesita cláusulas contractuales tipo o equivalentes y una evaluación de impacto de la transferencia. Un prompt a un modelo que lleva datos personales a un endpoint externo es una transferencia (<a href="./03-the-agent-harness.html#36-cumplimiento">§ 3.6</a>). Los datos compartimentados nunca cruzan.</td>
+</tr>
+<tr>
+<td>Decisiones automatizadas</td>
+<td>Ninguna con efecto legal o similarmente significativo. Sin filtrado automático de contenido.</td>
+</tr>
+<tr>
+<td>Consentimiento</td>
+<td>Por canal y por finalidad, con valores por defecto inteligentes según el contexto del alta; verificado al momento del envío; la baja en un clic tiene efecto inmediato; un registro de auditoría del consentimiento. Consentimiento previo, expreso y por escrito de la TCPA en Estados Unidos y Puerto Rico; CAN-SPAM; LGPD sin casillas premarcadas; consentimiento explícito separado y consentimiento de los padres para menores bajo la PDPA; avisos de la DPDPA en inglés o en un idioma del Octavo Anexo.</td>
+</tr>
+<tr>
+<td>Período de campaña</td>
+<td>Fechas de inicio y fin por cliente; restricciones de canal por jurisdicción; aplicación estricta por defecto, con advertencias seleccionables.</td>
+</tr>
+<tr>
+<td>Avisos legales</td>
+<td>Texto «Paid for by» de la jurisdicción añadido automáticamente, configurable, con verificación de presencia en el contenido público de salida y registros conservados.</td>
+</tr>
+<tr>
+<td>Contribuciones extranjeras</td>
+<td>Dos niveles: lo claramente no elegible se bloquea en el pago, en tiempo real; los casos límite (diáspora, doble ciudadanía, información incompleta) quedan en retención en custodia para aprobación manual. Se recaban nacionalidad y residencia.</td>
+</tr>
+<tr>
+<td>Límites de contribución</td>
+<td>Verificaciones en tiempo real; umbrales para anónimos; empleador y ocupación donde se exijan; las donaciones a la alianza se reportan como donaciones repartidas.</td>
+</tr>
+<tr>
+<td>Reportes</td>
+<td>Generadores integrados para las jurisdicciones prioritarias, la FEC primero; exportación estructurada en todas partes desde el primer día; módulos de reporte por jurisdicción detrás de un adaptador.</td>
+</tr>
+<tr>
+<td>Acceso legal</td>
+<td>Responder que la plataforma no posee las llaves; remitir a la autoridad al cliente; impugnar la base jurídica de todos modos; avisar al cliente salvo orden de confidencialidad; contarlo en el informe de transparencia.</td>
+</tr>
+<tr>
+<td>Corporativo</td>
+<td>Una sola entidad en la jurisdicción de constitución, con filiales donde un mercado lo exija (India bajo la FCRA, probablemente; Brasil bajo el TSE, posiblemente).</td>
+</tr>
+</tbody>
+</table>
+<p>Por mercado, las decisiones vinculantes son: <strong>Puerto Rico</strong> — los regímenes de la FEC y de la CEE, la prohibición a los nacionales extranjeros, el desglose por encima de $200 con empleador y ocupación, la TCPA y el CAN-SPAM, el aviso de brecha de la Ley 111-2005; <strong>Brasil</strong> — gestión de canales según las reglas del TSE, que las aplica (límites de volumen, restricciones de contenido, sin envíos masivos por WhatsApp) solo durante el período de campaña configurado, la LGPD con la opinión política como dato sensible, reportes en tiempo real a DivulgaCandContas, sin donaciones corporativas, PIX; <strong>Tailandia</strong> — advertencias visibles de lesa majestad (un delito penal grave en Tailandia) con el cliente como responsable y sin filtrado automático, la PDPA, y BYOK más el nivel agresivo de metadatos porque el Computer Crime Act puede exigir las llaves por vía legal, PromptPay; <strong>India</strong> — posicionamiento como proveedor de tecnología bajo la FCRA, que requiere una opinión legal india formal antes de cualquier piloto, la DPDPA, aplicación del Model Code of Conduct en el período de campaña, datos localizados en India, BYOK frente a las exigencias de descifrado de la sección 69 del IT Act, UPI; <strong>Líbano</strong> — el GDPR como línea base contractual, los topes de gasto y la declaración a los 60 días de la elección de la Ley 44/2017, efectivo y OMT, y la opción autoalojada y el nivel agresivo como esenciales.</p>
+
+    </article>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

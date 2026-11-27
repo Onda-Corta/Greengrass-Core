@@ -155,7 +155,9 @@ function extractTitle(source, fallbackName) {
 // Section configuration — curated order driven by the repo's own reading orders.
 // Each entry: { title, match(relMd) -> bool, order(relMd) -> sortable }
 // ---------------------------------------------------------------------------
-const SPEC_ORDER = ['greengrass'];
+const SPEC_ORDER = [
+  '00-how-to-read', '01-the-product', '02-vocabulary', '03-the-agent-harness', '04-the-core', '05-surfaces', '06-modules', '07-between-organizations', '08-identity', '09-data-model', '10-offline-and-sync', '11-security', '12-compliance', '13-central-services-and-builders', '14-the-content-pipeline', '15-connectors-and-third-party-sync', '16-commerce-and-pricing', '17-stack-and-deployment', '18-non-functional-requirements', '19-roles', '20-the-mvp', '21-open-questions', '22-where-the-sources-disagree',
+];
 const WIREFRAME_ORDER = [
   'navigation-shell', 'dashboards', 'field-mode', 'onboarding', 'messaging',
   'supporter-portal', 'alliance', 'crm', 'field-ops', 'fundraising',

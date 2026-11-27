@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es" data-base="../../" data-no-results="No hay resultados para">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocabulario · Greengrass Core</title>
+<meta name="description" content="Vocabulario — Especificación de Greengrass.">
+<link rel="alternate" hreflang="en" href="../../spec/02-vocabulary.html">
+<link rel="alternate" hreflang="es" href="./02-vocabulary.html">
+<link rel="alternate" hreflang="x-default" href="../../spec/02-vocabulary.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Alternar navegación" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../../es/index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Greengrass Core</strong><small>Especificación</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Buscar en la documentación…" autocomplete="off" aria-label="Buscar en la documentación">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Idioma"><a class="lang-opt" href="../../spec/02-vocabulary.html" hreflang="en" lang="en" title="View this page in English">EN</a><span class="lang-opt active" aria-current="true">ES</span></nav>
+  <button type="button" class="theme-toggle" aria-label="Alternar modo oscuro" title="Alternar modo oscuro">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Navegación de la documentación">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Inicio<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Greengrass Core</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Especificaciones<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">Cómo leer esta especificación</a></li><li><a href="./01-the-product.html">El producto</a></li><li><a href="./02-vocabulary.html" aria-current="page" class="active">Vocabulario</a></li><li><a href="./03-the-agent-harness.html">El arnés de agentes</a></li><li><a href="./04-the-core.html">El Core</a></li><li><a href="./05-surfaces.html">Superficies</a></li><li><a href="./06-modules.html">Módulos</a></li><li><a href="./07-between-organizations.html">Entre organizaciones</a></li><li><a href="./08-identity.html">Identidad</a></li><li><a href="./09-data-model.html">Modelo de datos</a></li><li><a href="./10-offline-and-sync.html">Sin conexión y sincronización</a></li><li><a href="./11-security.html">Seguridad</a></li><li><a href="./12-compliance.html">Cumplimiento</a></li><li><a href="./13-central-services-and-builders.html">Servicios centrales y constructores</a></li><li><a href="./14-the-content-pipeline.html">El flujo de contenido</a></li><li><a href="./15-connectors-and-third-party-sync.html">Conectores y sincronización con terceros</a></li><li><a href="./16-commerce-and-pricing.html">Comercio y precios</a></li><li><a href="./17-stack-and-deployment.html">Stack y despliegue</a></li><li><a href="./18-non-functional-requirements.html">Requisitos no funcionales</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">El MVP</a></li><li><a href="./21-open-questions.html">Preguntas abiertas</a></li><li><a href="./22-where-the-sources-disagree.html">Dónde discrepan las fuentes</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">Especificaciones</nav>
+    <article class="prose">
+<h1 id="vocabulario" tabindex="-1"><a class="heading-anchor" href="#vocabulario" aria-hidden="true">#</a> Vocabulario</h1>
+<p>El vocabulario está <em>Propuesto</em> en la ADR-022, salvo donde aquello que un término nombra está decidido por sí mismo. Este documento lo usa de principio a fin, y usa <strong>cliente</strong> para la organización e <strong>instancia</strong> para su despliegue; los documentos anteriores dicen <em>tenant</em> —organización— para las dos cosas, y los nombres de entidades del <a href="./09-data-model.html">§ 9</a> conservan esa palabra donde el esquema lo hace.</p>
+<table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Core</strong></td>
+<td>Lo que toda instancia tiene siempre. Headless; nada electoral vive en él; nunca dependiente de un módulo.</td>
+</tr>
+<tr>
+<td><strong>Cliente</strong></td>
+<td>Una organización que contrata el producto. Una alianza de partidos es un cliente como cualquier otro; «ligera» significa pocos módulos activados.</td>
+</tr>
+<tr>
+<td><strong>Instancia</strong></td>
+<td>El despliegue propio de un cliente: base de datos, aplicación, llaves, servicio de identidad, flujo de eventos, arnés.</td>
+</tr>
+<tr>
+<td><strong>Módulo</strong></td>
+<td>La unidad que un cliente activa y que lista el catálogo. Lo describe un manifiesto. Está hecho de componentes de instancia, de llamadas a servicios centrales, o de las dos cosas.</td>
+</tr>
+<tr>
+<td><strong>Componente de instancia</strong></td>
+<td>Código que corre dentro de la instancia. (Los documentos anteriores dicen «módulo interno».)</td>
+</tr>
+<tr>
+<td><strong>Servicio central</strong></td>
+<td>Código que corre del lado de la plataforma para un cliente por llamada y no conserva nada entre llamadas: captura, análisis, constructores, transporte por canal.</td>
+</tr>
+<tr>
+<td><strong>Superficie</strong></td>
+<td>Donde una persona hace el trabajo: el chat, la UI de administración o la app de campo.</td>
+</tr>
+<tr>
+<td><strong>Conector</strong></td>
+<td>Un enlace con una herramienta externa, como NationBuilder. Vive en el centro de integraciones; no es un módulo.</td>
+</tr>
+<tr>
+<td><strong>Arnés de agentes</strong></td>
+<td>El mecanismo por instancia dentro del cual corre toda capacidad de IA. Uno por instancia, nunca entre instancias.</td>
+</tr>
+<tr>
+<td><strong>Operación declarada</strong></td>
+<td>Una operación que el manifiesto de un módulo nombra, marcada como de lectura o de escritura. El modelo elige solo entre estas.</td>
+</tr>
+<tr>
+<td><strong>Persona</strong></td>
+<td>El arnés con un nombre, instrucciones, contexto designado y un conjunto de operaciones declaradas. Un solo arnés, muchas personas.</td>
+</tr>
+<tr>
+<td><strong>Coach</strong></td>
+<td>Una persona que aconseja, explica y redacta para un rol. <em>Coach</em> y <em>Coaching</em> igual en inglés y en español; nunca «eCoach», <em>asistente</em>, <em>agente</em> ni <em>concierge</em>.</td>
+</tr>
+<tr>
+<td><strong>Designación</strong></td>
+<td>El acto de un OA (Org Admin, el Administrador de la organización) de nombrar un corpus en el que el arnés puede anclarse sin importar quién pregunte. Registrado; listado en un solo lugar auditable.</td>
+</tr>
+<tr>
+<td><strong>Enrutador de modelos</strong></td>
+<td>El único camino de una instancia a cualquier modelo. Guarda la política de proveedores del cliente; mide cada llamada.</td>
+</tr>
+<tr>
+<td><strong>Contrato de intercambio</strong></td>
+<td>El único mecanismo para el flujo de datos a través de cualquier límite entre partes. Campo por campo, denegación por defecto.</td>
+</tr>
+<tr>
+<td><strong>Compartimento</strong></td>
+<td>Un contrato de intercambio cuyas partes son individuos nombrados.</td>
+</tr>
+<tr>
+<td><strong>Flujo de eventos</strong></td>
+<td>El flujo por instancia de eventos de dominio y de uso; la columna vertebral de integración.</td>
+</tr>
+<tr>
+<td><strong>El bus</strong></td>
+<td>Exportaciones filtradas por contrato del flujo de una instancia hacia las instancias con las que tiene contratos.</td>
+</tr>
+<tr>
+<td><strong>Derecho de uso</strong></td>
+<td>Un registro por cliente y por servicio central, creado cuando un OA lo activa; lleva una credencial acotada y un tope de gasto.</td>
+</tr>
+</tbody>
+</table>
+
+    </article>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

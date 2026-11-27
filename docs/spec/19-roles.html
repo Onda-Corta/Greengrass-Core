@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../" data-no-results="No results for">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roles · Greengrass Core</title>
+<meta name="description" content="Roles — Greengrass specification.">
+<link rel="alternate" hreflang="en" href="./19-roles.html">
+<link rel="alternate" hreflang="es" href="../es/spec/19-roles.html">
+<link rel="alternate" hreflang="x-default" href="./19-roles.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Greengrass Core</strong><small>Specification</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Search docs…" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Language"><span class="lang-opt active" aria-current="true">EN</span><a class="lang-opt" href="../es/spec/19-roles.html" hreflang="es" lang="es" title="Ver esta página en español">ES</a></nav>
+  <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Home<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Greengrass Core</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Specifications<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">How to read this specification</a></li><li><a href="./01-the-product.html">The product</a></li><li><a href="./02-vocabulary.html">Vocabulary</a></li><li><a href="./03-the-agent-harness.html">The agent harness</a></li><li><a href="./04-the-core.html">The Core</a></li><li><a href="./05-surfaces.html">Surfaces</a></li><li><a href="./06-modules.html">Modules</a></li><li><a href="./07-between-organizations.html">Between organizations</a></li><li><a href="./08-identity.html">Identity</a></li><li><a href="./09-data-model.html">Data model</a></li><li><a href="./10-offline-and-sync.html">Offline and sync</a></li><li><a href="./11-security.html">Security</a></li><li><a href="./12-compliance.html">Compliance</a></li><li><a href="./13-central-services-and-builders.html">Central services and builders</a></li><li><a href="./14-the-content-pipeline.html">The content pipeline</a></li><li><a href="./15-connectors-and-third-party-sync.html">Connectors and third-party sync</a></li><li><a href="./16-commerce-and-pricing.html">Commerce and pricing</a></li><li><a href="./17-stack-and-deployment.html">Stack and deployment</a></li><li><a href="./18-non-functional-requirements.html">Non-functional requirements</a></li><li><a href="./19-roles.html" aria-current="page" class="active">Roles</a></li><li><a href="./20-the-mvp.html">The MVP</a></li><li><a href="./21-open-questions.html">Open questions</a></li><li><a href="./22-where-the-sources-disagree.html">Where the sources disagree</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">Specifications</nav>
+    <article class="prose">
+<h1 id="roles" tabindex="-1"><a class="heading-anchor" href="#roles" aria-hidden="true">#</a> Roles</h1>
+<p><strong>Decided.</strong> Permissions are role templates (what actions) crossed with per-user scopes (geographic, team, campaign, or unscoped); templates stack additively and explicit revocations win; organizations may define custom templates. Modules contribute templates through their manifests.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Role</th>
+<th>Scope</th>
+<th>May</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OA</td>
+<td>Organization Admin</td>
+<td>Whole instance</td>
+<td>Everything: staff and roles, organization settings, all data, billing, time-bound delegation, spokesperson designation, emergency publish bypass, designations for the harness, provider policy</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Deputy</td>
+<td>Near-admin</td>
+<td>Manage staff, run operations, see all data; not billing, admin revocation or deleting the organization</td>
+</tr>
+<tr>
+<td>CD</td>
+<td>Communications Director</td>
+<td>Staff</td>
+<td>Email, SMS and WhatsApp campaigns; social scheduling; engagement analytics; templates and lists; press operations</td>
+</tr>
+<tr>
+<td>FiD</td>
+<td>Finance Director</td>
+<td>Staff</td>
+<td>Donation forms and processors; financial reports and export; refunds and recurring; cash; compliance reports; fraud review</td>
+</tr>
+<tr>
+<td>FD</td>
+<td>Field Director</td>
+<td>Staff</td>
+<td>Canvassing and turf; registration drives; phone banks and scripts; field analytics</td>
+</tr>
+<tr>
+<td>VC</td>
+<td>Volunteer Coordinator</td>
+<td>Staff</td>
+<td>Recruit, approve and onboard volunteers; shifts, events, tasks; message volunteers; hours</td>
+</tr>
+<tr>
+<td>DM</td>
+<td>Data Manager</td>
+<td>Staff</td>
+<td>Import, export and cleaning; the voter file; segmentation; queries; the dedup review queue</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Editor / Approver</td>
+<td>Content</td>
+<td>Editor: review, request revision with a comment, escalate. Approver: final approval, revise or reject</td>
+</tr>
+<tr>
+<td>V</td>
+<td>Volunteer</td>
+<td>Own assignments</td>
+<td>Shifts, tasks and events; offline canvassing and phone-bank tools; own activity and profile. Cannot see others' personal data or financials, send mass communications, export, or edit the CRM beyond their own canvass data</td>
+</tr>
+<tr>
+<td>TL</td>
+<td>Volunteer Team Lead</td>
+<td>Own team, one operation</td>
+<td>Roster, check-in, team turf progress, in-operation reassignment, flagging issues, a team dashboard. Cannot create shifts or turfs</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Candidate</td>
+<td>Curated</td>
+<td>Dashboards, public profile, fundraising totals, schedule, internal messaging, approval of public content</td>
+</tr>
+<tr>
+<td>S</td>
+<td>Supporter</td>
+<td>Self</td>
+<td>Profile, donation history, consent preferences, public RSVPs, donating</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Platform Admin</td>
+<td>Outside any instance</td>
+<td>Provision, suspend and decommission; billing across clients; monitoring; deployments. No impersonation. Read access is <strong>Open</strong> (<a href="./11-security.html">§ 11</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Every role template except Supporter has a role coach (<a href="./03-the-agent-harness.html#38-personas-and-coaches">§ 3.8</a>). The corpus records one gap and leaves it: there is no role for a standing local-group leader.</p>
+
+    </article>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

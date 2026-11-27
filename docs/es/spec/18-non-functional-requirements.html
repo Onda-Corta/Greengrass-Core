@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" data-base="../../" data-no-results="No hay resultados para">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Requisitos no funcionales · Greengrass Core</title>
+<meta name="description" content="Requisitos no funcionales — Especificación de Greengrass.">
+<link rel="alternate" hreflang="en" href="../../spec/18-non-functional-requirements.html">
+<link rel="alternate" hreflang="es" href="./18-non-functional-requirements.html">
+<link rel="alternate" hreflang="x-default" href="../../spec/18-non-functional-requirements.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Alternar navegación" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../../es/index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Greengrass Core</strong><small>Especificación</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Buscar en la documentación…" autocomplete="off" aria-label="Buscar en la documentación">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Idioma"><a class="lang-opt" href="../../spec/18-non-functional-requirements.html" hreflang="en" lang="en" title="View this page in English">EN</a><span class="lang-opt active" aria-current="true">ES</span></nav>
+  <button type="button" class="theme-toggle" aria-label="Alternar modo oscuro" title="Alternar modo oscuro">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Navegación de la documentación">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Inicio<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Greengrass Core</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Especificaciones<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">Cómo leer esta especificación</a></li><li><a href="./01-the-product.html">El producto</a></li><li><a href="./02-vocabulary.html">Vocabulario</a></li><li><a href="./03-the-agent-harness.html">El arnés de agentes</a></li><li><a href="./04-the-core.html">El Core</a></li><li><a href="./05-surfaces.html">Superficies</a></li><li><a href="./06-modules.html">Módulos</a></li><li><a href="./07-between-organizations.html">Entre organizaciones</a></li><li><a href="./08-identity.html">Identidad</a></li><li><a href="./09-data-model.html">Modelo de datos</a></li><li><a href="./10-offline-and-sync.html">Sin conexión y sincronización</a></li><li><a href="./11-security.html">Seguridad</a></li><li><a href="./12-compliance.html">Cumplimiento</a></li><li><a href="./13-central-services-and-builders.html">Servicios centrales y constructores</a></li><li><a href="./14-the-content-pipeline.html">El flujo de contenido</a></li><li><a href="./15-connectors-and-third-party-sync.html">Conectores y sincronización con terceros</a></li><li><a href="./16-commerce-and-pricing.html">Comercio y precios</a></li><li><a href="./17-stack-and-deployment.html">Stack y despliegue</a></li><li><a href="./18-non-functional-requirements.html" aria-current="page" class="active">Requisitos no funcionales</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">El MVP</a></li><li><a href="./21-open-questions.html">Preguntas abiertas</a></li><li><a href="./22-where-the-sources-disagree.html">Dónde discrepan las fuentes</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">Especificaciones</nav>
+    <article class="prose">
+<h1 id="requisitos-no-funcionales" tabindex="-1"><a class="heading-anchor" href="#requisitos-no-funcionales" aria-hidden="true">#</a> Requisitos no funcionales</h1>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Requisito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rendimiento en 3G</td>
+<td>JavaScript inicial por debajo de 150 KB comprimido con gzip; CSS por debajo de 30 KB; First Contentful Paint por debajo de 2 s; interactivo por debajo de 4 s; fragmentos por ruta por debajo de 50 KB; sin fuentes web</td>
+</tr>
+<tr>
+<td>Dispositivos</td>
+<td>Prioridad móvil; Android de gama baja; el escritorio es la experiencia ampliada; áreas táctiles de 44 px, 56 px en modo de campo</td>
+</tr>
+<tr>
+<td>Paneles</td>
+<td>Sondeo periódico, no WebSockets: 30 s los operativos, 5 min los de campaña, 15 min los administrativos y del candidato; indicador de actualidad obligatorio y actualización manual; en pausa cuando la pestaña no está visible</td>
+</tr>
+<tr>
+<td>Día de elecciones</td>
+<td>Diez veces la carga normal; paneles en menos de 30 s; retraso de sincronización por debajo de 2 min; sincronización cada 30 s con conexión; cargas solo de estado; gana lo más reciente</td>
+</tr>
+<tr>
+<td>Volumen de eventos</td>
+<td>Miles de eventos por día por instancia, no millones por segundo</td>
+</tr>
+<tr>
+<td>Idiomas</td>
+<td>Español, inglés, portugués, tailandés, hindi e idiomas regionales, árabe, francés; tres sistemas de escritura; LTR y RTL con propiedades lógicas de CSS; ICU MessageFormat; traducción asistida por IA con revisión humana, obligatoria para los textos de seguridad, legales, de consentimiento y de donación; idioma negociado desde la preferencia de la cuenta, después el valor por defecto del cliente, después el navegador, después el inglés</td>
+</tr>
+<tr>
+<td>Accesibilidad</td>
+<td>WCAG 2.1 AA; perfiles públicos renderizados en el servidor</td>
+</tr>
+<tr>
+<td>Conservación de los datos del día de elecciones</td>
+<td>10 años</td>
+</tr>
+<tr>
+<td>Escala</td>
+<td>El electorado de India (más de 900 millones) se nombra como un reto de almacenamiento y rendimiento, todavía sin especificar</td>
+</tr>
+</tbody>
+</table>
+
+    </article>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

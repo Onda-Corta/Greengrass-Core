@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" data-base="../../" data-no-results="No hay resultados para">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El MVP · Greengrass Core</title>
+<meta name="description" content="El MVP — Especificación de Greengrass.">
+<link rel="alternate" hreflang="en" href="../../spec/20-the-mvp.html">
+<link rel="alternate" hreflang="es" href="./20-the-mvp.html">
+<link rel="alternate" hreflang="x-default" href="../../spec/20-the-mvp.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Alternar navegación" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../../es/index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Greengrass Core</strong><small>Especificación</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Buscar en la documentación…" autocomplete="off" aria-label="Buscar en la documentación">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Idioma"><a class="lang-opt" href="../../spec/20-the-mvp.html" hreflang="en" lang="en" title="View this page in English">EN</a><span class="lang-opt active" aria-current="true">ES</span></nav>
+  <button type="button" class="theme-toggle" aria-label="Alternar modo oscuro" title="Alternar modo oscuro">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Navegación de la documentación">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Inicio<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Greengrass Core</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Especificaciones<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">Cómo leer esta especificación</a></li><li><a href="./01-the-product.html">El producto</a></li><li><a href="./02-vocabulary.html">Vocabulario</a></li><li><a href="./03-the-agent-harness.html">El arnés de agentes</a></li><li><a href="./04-the-core.html">El Core</a></li><li><a href="./05-surfaces.html">Superficies</a></li><li><a href="./06-modules.html">Módulos</a></li><li><a href="./07-between-organizations.html">Entre organizaciones</a></li><li><a href="./08-identity.html">Identidad</a></li><li><a href="./09-data-model.html">Modelo de datos</a></li><li><a href="./10-offline-and-sync.html">Sin conexión y sincronización</a></li><li><a href="./11-security.html">Seguridad</a></li><li><a href="./12-compliance.html">Cumplimiento</a></li><li><a href="./13-central-services-and-builders.html">Servicios centrales y constructores</a></li><li><a href="./14-the-content-pipeline.html">El flujo de contenido</a></li><li><a href="./15-connectors-and-third-party-sync.html">Conectores y sincronización con terceros</a></li><li><a href="./16-commerce-and-pricing.html">Comercio y precios</a></li><li><a href="./17-stack-and-deployment.html">Stack y despliegue</a></li><li><a href="./18-non-functional-requirements.html">Requisitos no funcionales</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html" aria-current="page" class="active">El MVP</a></li><li><a href="./21-open-questions.html">Preguntas abiertas</a></li><li><a href="./22-where-the-sources-disagree.html">Dónde discrepan las fuentes</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">Especificaciones</nav>
+    <article class="prose">
+<h1 id="el-mvp" tabindex="-1"><a class="heading-anchor" href="#el-mvp" aria-hidden="true">#</a> El MVP</h1>
+<p><strong>Decidido.</strong> El MVP es el Core más el módulo Fideicomiso de coalición, y prueba una sola tesis: que las organizaciones políticas soberanas van a juntar sus datos bajo las reglas correctas. Dos partidos —el MVC, en NationBuilder, y el PIP, cuyas herramientas no se conocen— suben los datos de contacto que ya tienen. La plataforma le muestra a cada uno a quién conocen entre todos y dónde se solapan, sin que ningún miembro vea los registros no solapados de otro. La única funcionalidad es la supresión mutua: un sí o no de «contactado en los últimos N días» por registro, que se consulta antes del envío propio de cada partido. El <code>support_level</code> y las <code>tags</code> del MVC nunca entran en la vista compartida.</p>
+<p>La construcción son unas doce pantallas: autenticación, una puesta en marcha recortada con BYOK, importación, el contrato de intercambio, miembros, el universo compartido, un registro de auditoría multilateral y un libro de contribuciones. Sin migración, sin app de campo, sin modo sin conexión. Se conserva del diseño completo: BYOK, el registro de auditoría inmutable, el event sourcing y el esquema general de contratos detrás de una UI angosta. Gobernanza: sin organización líder; un custodio por miembro; unanimidad para ampliar, decisión unilateral para restringir; el estancamiento es una funcionalidad; la plataforma nunca desempata; una vista compartida, nunca un maestro compartido; una salida ensayada con exportación completa. Las fases van de una etapa manual de Mago de Oz (de noviembre de 2026 a enero de 2027) a la construcción (de febrero a junio de 2027), un piloto en vivo (de julio de 2027 a enero de 2028) y una prueba de retiro (febrero de 2028), con un punto de decisión en marzo de 2028, nunca durante la campaña de 2028. Los criterios de cancelación están predefinidos. La inteligencia de comunicaciones espera a ese punto de decisión, salvo la Iteración 0, el sondeo de corpus en Brasil y en India o Líbano, que corre ahora.</p>
+<p>Las capacidades que llevan los demás módulos —trabajo de campo con corte de territorios y guiones con ramificaciones, jornadas de inscripción de votantes, jornadas de llamadas desde los teléfonos propios de los voluntarios, GOTV con puntos de concentración, llamadas de seguimiento, transporte a las urnas y observación electoral, recaudación de fondos con donaciones recurrentes, promesas de donación, cadena de custodia del efectivo y repartos entre alianzas, eventos con registro de entrada sin conexión, operaciones de prensa con comunicados, listas de medios, voceros y registro de cobertura, acciones de activismo y peticiones, mensajería interna cifrada de extremo a extremo con un centro de mando— están especificadas en las especificaciones de dominio y todas son posteriores al MVP.</p>
+
+    </article>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

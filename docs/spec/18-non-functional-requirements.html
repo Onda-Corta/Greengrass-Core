@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../" data-no-results="No results for">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Non-functional requirements · Greengrass Core</title>
+<meta name="description" content="Non-functional requirements — Greengrass specification.">
+<link rel="alternate" hreflang="en" href="./18-non-functional-requirements.html">
+<link rel="alternate" hreflang="es" href="../es/spec/18-non-functional-requirements.html">
+<link rel="alternate" hreflang="x-default" href="./18-non-functional-requirements.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Greengrass Core</strong><small>Specification</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Search docs…" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Language"><span class="lang-opt active" aria-current="true">EN</span><a class="lang-opt" href="../es/spec/18-non-functional-requirements.html" hreflang="es" lang="es" title="Ver esta página en español">ES</a></nav>
+  <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Home<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Greengrass Core</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Specifications<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">How to read this specification</a></li><li><a href="./01-the-product.html">The product</a></li><li><a href="./02-vocabulary.html">Vocabulary</a></li><li><a href="./03-the-agent-harness.html">The agent harness</a></li><li><a href="./04-the-core.html">The Core</a></li><li><a href="./05-surfaces.html">Surfaces</a></li><li><a href="./06-modules.html">Modules</a></li><li><a href="./07-between-organizations.html">Between organizations</a></li><li><a href="./08-identity.html">Identity</a></li><li><a href="./09-data-model.html">Data model</a></li><li><a href="./10-offline-and-sync.html">Offline and sync</a></li><li><a href="./11-security.html">Security</a></li><li><a href="./12-compliance.html">Compliance</a></li><li><a href="./13-central-services-and-builders.html">Central services and builders</a></li><li><a href="./14-the-content-pipeline.html">The content pipeline</a></li><li><a href="./15-connectors-and-third-party-sync.html">Connectors and third-party sync</a></li><li><a href="./16-commerce-and-pricing.html">Commerce and pricing</a></li><li><a href="./17-stack-and-deployment.html">Stack and deployment</a></li><li><a href="./18-non-functional-requirements.html" aria-current="page" class="active">Non-functional requirements</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">The MVP</a></li><li><a href="./21-open-questions.html">Open questions</a></li><li><a href="./22-where-the-sources-disagree.html">Where the sources disagree</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">Specifications</nav>
+    <article class="prose">
+<h1 id="non-functional-requirements" tabindex="-1"><a class="heading-anchor" href="#non-functional-requirements" aria-hidden="true">#</a> Non-functional requirements</h1>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Performance on 3G</td>
+<td>Initial JavaScript under 150 KB gzipped; CSS under 30 KB; first contentful paint under 2 s; interactive under 4 s; per-route chunks under 50 KB; no web fonts</td>
+</tr>
+<tr>
+<td>Devices</td>
+<td>Mobile-first; low-end Android; desktop is the enhanced experience; touch targets 44 px, 56 px in field mode</td>
+</tr>
+<tr>
+<td>Dashboards</td>
+<td>Polling, not WebSockets: 30 s operational, 5 min campaign, 15 min admin and candidate; a mandatory freshness indicator and manual refresh; paused when the tab is hidden</td>
+</tr>
+<tr>
+<td>Election day</td>
+<td>Ten times normal load; dashboards within 30 s; sync lag under 2 min; 30 s sync when connected; status-only payloads; recency wins</td>
+</tr>
+<tr>
+<td>Event volume</td>
+<td>Thousands of events per day per instance, not millions per second</td>
+</tr>
+<tr>
+<td>Languages</td>
+<td>Spanish, English, Portuguese, Thai, Hindi and regional languages, Arabic, French; three scripts; LTR and RTL by CSS logical properties; ICU MessageFormat; AI-assisted translation with human review, mandatory for security, legal, consent and donation text; locale negotiated from account preference, then the client's default, then the browser, then English</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>WCAG 2.1 AA; public profiles server-rendered</td>
+</tr>
+<tr>
+<td>Retention of election-day data</td>
+<td>10 years</td>
+</tr>
+<tr>
+<td>Scale</td>
+<td>India's electorate (900M+) is named as a storage and performance challenge, not yet specified</td>
+</tr>
+</tbody>
+</table>
+
+    </article>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

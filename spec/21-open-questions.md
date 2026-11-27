@@ -1,0 +1,42 @@
+# Open questions
+
+Grouped by where the answer would land. None has a recommendation attached here, including where an ADR offers one.
+
+**Product**
+1. The voter file as a Greengrass module outside the Core (ADR-022 recommends it; not decided).
+2. What happens to a disabled module's data.
+3. Operator access, including Onda Corta's, and what clients are told about who operates the shared infrastructure.
+4. The default chat channel.
+5. Crisis management and Polls & surveys: named in the catalogue, specified nowhere.
+
+**Pricing**
+6. What "cost" includes; how the commission is calculated; whether a free tier survives and with what allowance.
+
+**Coaching**
+7. Who may write a coach — Org Admin only, staff, team leads, or an alliance for its members over the bus. Also a security question, since written instructions are trusted by designation.
+8. Who writes and maintains the organizing knowledge coaches draw on, and in which languages.
+9. Who pays when a volunteer talks to a coach; what the default tier includes.
+
+**Identity and the bus**
+10. A donor's own record across organizations; account portability when an organization closes; a person-level sharing opt-out binding every organization.
+11. Matching people across instances beyond the suppression blind index.
+12. `Verify:` NATS stream export and import across accounts, leaf nodes, clusters and clouds.
+13. The proving spike (MVC CSV round trip, then suppression between two instances), unscheduled.
+
+**Connectors**
+14. Parsons as the connector layer; `Verify:` its NationBuilder connector and coverage, its licence, NationBuilder's API limits and webhooks.
+15. Whether Phase A's outbound sync joins the pilot.
+
+**Content**
+16. Approving from WhatsApp with no agent in the loop.
+
+**Owed artifacts**
+17. The provider settings screen; the audit viewer's channel facet; their screen-inventory and wireframe entries; re-tagging every wireframe by surface.
+18. A reconciliation pass over documents that still assume a shared platform identity.
+19. The backend framework.
+
+**Security and legal**
+20. The Moderate metadata tier's retention schedule; the duress decoy view; the full incident response plan; per-tier pricing and any mandatory minimum tier.
+21. For counsel: incorporation and corporate structure, FCRA, TSE registration, BYOK defensibility, platform liability for content, DPO obligations, warrant canary legality, end-to-end encryption legality, insurance; the CEE's reporting fields.
+
+**Domain specs** carry their own open lists (ballot tracking, exit polling, voice and video calls, paid social, clipping services, oppo-research legal basis, and others); they are not repeated here.

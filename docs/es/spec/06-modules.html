@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es" data-base="../../" data-no-results="No hay resultados para">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulos · Greengrass Core</title>
+<meta name="description" content="Módulos — Especificación de Greengrass.">
+<link rel="alternate" hreflang="en" href="../../spec/06-modules.html">
+<link rel="alternate" hreflang="es" href="./06-modules.html">
+<link rel="alternate" hreflang="x-default" href="../../spec/06-modules.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Alternar navegación" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../../es/index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Greengrass Core</strong><small>Especificación</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Buscar en la documentación…" autocomplete="off" aria-label="Buscar en la documentación">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Idioma"><a class="lang-opt" href="../../spec/06-modules.html" hreflang="en" lang="en" title="View this page in English">EN</a><span class="lang-opt active" aria-current="true">ES</span></nav>
+  <button type="button" class="theme-toggle" aria-label="Alternar modo oscuro" title="Alternar modo oscuro">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Navegación de la documentación">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Inicio<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Greengrass Core</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Especificaciones<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">Cómo leer esta especificación</a></li><li><a href="./01-the-product.html">El producto</a></li><li><a href="./02-vocabulary.html">Vocabulario</a></li><li><a href="./03-the-agent-harness.html">El arnés de agentes</a></li><li><a href="./04-the-core.html">El Core</a></li><li><a href="./05-surfaces.html">Superficies</a></li><li><a href="./06-modules.html" aria-current="page" class="active">Módulos</a></li><li><a href="./07-between-organizations.html">Entre organizaciones</a></li><li><a href="./08-identity.html">Identidad</a></li><li><a href="./09-data-model.html">Modelo de datos</a></li><li><a href="./10-offline-and-sync.html">Sin conexión y sincronización</a></li><li><a href="./11-security.html">Seguridad</a></li><li><a href="./12-compliance.html">Cumplimiento</a></li><li><a href="./13-central-services-and-builders.html">Servicios centrales y constructores</a></li><li><a href="./14-the-content-pipeline.html">El flujo de contenido</a></li><li><a href="./15-connectors-and-third-party-sync.html">Conectores y sincronización con terceros</a></li><li><a href="./16-commerce-and-pricing.html">Comercio y precios</a></li><li><a href="./17-stack-and-deployment.html">Stack y despliegue</a></li><li><a href="./18-non-functional-requirements.html">Requisitos no funcionales</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">El MVP</a></li><li><a href="./21-open-questions.html">Preguntas abiertas</a></li><li><a href="./22-where-the-sources-disagree.html">Dónde discrepan las fuentes</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">Especificaciones</nav>
+    <article class="prose">
+<h1 id="módulos" tabindex="-1"><a class="heading-anchor" href="#módulos" aria-hidden="true">#</a> Módulos</h1>
+<h2 id="61-el-contrato" tabindex="-1"><a class="heading-anchor" href="#61-el-contrato" aria-hidden="true">#</a> 6.1 El contrato</h2>
+<p><em>Propuesto</em>, salvo donde se indica. Todo módulo trae un manifiesto que declara:</p>
+<ul>
+<li><strong>Datos</strong> — las extensiones de esquema a las entidades del Core, sus propias tablas, las clases de conservación.</li>
+<li><strong>Dependencias</strong> — los módulos que requiere, y qué pasa con sus datos cuando se desactiva (<strong>Abierto</strong>: se conservan en solo lectura, se exportan o se purgan según el calendario operativo).</li>
+<li><strong>Eventos</strong> — lo que publica y consume en el bus.</li>
+<li><strong>Acceso</strong> — las plantillas de rol y los permisos que aporta.</li>
+<li><strong>Superficies</strong> — sus operaciones de chat, cada una marcada como de lectura o de escritura, con la tarjeta de confirmación para las escrituras; sus pantallas de administración y sus entradas de navegación; sus capacidades de campo y su comportamiento sin conexión.</li>
+<li><strong>Servicios</strong> — los servicios centrales a los que llama, y por lo tanto los derechos de uso que necesita.</li>
+<li><strong>Perímetro</strong> — qué datos salen de la frontera de cifrado; qué niveles de aislamiento y jurisdicciones admite.</li>
+<li><strong>Arnés</strong> — las personas que aporta, las fuentes de contexto que ofrece para designación, las clases de datos que tocan sus operaciones.</li>
+<li><strong>Situación frente a la postura</strong> — alcance de lectura, capacidad de invocar herramientas, autonomía y amplitud de credenciales, declaradas contra el <a href="./03-the-agent-harness.html">§ 3</a>. Dentro de la postura: sin revisión. Más allá: una ADR nueva.</li>
+</ul>
+<p>Los módulos propios vienen en la imagen de despliegue y se activan por derecho de uso; no hay despliegues por módulo, y nada está activado por defecto. <strong>Decidido:</strong> los módulos los construye primero el propio proyecto, y el contrato se diseña para que terceros aprobados puedan construir después —lo que exige paridad de la API, el manifiesto, paquetes firmados y ninguna API de uso solo interno desde el principio.</p>
+<h2 id="62-el-catálogo" tabindex="-1"><a class="heading-anchor" href="#62-el-catálogo" aria-hidden="true">#</a> 6.2 El catálogo</h2>
+<p><em>Propuesto</em>; los nombres son los del lado del producto.</p>
+<table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Se apoya en</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monitoreo de radio y TV</td>
+<td>Captura (medios de difusión, transcritos), grafo de actores</td>
+<td>Condicionado al sondeo de corpus de la Iteración 0; la transcripción es un costo medido</td>
+</tr>
+<tr>
+<td>Monitoreo de redes</td>
+<td>Captura (cuentas públicas)</td>
+<td>Condicionado a la Iteración 0; solo cuentas públicas</td>
+</tr>
+<tr>
+<td>Resumen de prensa</td>
+<td>Captura (prensa), constructor de texto</td>
+<td>Condicionado a la Iteración 0</td>
+</tr>
+<tr>
+<td>Constructor de artes publicitarios</td>
+<td>Constructores, flujo de contenido, plantillas de identidad visual</td>
+<td>Las imágenes generadas llevan las condiciones de consentimiento y procedencia del <a href="./13-central-services-and-builders.html">§ 13</a></td>
+</tr>
+<tr>
+<td>Distribución de contenido</td>
+<td>Transporte por canal, flujo de contenido, CRM</td>
+<td>Contacto, prensa y redes</td>
+</tr>
+<tr>
+<td>Manejo de crisis</td>
+<td>Monitoreo, libro de afirmaciones, puntos de mensaje</td>
+<td>Nombrado, sin especificar</td>
+</tr>
+<tr>
+<td>Encuestas y sondeos</td>
+<td>CRM, transporte por canal</td>
+<td>Nombrado, sin especificar; las encuestas propias de un cliente nunca entran al corpus compartido</td>
+</tr>
+<tr>
+<td>Manejo de eventos y voluntarios</td>
+<td>CRM</td>
+<td>Registro de entrada en campo</td>
+</tr>
+<tr>
+<td>Recaudación y pagos</td>
+<td>CRM, adaptadores de pago</td>
+<td><strong>Decidido:</strong> un solo módulo con una capa de pagos compartida (los adaptadores) y el manejo de donaciones encima: límites de contribución, informes de financiamiento de campañas, repartos entre miembros de la alianza</td>
+</tr>
+<tr>
+<td>Operaciones de calle</td>
+<td>Padrón electoral, motor sin conexión</td>
+<td>Trabajo de campo, inscripción de votantes, GOTV</td>
+</tr>
+<tr>
+<td>Padrón electoral</td>
+<td>CRM del Core</td>
+<td><strong>Recomendado, no decidido</strong> como módulo de Greengrass fuera del Core, que no contiene nada electoral. Hasta que se decida, los datos de votantes se quedan en el registro de la Persona como muestra el <a href="./09-data-model.html">§ 9</a></td>
+</tr>
+<tr>
+<td>Análisis electoral</td>
+<td>Análisis, Padrón electoral, geografía</td>
+<td>Sin iteración asignada</td>
+</tr>
+<tr>
+<td>Fideicomiso de coalición</td>
+<td>CRM, bus, supresión mutua</td>
+<td>El MVP (<a href="./20-the-mvp.html">§ 20</a>); alianzas de partidos</td>
+</tr>
+<tr>
+<td>Investigación de la oposición e investigación propia</td>
+<td>Análisis, compartimentos</td>
+<td>Revisión legal por país</td>
+</tr>
+<tr>
+<td>Activismo</td>
+<td>CRM, constructor de texto</td>
+<td>Páginas públicas</td>
+</tr>
+</tbody>
+</table>
+<p>No son módulos: el Agente de Campaña (una persona más un conjunto de módulos) y los conectores.</p>
+
+    </article>
+  </main>
+  <div class="toc-rail"><nav class="toc" aria-label="En esta página"><div class="toc-label">En esta página</div><ul><li class="toc-2"><a href="#61-el-contrato"># 6.1 El contrato</a></li><li class="toc-2"><a href="#62-el-catálogo"># 6.2 El catálogo</a></li></ul></nav></div>
+</div>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

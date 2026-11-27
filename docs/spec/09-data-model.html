@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../" data-no-results="No results for">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data model · Greengrass Core</title>
+<meta name="description" content="Data model — Greengrass specification.">
+<link rel="alternate" hreflang="en" href="./09-data-model.html">
+<link rel="alternate" hreflang="es" href="../es/spec/09-data-model.html">
+<link rel="alternate" hreflang="x-default" href="./09-data-model.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Greengrass Core</strong><small>Specification</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Search docs…" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Language"><span class="lang-opt active" aria-current="true">EN</span><a class="lang-opt" href="../es/spec/09-data-model.html" hreflang="es" lang="es" title="Ver esta página en español">ES</a></nav>
+  <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Home<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Greengrass Core</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Specifications<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">How to read this specification</a></li><li><a href="./01-the-product.html">The product</a></li><li><a href="./02-vocabulary.html">Vocabulary</a></li><li><a href="./03-the-agent-harness.html">The agent harness</a></li><li><a href="./04-the-core.html">The Core</a></li><li><a href="./05-surfaces.html">Surfaces</a></li><li><a href="./06-modules.html">Modules</a></li><li><a href="./07-between-organizations.html">Between organizations</a></li><li><a href="./08-identity.html">Identity</a></li><li><a href="./09-data-model.html" aria-current="page" class="active">Data model</a></li><li><a href="./10-offline-and-sync.html">Offline and sync</a></li><li><a href="./11-security.html">Security</a></li><li><a href="./12-compliance.html">Compliance</a></li><li><a href="./13-central-services-and-builders.html">Central services and builders</a></li><li><a href="./14-the-content-pipeline.html">The content pipeline</a></li><li><a href="./15-connectors-and-third-party-sync.html">Connectors and third-party sync</a></li><li><a href="./16-commerce-and-pricing.html">Commerce and pricing</a></li><li><a href="./17-stack-and-deployment.html">Stack and deployment</a></li><li><a href="./18-non-functional-requirements.html">Non-functional requirements</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">The MVP</a></li><li><a href="./21-open-questions.html">Open questions</a></li><li><a href="./22-where-the-sources-disagree.html">Where the sources disagree</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">Specifications</nav>
+    <article class="prose">
+<h1 id="data-model" tabindex="-1"><a class="heading-anchor" href="#data-model" aria-hidden="true">#</a> Data model</h1>
+<p><strong>Decided</strong> unless marked. Entity names below are the schema's and keep <em>tenant</em>.</p>
+<h2 id="91-platform-level-metadata-only-no-record-of-any-person" tabindex="-1"><a class="heading-anchor" href="#91-platform-level-metadata-only-no-record-of-any-person" aria-hidden="true">#</a> 9.1 Platform level (metadata only; no record of any person)</h2>
+<table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>Key fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TenantRegistration</code></td>
+<td>entity_type (alliance / party_org / candidate), country, hosting_tier, encryption_model (byok / managed), key reference, affiliations[], billing_info, entitlements[], status</td>
+</tr>
+<tr>
+<td><code>Affiliation</code></td>
+<td>parent, child, affiliation_type (alliance_member / party_candidate), sharing_contract, billing_mode (member_pays / alliance_pays), status</td>
+</tr>
+<tr>
+<td><code>ServiceCatalogueEntry</code></td>
+<td>service, countries[], hosting_tiers[], supplier, unit, pass-through unit price, allocation_method, data_leaves_perimeter</td>
+</tr>
+<tr>
+<td><code>Entitlement</code></td>
+<td>tenant, catalogue_entry, scoped credential reference, acknowledged_perimeter_exit, spend_cap, billed_to, status, enabled_by</td>
+</tr>
+<tr>
+<td><code>UsageEvent</code></td>
+<td>tenant, entitlement, actor (always a person; channel and trigger record harness mediation), contract_reference, units, supplier_cost, billed_to, occurred_at. Audit tier; no content</td>
+</tr>
+</tbody>
+</table>
+<h2 id="92-instance-level" tabindex="-1"><a class="heading-anchor" href="#92-instance-level" aria-hidden="true">#</a> 9.2 Instance level</h2>
+<table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Account</code></td>
+<td>One per person who logs in to this instance: encrypted phone and email, name, language_preference, communication_preferences per channel and purpose, passkey credentials, trusted contacts</td>
+</tr>
+<tr>
+<td><code>Person</code> (the omni-list record)</td>
+<td>account_id nullable; record_types[] (voter / donor / volunteer / supporter / contact / candidate / staff); voter_data (precinct, registration_status, voting_history as participation only, support_score, demographics); donor_data (history, recurring, compliance_info encrypted); volunteer_data (role_templates, scopes, team, shifts, hours, training_completion with <code>required_before_field</code>); tags, segments, communication_history, household, notes (encrypted), merged_from[], external-ID crosswalk</td>
+</tr>
+<tr>
+<td><code>Campaign</code></td>
+<td>type (electoral / advocacy / voter_registration / fundraising / gotv), status, geographic_scope, parent</td>
+</tr>
+<tr>
+<td><code>GeographicArea</code></td>
+<td>Hierarchical, levels configurable per country, GeoJSON boundary in WGS 84; pre-loaded for the five target countries, importable elsewhere</td>
+</tr>
+<tr>
+<td><code>Turf</code></td>
+<td>Ordered walk list → Person, assignee, status, stats; campaign-defined, not administrative</td>
+</tr>
+<tr>
+<td><code>CanvassingInteraction</code></td>
+<td>person, canvasser, turf, contact_result, script_responses, notes (encrypted), recorded_at on device, synced_at on server, device_id, location</td>
+</tr>
+<tr>
+<td><code>CanvassingScript</code></td>
+<td>Versioned; active shifts are version-locked; templates are copies</td>
+</tr>
+<tr>
+<td><code>Donation</code></td>
+<td>amount, currency, type, method (card / pix / upi / promptpay / cash …), covers_fees, event and ticket fields (tickets are donations), compliance_data (encrypted), audit trail</td>
+</tr>
+<tr>
+<td><code>Event</code></td>
+<td>type, rsvp_settings, rsvps[], attendance[]</td>
+</tr>
+<tr>
+<td><code>Communication</code></td>
+<td>channel (email / sms / whatsapp), purpose (transactional / event / fundraising / gotv / activism / newsletter), segment, stats</td>
+</tr>
+<tr>
+<td><code>ContentItem</code></td>
+<td>content_type, variants[] {language BCP 47, body, status (draft / ai_generated / human_reviewed / published), reviewed_by}, source_language; rounds and versioned assets per <a href="./14-the-content-pipeline.html">§ 14</a></td>
+</tr>
+<tr>
+<td><code>AuditEntry</code></td>
+<td>actor (a person, or a Platform Admin on the separate platform trail), action, entity, encrypted diff, ip, device, timestamp; channel and trigger for harness-mediated actions</td>
+</tr>
+</tbody>
+</table>
+<h2 id="93-integrity-rules" tabindex="-1"><a class="heading-anchor" href="#93-integrity-rules" aria-hidden="true">#</a> 9.3 Integrity rules</h2>
+<ul>
+<li><strong>Full audit trail.</strong> Every mutation logged; immutable, undeletable by anyone including a Platform Admin, who has a separate immutable trail of their own. Reads are not logged, except on compartmented records.</li>
+<li><strong>Dedup by composite matching.</strong> Mobile phone (E.164) primary, email secondary, national or voter ID definitive, name plus address fuzzy; weights per deployment. Three tiers: 95% and above auto-merges with an audit entry and a 30-day rollback window; 70–94% goes to a review queue; below 70% is ignored. Thresholds are configurable per organization. Suggest-and-confirm is the rule everywhere else; sync never merges on its own.</li>
+<li><strong>Merge-and-flag on conflict.</strong> Conflicting records from different devices are both kept and flagged for the Data Manager. Automatic rules for the uncontentious: last write wins on simple fields, additive merge on interactions, server wins on assignments, client wins on in-progress field work.</li>
+<li><strong>Full export.</strong> All data with relationships, in open formats with a documented schema, as a contractual portability guarantee. An export over 100 records requires a reason from a fixed list, logged.</li>
+<li><strong>Dynamic segments</strong> refresh on access and daily; the screen shows when.</li>
+</ul>
+<h2 id="94-data-classes" tabindex="-1"><a class="heading-anchor" href="#94-data-classes" aria-hidden="true">#</a> 9.4 Data classes</h2>
+<p>The router's three classes — public, personal, compartmented — and where each may go are in <a href="./03-the-agent-harness.html#33-the-model-router">§ 3.3</a>. Two further rules apply to storage: high-sensitivity fields get application-level encryption (a blind index for phone, email and national ID; decrypt-on-read for notes, compliance data and support scores), and all political data is treated as sensitive everywhere, at the LGPD/GDPR level.</p>
+<h2 id="95-retention-tiers" tabindex="-1"><a class="heading-anchor" href="#95-retention-tiers" aria-hidden="true">#</a> 9.5 Retention tiers</h2>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Holds</th>
+<th>Default</th>
+<th>Bounds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operational</td>
+<td>Message bodies, attachments, canvass responses, GOTV data, shift logs, prompt and response bodies</td>
+<td>2 years</td>
+<td>90 days to 5 years, Org Admin sets</td>
+</tr>
+<tr>
+<td>Compliance</td>
+<td>Donations, receipts, tax documents, filings</td>
+<td>Per local law</td>
+<td>5 to 10 years; not deletable before the legal minimum</td>
+</tr>
+<tr>
+<td>Audit trail</td>
+<td>Action metadata only, model-call metadata included</td>
+<td>Indefinite</td>
+<td>Not deletable</td>
+</tr>
+<tr>
+<td>Import rollback</td>
+<td>Undo for imports</td>
+<td>30 days</td>
+<td>7 to 90 days; expires on its own</td>
+</tr>
+</tbody>
+</table>
+<p>A deletion request purges operational content and keeps the metadata skeleton; a compliance hold blocks purge until the legal minimum passes. Dossiers from opposition research expire at the end of the election cycle.</p>
+
+    </article>
+  </main>
+  <div class="toc-rail"><nav class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ul><li class="toc-2"><a href="#91-platform-level-metadata-only-no-record-of-any-person"># 9.1 Platform level (metadata only; no record of any person)</a></li><li class="toc-2"><a href="#92-instance-level"># 9.2 Instance level</a></li><li class="toc-2"><a href="#93-integrity-rules"># 9.3 Integrity rules</a></li><li class="toc-2"><a href="#94-data-classes"># 9.4 Data classes</a></li><li class="toc-2"><a href="#95-retention-tiers"># 9.5 Retention tiers</a></li></ul></nav></div>
+</div>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" data-base="../../" data-no-results="No hay resultados para">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entre organizaciones · Greengrass Core</title>
+<meta name="description" content="Entre organizaciones — Especificación de Greengrass.">
+<link rel="alternate" hreflang="en" href="../../spec/07-between-organizations.html">
+<link rel="alternate" hreflang="es" href="./07-between-organizations.html">
+<link rel="alternate" hreflang="x-default" href="../../spec/07-between-organizations.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Alternar navegación" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../../es/index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Greengrass Core</strong><small>Especificación</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Buscar en la documentación…" autocomplete="off" aria-label="Buscar en la documentación">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Idioma"><a class="lang-opt" href="../../spec/07-between-organizations.html" hreflang="en" lang="en" title="View this page in English">EN</a><span class="lang-opt active" aria-current="true">ES</span></nav>
+  <button type="button" class="theme-toggle" aria-label="Alternar modo oscuro" title="Alternar modo oscuro">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Navegación de la documentación">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Inicio<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Greengrass Core</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Especificaciones<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">Cómo leer esta especificación</a></li><li><a href="./01-the-product.html">El producto</a></li><li><a href="./02-vocabulary.html">Vocabulario</a></li><li><a href="./03-the-agent-harness.html">El arnés de agentes</a></li><li><a href="./04-the-core.html">El Core</a></li><li><a href="./05-surfaces.html">Superficies</a></li><li><a href="./06-modules.html">Módulos</a></li><li><a href="./07-between-organizations.html" aria-current="page" class="active">Entre organizaciones</a></li><li><a href="./08-identity.html">Identidad</a></li><li><a href="./09-data-model.html">Modelo de datos</a></li><li><a href="./10-offline-and-sync.html">Sin conexión y sincronización</a></li><li><a href="./11-security.html">Seguridad</a></li><li><a href="./12-compliance.html">Cumplimiento</a></li><li><a href="./13-central-services-and-builders.html">Servicios centrales y constructores</a></li><li><a href="./14-the-content-pipeline.html">El flujo de contenido</a></li><li><a href="./15-connectors-and-third-party-sync.html">Conectores y sincronización con terceros</a></li><li><a href="./16-commerce-and-pricing.html">Comercio y precios</a></li><li><a href="./17-stack-and-deployment.html">Stack y despliegue</a></li><li><a href="./18-non-functional-requirements.html">Requisitos no funcionales</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">El MVP</a></li><li><a href="./21-open-questions.html">Preguntas abiertas</a></li><li><a href="./22-where-the-sources-disagree.html">Dónde discrepan las fuentes</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">Especificaciones</nav>
+    <article class="prose">
+<h1 id="entre-organizaciones" tabindex="-1"><a class="heading-anchor" href="#entre-organizaciones" aria-hidden="true">#</a> Entre organizaciones</h1>
+<p><strong>Decidido.</strong> El flujo entre organizaciones son exportaciones de eventos entre instancias, filtradas por contrato. Ningún componente central guarda ni media los datos de otra organización.</p>
+<p><strong>El contrato de intercambio</strong> es el único mecanismo para el flujo de datos a través de cualquier límite trazado; los roles rigen solo dentro de un límite. Las partes son una alianza, un partido u organización, una candidatura, una campaña o un compartimento, mediante una referencia polimórfica a la parte. Un contrato concede campo por campo, con denegación por defecto. Los términos son uniformes en cada peldaño: unanimidad para ampliar una concesión, decisión unilateral para restringirla; la revocación nunca es silenciosa y corta el acceso continuo sin recuperar lo ya entregado; el estancamiento es el statu quo. La plataforma nunca es parte y nunca desempata. Las llaves se acotan a los contratos: las llaves de un contrato las generan y las tienen sus miembros, nunca la plataforma, y rotan con cada cambio de membresía. El consentimiento a nivel de la persona prevalece sobre los términos del contrato.</p>
+<p><strong>Los compartimentos</strong> son contratos cuyas partes son personas nombradas. La creación es unilateral, el crecimiento por unanimidad de los miembros actuales, la salida unilateral; un miembro que deja la organización pierde la condición de parte. Las lecturas de registros compartimentados se registran en los dos niveles de metadatos. La plataforma no tiene vía de lectura, sin excepción para soporte ni depuración.</p>
+<p><strong>El bus.</strong> El flujo de eventos de cada instancia lleva eventos de dominio (<code>person.created</code>, <code>consent.changed</code>, <code>interaction.recorded</code>, <code>donation.received</code>, <code>content.approved</code>) y eventos de uso. El <strong>filtro de exportación</strong>, un componente del Core, compila cada contrato en un filtro en el origen que se aplica antes de publicar, así que nada cruza en bruto; un cambio en el contrato recompila el filtro, y la revocación detiene ahí la exportación. Las versiones de esquema se declaran por exportación, y una exportación nunca emite una versión que la receptora no haya declarado. El <strong>destino de importación</strong>, un componente del Core, escribe los eventos entregados en el almacén de la receptora, marcados con su contrato y como no confiables: datos, nunca instrucciones. <code>consent.changed</code> cruza todo contrato que cubra a la persona antes que los demás eventos. Las cargas viajan cifradas con las llaves del contrato; cualquier retransmisor que opere la plataforma ve solo metadatos de enrutamiento. Los consumidores duraderos absorben la conectividad intermitente. Una alianza es una tercera instancia que se suscribe a las exportaciones de sus miembros y publica de vuelta campañas conjuntas, solicitudes de supresión y puntos de mensaje compartidos. <code>Verificar:</code> la exportación e importación de flujos de NATS JetStream entre cuentas, nodos hoja, clústeres separados y nubes separadas no está confirmada.</p>
+<p><strong>La supresión mutua</strong> es Entrega del Core, no una entrada del catálogo: una solicitud y respuesta sobre el bus, sobre un índice ciego con llave por contrato de alianza, que corre antes de cada envío como la tercera capa del momento del envío, después del consentimiento y los topes de frecuencia. Un miembro que no responde no es un veto. La deduplicación entre organizaciones más allá de ese índice ciego no tiene mecanismo y está <strong>Abierta</strong>.</p>
+<p><strong><code>alliance_pays</code>.</strong> Una afiliación lleva <code>billing_mode</code>: <code>member_pays</code> (por defecto) o <code>alliance_pays</code>, en el que la alianza paga los costos medidos de sus miembros. Los resultados aterrizan en la instancia del miembro bajo las llaves del miembro; quien paga ve servicio, unidades y costo, nunca contenido. Se fija en la puesta en marcha y se muestra en cada solicitud de afiliación; cambiarlo en una afiliación activa requiere a los dos Administradores de la organización.</p>
+
+    </article>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

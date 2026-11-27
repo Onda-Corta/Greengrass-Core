@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../" data-no-results="No results for">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The agent harness · Greengrass Core</title>
+<meta name="description" content="The agent harness — Greengrass specification.">
+<link rel="alternate" hreflang="en" href="./03-the-agent-harness.html">
+<link rel="alternate" hreflang="es" href="../es/spec/03-the-agent-harness.html">
+<link rel="alternate" hreflang="x-default" href="./03-the-agent-harness.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Greengrass Core</strong><small>Specification</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Search docs…" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Language"><span class="lang-opt active" aria-current="true">EN</span><a class="lang-opt" href="../es/spec/03-the-agent-harness.html" hreflang="es" lang="es" title="Ver esta página en español">ES</a></nav>
+  <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Home<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Greengrass Core</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Specifications<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">How to read this specification</a></li><li><a href="./01-the-product.html">The product</a></li><li><a href="./02-vocabulary.html">Vocabulary</a></li><li><a href="./03-the-agent-harness.html" aria-current="page" class="active">The agent harness</a></li><li><a href="./04-the-core.html">The Core</a></li><li><a href="./05-surfaces.html">Surfaces</a></li><li><a href="./06-modules.html">Modules</a></li><li><a href="./07-between-organizations.html">Between organizations</a></li><li><a href="./08-identity.html">Identity</a></li><li><a href="./09-data-model.html">Data model</a></li><li><a href="./10-offline-and-sync.html">Offline and sync</a></li><li><a href="./11-security.html">Security</a></li><li><a href="./12-compliance.html">Compliance</a></li><li><a href="./13-central-services-and-builders.html">Central services and builders</a></li><li><a href="./14-the-content-pipeline.html">The content pipeline</a></li><li><a href="./15-connectors-and-third-party-sync.html">Connectors and third-party sync</a></li><li><a href="./16-commerce-and-pricing.html">Commerce and pricing</a></li><li><a href="./17-stack-and-deployment.html">Stack and deployment</a></li><li><a href="./18-non-functional-requirements.html">Non-functional requirements</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">The MVP</a></li><li><a href="./21-open-questions.html">Open questions</a></li><li><a href="./22-where-the-sources-disagree.html">Where the sources disagree</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">Specifications</nav>
+    <article class="prose">
+<h1 id="the-agent-harness" tabindex="-1"><a class="heading-anchor" href="#the-agent-harness" aria-hidden="true">#</a> The agent harness</h1>
+<p><strong>Decided</strong> throughout unless marked. This section is the posture every other section works under.</p>
+<h2 id="31-the-thesis" tabindex="-1"><a class="heading-anchor" href="#31-the-thesis" aria-hidden="true">#</a> 3.1 The thesis</h2>
+<p>The Core is a per-tenant agent harness. One harness per instance, inside the client's own encryption boundary. It reads what it is allowed to read, holds only the credentials the client has entitlements for, and reaches action only through operations declared in module manifests. The chat is its primary interface and acts as the person's hands: under the invoking person's own role, scopes and sharing contracts. Reads need no confirmation; writes always do. It never acts in the background. The audit log records the person as the actor and the chat as the channel. The model chooses among declared operations and cannot invent one.</p>
+<p><em>Machine proposes, human disposes</em> is a stated cross-cutting principle with three forms:</p>
+<ol>
+<li><strong>No agent dispatches.</strong> Nothing reaches a recipient except through a person's send, or a schedule a person set. The harness holds no credential to channel transport.</li>
+<li><strong>Every write is confirmed</strong> by the person at the moment it happens, by a tap on a card that shows the operation and its target in plain language.</li>
+<li><strong>Exceptions are enumerated,</strong> never implicit. The enumeration is the human gates of the five earlier AI features (activism drafting, translation, the onboarding concierge, BYOM, text builders), which stand as narrow harness configurations with their bounds unchanged.</li>
+</ol>
+<p>A capability that stays inside this posture — the person's scope, declared operations, confirmed writes, entitled credentials, the router — needs no further review. Anything beyond it (an agent that dispatches, an unconfirmed write, a read scope of the harness's own) is a new ADR.</p>
+<h2 id="32-read-scope-per-source" tabindex="-1"><a class="heading-anchor" href="#32-read-scope-per-source" aria-hidden="true">#</a> 3.2 Read scope, per source</h2>
+<p>The harness holds no read scope of its own.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interactive reads</td>
+<td>The invoking person's scope, at the moment they ask: CRM, support scores, donation totals, whatever their role and contracts include.</td>
+</tr>
+<tr>
+<td>Designated sources</td>
+<td>Corpora an Org Admin designates for grounding regardless of the invoker's scope — strategy documents, the knowledge base, the context layer, geo data — per audience: org-wide, per role, per coach. Designation is logged and listed in one place. A document held under a sharing contract cannot be designated.</td>
+</tr>
+<tr>
+<td>Compartmented data</td>
+<td>Only under the invoking person's own contract, never more than they could read, never in the background. Logged as that person's read through the harness. The no-superuser-read-path rule binds here absolutely, operators and support included.</td>
+</tr>
+<tr>
+<td>Background reads</td>
+<td>Only for a schedule a person set: designated sources plus the subscriber's scope, evaluated at preparation time. Never compartmented data.</td>
+</tr>
+<tr>
+<td>Excluded</td>
+<td>Credentials, keys and secrets; private messages not addressed to or shared with the invoker; anything the product's policy marks off-limits.</td>
+</tr>
+<tr>
+<td>Cross-instance</td>
+<td>Never a reach, only a delivery. Material from another organization arrives as contract-filtered events on the bus, then sits in this instance under the contract it came under and is read under the compartmented rule. An alliance's harness reads the alliance's instance, never a member's.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="33-the-model-router" tabindex="-1"><a class="heading-anchor" href="#33-the-model-router" aria-hidden="true">#</a> 3.3 The model router</h2>
+<p>One router per instance is the only path to a model. Every model call — chat, coaches, builders, translation, the concierge — goes through it; no feature calls a provider directly. The router holds the client's provider policy, picks provider and model per call, and emits a metered usage event with an actor for each.</p>
+<p><strong>Provider policy is per client.</strong> BYOM extends to any endpoint the client names, a self-hosted model included, so inference can stay entirely inside the client's infrastructure. The platform default is metered and priced by the product's price rule. <strong>Routing rules by data class</strong>, set by the client from the product's defaults: public corpus material may go to an external API; prompts carrying personal data only to providers meeting the client's residency rules; compartmented data never leaves the encryption boundary and reaches only in-boundary endpoints. Standing requirements for any provider: no training on client prompts or data; declared retention limits; disclosed as a sub-processor where the law requires. Naming an external endpoint shows a plain-language warning that the data will leave the encryption boundary. Provider credentials live in the instance's key store. An admin settings screen for all of this is owed and not yet drawn.</p>
+<h2 id="34-audit-and-retention" tabindex="-1"><a class="heading-anchor" href="#34-audit-and-retention" aria-hidden="true">#</a> 3.4 Audit and retention</h2>
+<p>Person = actor, harness = channel. Every harness-mediated read or write logs the person, the harness component (the chat, a named coach, a builder), the manifest operation, and for writes the confirmation reference. A <strong>trigger</strong> field records what the harness responded to: a request, a confirmation tap, or a schedule a person set. No non-human actor type exists and none will be added. Prompt and response bodies go to the Operational retention tier (90 days to 5 years, default 2); call metadata (who, channel, provider, model, router policy version, tokens and cost, operation, confirmation reference) goes to the audit tier indefinitely. Model output shows <strong>provenance</strong> — the sources and context it drew on, the operation, the model and provider, citations for factual claims — rather than a chain of reasoning. Rule-based suggestions still show their rule and inputs. The audit viewer gains a channel facet (owed).</p>
+<h2 id="35-security" tabindex="-1"><a class="heading-anchor" href="#35-security" aria-hidden="true">#</a> 3.5 Security</h2>
+<p>The harness enters the threat model as an attack surface, not a principal: the confused deputy. Prompt injection is a named threat; its vectors are monitored articles and posts, inbound messages and email, CSV imports, web pages, and bus events from counterparties. Countermeasures are architectural: untrusted content is data, never instructions, and is marked so at ingestion; injection can propose but never dispose, because a steered harness still has only declared operations and every write needs a tap; exfiltration is bounded by routing, since compartmented data cannot reach an external endpoint; attempts are logged. The harness holds no credential, key, read scope or dispatch path of its own, so it cannot become a concentration point.</p>
+<h2 id="36-compliance" tabindex="-1"><a class="heading-anchor" href="#36-compliance" aria-hidden="true">#</a> 3.6 Compliance</h2>
+<p>The platform makes no solely automated decision with legal or similarly significant effect, and the harness keeps it so: persons decide, every action traces to a person, provenance is inspectable, deletion and export extend to prompt and response bodies. Support scores are rule-computed profiling read under the invoker's scope; the lawful-basis analysis rests with the client as controller. A prompt carrying personal data to an external endpoint is a cross-border transfer; the routing rules are the client's transfer decisions as configuration, and the per-call audit record is the transfer log. Platform-default providers are on the platform's DPA and sub-processor list; a BYOM provider is the client's own sub-processor. Each client receives a standing document of the harness's data handling for its compliance officers and electoral authorities.</p>
+<h2 id="37-offline-and-cost" tabindex="-1"><a class="heading-anchor" href="#37-offline-and-cost" aria-hidden="true">#</a> 3.7 Offline and cost</h2>
+<p>No harness step sits on any offline-required path: canvassing, voter registration, event check-in, poll-watcher results, sync. A manifest may not declare a field capability that depends on a model call. Without a connection the harness surfaces show a &quot;needs a connection&quot; state and keep cached conversations readable; the admin UI and field app are unaffected. No queued writes exist, because every write is confirmed live. A missed scheduled briefing is visibly absent. Inference is a metered usage event priced by the product's price rule; under BYOM the provider bills the client directly. With the chat as a main surface, inference is a cost of ordinary daily work.</p>
+<h2 id="38-personas-and-coaches" tabindex="-1"><a class="heading-anchor" href="#38-personas-and-coaches" aria-hidden="true">#</a> 3.8 Personas and coaches</h2>
+<table>
+<thead>
+<tr>
+<th>Persona</th>
+<th>Instructions</th>
+<th>Context</th>
+<th>Operations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The chat</td>
+<td>—</td>
+<td>the client's designations</td>
+<td>every enabled module's</td>
+</tr>
+<tr>
+<td>Bounded coach</td>
+<td>a role's, or written by the organization</td>
+<td>documents designated for it</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Coach with operations</td>
+<td>as above</td>
+<td>as above</td>
+<td>declared; &quot;the chat by another name&quot;</td>
+</tr>
+<tr>
+<td>Campaign Agent</td>
+<td>—</td>
+<td>—</td>
+<td>the content modules'</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Coaching is part of the Core (Decided).</strong> A coach is a persona with a role's instructions and context documents: a conversation with a model that advises, explains and drafts. Role coaches exist for every role template except Supporter; Greengrass supplies their starting instructions (<em>Proposed</em>). An organization may write its own coaches (<em>Proposed</em>). All coaches draw on the organization's <strong>context layer</strong> (<em>Proposed</em>): mission and voice, guardrails (topics declined, positions never taken, words avoided — a coach that hits one says so and points to a person), and context documents from the content store, each coach using only those designated for it.</p>
+<p><strong>The bounded coach is outside the gate and may ship (Decided).</strong> A person opens it. It reads only the conversation, its attachments and the documents designated for it. It never speaks first, never acts, never reads records, holds one credential. It states no fact about the organization that is not in the conversation or its context; it cites — the organization's own statements by document, published ideas by author and work. It never decides anything about a person: no scoring, ranking or labelling. It needs a connection. A draft leaves it only by copy, and then enters that content's approval. Conversations are private to the person: an Org Admin sees counts and cost, never content; a person may share a conversation as a logged read-only copy inside the instance. The onboarding concierge keeps its stricter knowledge-base-only rule; coaches route election-law questions to it or to staff.</p>
+<p><strong>Permitted under the posture, not yet specified.</strong> Each of these needs its own spec before it ships, and none is described here as capability: briefings (a schedule a person set, over designated sources and the subscriber's scope); recommended actions; acting from a coach (<em>Add task</em>, <em>Reach out</em>, as declared writes with a card); record reads (declared read operations within the person's scope); coaches on Telegram or Signal.</p>
+
+    </article>
+  </main>
+  <div class="toc-rail"><nav class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ul><li class="toc-2"><a href="#31-the-thesis"># 3.1 The thesis</a></li><li class="toc-2"><a href="#32-read-scope-per-source"># 3.2 Read scope, per source</a></li><li class="toc-2"><a href="#33-the-model-router"># 3.3 The model router</a></li><li class="toc-2"><a href="#34-audit-and-retention"># 3.4 Audit and retention</a></li><li class="toc-2"><a href="#35-security"># 3.5 Security</a></li><li class="toc-2"><a href="#36-compliance"># 3.6 Compliance</a></li><li class="toc-2"><a href="#37-offline-and-cost"># 3.7 Offline and cost</a></li><li class="toc-2"><a href="#38-personas-and-coaches"># 3.8 Personas and coaches</a></li></ul></nav></div>
+</div>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es" data-base="../../" data-no-results="No hay resultados para">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stack y despliegue · Greengrass Core</title>
+<meta name="description" content="Stack y despliegue — Especificación de Greengrass.">
+<link rel="alternate" hreflang="en" href="../../spec/17-stack-and-deployment.html">
+<link rel="alternate" hreflang="es" href="./17-stack-and-deployment.html">
+<link rel="alternate" hreflang="x-default" href="../../spec/17-stack-and-deployment.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Alternar navegación" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../../es/index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Greengrass Core</strong><small>Especificación</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Buscar en la documentación…" autocomplete="off" aria-label="Buscar en la documentación">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Idioma"><a class="lang-opt" href="../../spec/17-stack-and-deployment.html" hreflang="en" lang="en" title="View this page in English">EN</a><span class="lang-opt active" aria-current="true">ES</span></nav>
+  <button type="button" class="theme-toggle" aria-label="Alternar modo oscuro" title="Alternar modo oscuro">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Navegación de la documentación">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Inicio<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Greengrass Core</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Especificaciones<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">Cómo leer esta especificación</a></li><li><a href="./01-the-product.html">El producto</a></li><li><a href="./02-vocabulary.html">Vocabulario</a></li><li><a href="./03-the-agent-harness.html">El arnés de agentes</a></li><li><a href="./04-the-core.html">El Core</a></li><li><a href="./05-surfaces.html">Superficies</a></li><li><a href="./06-modules.html">Módulos</a></li><li><a href="./07-between-organizations.html">Entre organizaciones</a></li><li><a href="./08-identity.html">Identidad</a></li><li><a href="./09-data-model.html">Modelo de datos</a></li><li><a href="./10-offline-and-sync.html">Sin conexión y sincronización</a></li><li><a href="./11-security.html">Seguridad</a></li><li><a href="./12-compliance.html">Cumplimiento</a></li><li><a href="./13-central-services-and-builders.html">Servicios centrales y constructores</a></li><li><a href="./14-the-content-pipeline.html">El flujo de contenido</a></li><li><a href="./15-connectors-and-third-party-sync.html">Conectores y sincronización con terceros</a></li><li><a href="./16-commerce-and-pricing.html">Comercio y precios</a></li><li><a href="./17-stack-and-deployment.html" aria-current="page" class="active">Stack y despliegue</a></li><li><a href="./18-non-functional-requirements.html">Requisitos no funcionales</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">El MVP</a></li><li><a href="./21-open-questions.html">Preguntas abiertas</a></li><li><a href="./22-where-the-sources-disagree.html">Dónde discrepan las fuentes</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">Especificaciones</nav>
+    <article class="prose">
+<h1 id="stack-y-despliegue" tabindex="-1"><a class="heading-anchor" href="#stack-y-despliegue" aria-hidden="true">#</a> Stack y despliegue</h1>
+<p><strong>Decidido</strong> donde la arquitectura lo dice; el framework del backend todavía está por elegir.</p>
+<table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Tecnología</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backend</td>
+<td>TypeScript sobre Node.js; framework por definir</td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td>SvelteKit con renderizado en el servidor</td>
+</tr>
+<tr>
+<td>Móvil</td>
+<td>Capacitor envolviendo SvelteKit; una vía nativa en Swift que se mantiene abierta con el diseño con la API primero y un protocolo de sincronización independiente del cliente</td>
+</tr>
+<tr>
+<td>Base de datos</td>
+<td>PostgreSQL por instancia, con PostGIS</td>
+</tr>
+<tr>
+<td>En el dispositivo</td>
+<td>SQLite con SQLCipher</td>
+</tr>
+<tr>
+<td>Caché</td>
+<td>Redis, por instancia o por espacio de nombres</td>
+</tr>
+<tr>
+<td>Trabajos</td>
+<td>BullMQ sobre Redis o Graphile Worker sobre PostgreSQL</td>
+</tr>
+<tr>
+<td>Eventos</td>
+<td>NATS JetStream, un flujo por instancia; <code>Verificar:</code> la exportación e importación de flujos entre clústeres</td>
+</tr>
+<tr>
+<td>Búsqueda</td>
+<td>Meilisearch o la búsqueda de texto completo de PostgreSQL</td>
+</tr>
+<tr>
+<td>Objetos</td>
+<td>Compatible con S3; MinIO cuando es autoalojado</td>
+</tr>
+<tr>
+<td>Secretos</td>
+<td>HashiCorp Vault</td>
+</tr>
+<tr>
+<td>Orquestación</td>
+<td>Kubernetes, independiente del proveedor de nube (Rancher o Crossplane); clústeres gestionados donde los haya, k3s donde no; GKE no</td>
+</tr>
+<tr>
+<td>Infraestructura como código</td>
+<td>Terraform u OpenTofu</td>
+</tr>
+<tr>
+<td>Correo</td>
+<td>Haraka o Postfix autoalojado por país (<code>REVISIT:</code> un remitente gestionado puede servir para el alfa de Puerto Rico)</td>
+</tr>
+<tr>
+<td>Mapas</td>
+<td>Teselas de OpenStreetMap autoalojadas, geocodificación con Pelias o Nominatim, cálculo de rutas con OSRM, Valhalla o GraphHopper; alternativa comercial de reserva</td>
+</tr>
+<tr>
+<td>Monitoreo</td>
+<td>Prometheus, Grafana, Loki; una página de estado autoalojada</td>
+</tr>
+<tr>
+<td>Proceso de conectores</td>
+<td><em>Propuesto:</em> Python con Parsons en un contenedor en un entorno restringido por instancia, que habla solo con el flujo de eventos</td>
+</tr>
+</tbody>
+</table>
+<p>Un clúster de Kubernetes por país aloja las instancias de ese país más los servicios de plataforma locales (agente de aprovisionamiento, monitoreo). Una plataforma central en la jurisdicción de constitución aloja el retransmisor (solo metadatos de enrutamiento), la administración de la plataforma, la facturación y el orquestador de aprovisionamiento. El aprovisionamiento es totalmente automático y de autoservicio, sin intervención humana. Los clientes autoalojados reciben imágenes de contenedor y charts de Helm con actualización automática y reversión; los parches de seguridad se aplican de inmediato y no se pueden aplazar, las demás actualizaciones se pueden aplazar hasta unas dos semanas; sin telemetría por defecto. URL por defecto <code>orgname.greengrass.app</code>, dominios propios por CNAME con Let's Encrypt.</p>
+<p>La <strong>API pública</strong> es REST, documentada, versionada, con OAuth2 y CRUD completo acotado por el rol y los ámbitos de quien llama: la misma API que usan los frontends, sin ninguna puerta trasera privada. Límites de solicitudes por instancia y por llave, que el Administrador de la organización puede ajustar, y encabezados <code>X-RateLimit-*</code>. <strong>Webhooks</strong> hacia endpoints que configura el cliente, para los eventos de dominio. El <strong>centro de integraciones</strong> le da a cada sistema externo un adaptador por instancia (autenticación, límites de solicitudes, mapeo) con registro de auditoría y estados de la integración (Conectada, Degradada, Fallida; alerta en la app, después correo tras tres fallos, después un banner para las integraciones críticas); los servicios centrales se consumen por el mismo centro. Los <strong>pagos</strong> pasan por una interfaz de adaptadores (crear la intención de pago, procesar, reembolsar, estado, listar, informe de cumplimiento) con Stripe a nivel global más ATH Móvil, PIX, PromptPay, UPI, OMT y efectivo; el cliente es el comerciante registrado y contrata su propio procesador; se aceptan varias monedas y se liquida en una sola, con la tasa de cambio registrada. Los adaptadores de <strong>comunicaciones</strong> cubren el correo autoalojado por país (SPF, DKIM y DMARC por cliente, calentamiento de IP), SMS y WhatsApp independientes del proveedor (Twilio, Vonage, proveedores locales), y la publicación, la programación y la analítica en redes sociales, con copiar y pegar como alternativa de reserva obligatoria. Los <strong>datos electorales</strong> siguen un esquema estándar (centros de votación, candidaturas, límites, resultados) con conectores por jurisdicción donde existan fuentes de datos y con importación por CSV en todas partes.</p>
+
+    </article>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

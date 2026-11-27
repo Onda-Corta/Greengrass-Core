@@ -1,0 +1,5 @@
+# Identity
+
+**Decided.** Each instance runs its own identity service — credential store, session manager, recovery service — and holds its own accounts. An account (credentials, name, contact details, language preference) exists in one instance only. A person who works in two organizations has two accounts, with no tenant selector and no single sign-on; SSO, if ever added, is an opt-in trust between instances, never a shared service. Consent and communication preferences live in the Core CRM of each instance; an opt-out holds across its instance and reaches another organization only under a contract, over the bus. Identity data lives with the client's data, in the same country, tier and keys. Locked-out Org Admin recovery is a per-instance operator procedure: verification through the registration channel, a 72-hour cooling-off, notification of all organization contacts.
+
+Three things the earlier shared identity provided now have no replacement and are **Open**: a donor's own record across organizations; account portability when an organization closes; a single person-level sharing opt-out binding every organization at once.

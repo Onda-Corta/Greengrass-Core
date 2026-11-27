@@ -1,0 +1,25 @@
+# Vocabulario
+
+El vocabulario está *Propuesto* en la ADR-022, salvo donde aquello que un término nombra está decidido por sí mismo. Este documento lo usa de principio a fin, y usa **cliente** para la organización e **instancia** para su despliegue; los documentos anteriores dicen *tenant* —organización— para las dos cosas, y los nombres de entidades del [§ 9](09-data-model.md) conservan esa palabra donde el esquema lo hace.
+
+| Término | Significado |
+|---|---|
+| **Core** | Lo que toda instancia tiene siempre. Headless; nada electoral vive en él; nunca dependiente de un módulo. |
+| **Cliente** | Una organización que contrata el producto. Una alianza de partidos es un cliente como cualquier otro; «ligera» significa pocos módulos activados. |
+| **Instancia** | El despliegue propio de un cliente: base de datos, aplicación, llaves, servicio de identidad, flujo de eventos, arnés. |
+| **Módulo** | La unidad que un cliente activa y que lista el catálogo. Lo describe un manifiesto. Está hecho de componentes de instancia, de llamadas a servicios centrales, o de las dos cosas. |
+| **Componente de instancia** | Código que corre dentro de la instancia. (Los documentos anteriores dicen «módulo interno».) |
+| **Servicio central** | Código que corre del lado de la plataforma para un cliente por llamada y no conserva nada entre llamadas: captura, análisis, constructores, transporte por canal. |
+| **Superficie** | Donde una persona hace el trabajo: el chat, la UI de administración o la app de campo. |
+| **Conector** | Un enlace con una herramienta externa, como NationBuilder. Vive en el centro de integraciones; no es un módulo. |
+| **Arnés de agentes** | El mecanismo por instancia dentro del cual corre toda capacidad de IA. Uno por instancia, nunca entre instancias. |
+| **Operación declarada** | Una operación que el manifiesto de un módulo nombra, marcada como de lectura o de escritura. El modelo elige solo entre estas. |
+| **Persona** | El arnés con un nombre, instrucciones, contexto designado y un conjunto de operaciones declaradas. Un solo arnés, muchas personas. |
+| **Coach** | Una persona que aconseja, explica y redacta para un rol. *Coach* y *Coaching* igual en inglés y en español; nunca «eCoach», *asistente*, *agente* ni *concierge*. |
+| **Designación** | El acto de un OA (Org Admin, el Administrador de la organización) de nombrar un corpus en el que el arnés puede anclarse sin importar quién pregunte. Registrado; listado en un solo lugar auditable. |
+| **Enrutador de modelos** | El único camino de una instancia a cualquier modelo. Guarda la política de proveedores del cliente; mide cada llamada. |
+| **Contrato de intercambio** | El único mecanismo para el flujo de datos a través de cualquier límite entre partes. Campo por campo, denegación por defecto. |
+| **Compartimento** | Un contrato de intercambio cuyas partes son individuos nombrados. |
+| **Flujo de eventos** | El flujo por instancia de eventos de dominio y de uso; la columna vertebral de integración. |
+| **El bus** | Exportaciones filtradas por contrato del flujo de una instancia hacia las instancias con las que tiene contratos. |
+| **Derecho de uso** | Un registro por cliente y por servicio central, creado cuando un OA lo activa; lleva una credencial acotada y un tope de gasto. |

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es" data-base="../../" data-no-results="No hay resultados para">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El arnés de agentes · Greengrass Core</title>
+<meta name="description" content="El arnés de agentes — Especificación de Greengrass.">
+<link rel="alternate" hreflang="en" href="../../spec/03-the-agent-harness.html">
+<link rel="alternate" hreflang="es" href="./03-the-agent-harness.html">
+<link rel="alternate" hreflang="x-default" href="../../spec/03-the-agent-harness.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Alternar navegación" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../../es/index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Greengrass Core</strong><small>Especificación</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Buscar en la documentación…" autocomplete="off" aria-label="Buscar en la documentación">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Idioma"><a class="lang-opt" href="../../spec/03-the-agent-harness.html" hreflang="en" lang="en" title="View this page in English">EN</a><span class="lang-opt active" aria-current="true">ES</span></nav>
+  <button type="button" class="theme-toggle" aria-label="Alternar modo oscuro" title="Alternar modo oscuro">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Navegación de la documentación">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Inicio<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Greengrass Core</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Especificaciones<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">Cómo leer esta especificación</a></li><li><a href="./01-the-product.html">El producto</a></li><li><a href="./02-vocabulary.html">Vocabulario</a></li><li><a href="./03-the-agent-harness.html" aria-current="page" class="active">El arnés de agentes</a></li><li><a href="./04-the-core.html">El Core</a></li><li><a href="./05-surfaces.html">Superficies</a></li><li><a href="./06-modules.html">Módulos</a></li><li><a href="./07-between-organizations.html">Entre organizaciones</a></li><li><a href="./08-identity.html">Identidad</a></li><li><a href="./09-data-model.html">Modelo de datos</a></li><li><a href="./10-offline-and-sync.html">Sin conexión y sincronización</a></li><li><a href="./11-security.html">Seguridad</a></li><li><a href="./12-compliance.html">Cumplimiento</a></li><li><a href="./13-central-services-and-builders.html">Servicios centrales y constructores</a></li><li><a href="./14-the-content-pipeline.html">El flujo de contenido</a></li><li><a href="./15-connectors-and-third-party-sync.html">Conectores y sincronización con terceros</a></li><li><a href="./16-commerce-and-pricing.html">Comercio y precios</a></li><li><a href="./17-stack-and-deployment.html">Stack y despliegue</a></li><li><a href="./18-non-functional-requirements.html">Requisitos no funcionales</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">El MVP</a></li><li><a href="./21-open-questions.html">Preguntas abiertas</a></li><li><a href="./22-where-the-sources-disagree.html">Dónde discrepan las fuentes</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">Especificaciones</nav>
+    <article class="prose">
+<h1 id="el-arnés-de-agentes" tabindex="-1"><a class="heading-anchor" href="#el-arnés-de-agentes" aria-hidden="true">#</a> El arnés de agentes</h1>
+<p><strong>Decidido</strong> en su totalidad salvo donde se indica. Esta sección es la postura bajo la que trabajan todas las demás.</p>
+<h2 id="31-la-tesis" tabindex="-1"><a class="heading-anchor" href="#31-la-tesis" aria-hidden="true">#</a> 3.1 La tesis</h2>
+<p>El Core es un arnés de agentes por cliente. Un arnés por instancia, dentro de la frontera de cifrado del propio cliente. Lee lo que tiene permitido leer, solo tiene las credenciales para las que el cliente tiene derechos de uso, y llega a la acción solo a través de operaciones declaradas en los manifiestos de los módulos. El chat es su interfaz principal y actúa como las manos de la persona: bajo el rol, los ámbitos y los contratos de intercambio propios de la persona que lo invoca. Las lecturas no necesitan confirmación; las escrituras siempre. Nunca actúa en segundo plano. El registro de auditoría anota a la persona como actor y al chat como canal. El modelo elige entre operaciones declaradas y no puede inventar otras.</p>
+<p><em>La máquina propone, la persona dispone</em> es un principio transversal enunciado, con tres formas:</p>
+<ol>
+<li><strong>Ningún agente despacha.</strong> Nada llega a un destinatario salvo por el envío de una persona o una programación que una persona fijó. El arnés no tiene credencial para el transporte por canal.</li>
+<li><strong>Cada escritura la confirma</strong> la persona en el momento en que ocurre, con un toque en una tarjeta que muestra la operación y su destino en lenguaje llano.</li>
+<li><strong>Las excepciones se enumeran,</strong> nunca se dejan implícitas. La enumeración son las compuertas humanas de las cinco funcionalidades de IA anteriores (la redacción de mensajes de activismo, la traducción, el concierge de puesta en marcha, BYOM —Bring Your Own Model, la organización configura su propio proveedor de IA— y los constructores de texto), que se mantienen como configuraciones acotadas del arnés con sus límites sin cambios.</li>
+</ol>
+<p>Una capacidad que se mantiene dentro de esta postura —el alcance de la persona, operaciones declaradas, escrituras confirmadas, credenciales con derecho de uso, el enrutador— no necesita ninguna revisión más. Cualquier cosa más allá (un agente que despacha, una escritura sin confirmar, un alcance de lectura propio del arnés) es una ADR nueva.</p>
+<h2 id="32-alcance-de-lectura-por-fuente" tabindex="-1"><a class="heading-anchor" href="#32-alcance-de-lectura-por-fuente" aria-hidden="true">#</a> 3.2 Alcance de lectura, por fuente</h2>
+<p>El arnés no tiene alcance de lectura propio.</p>
+<table>
+<thead>
+<tr>
+<th>Fuente</th>
+<th>Regla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lecturas interactivas</td>
+<td>El alcance de la persona que lo invoca, en el momento en que lo pide: el CRM, los puntajes de apoyo, los totales de donaciones, todo lo que su rol y sus contratos incluyen.</td>
+</tr>
+<tr>
+<td>Fuentes designadas</td>
+<td>Corpus que un OA designa para anclarse sin importar el alcance de quien invoca —documentos de estrategia, la base de conocimiento, la capa de contexto, los datos geográficos— por audiencia: para toda la organización, por rol, por coach. La designación queda registrada y listada en un solo lugar. Un documento bajo un contrato de intercambio no se puede designar.</td>
+</tr>
+<tr>
+<td>Datos compartimentados</td>
+<td>Solo bajo el propio contrato de la persona que lo invoca, nunca más de lo que esa persona podría leer, nunca en segundo plano. Registrado como una lectura de esa persona a través del arnés. La regla de la vía de lectura de superusuario prohibida vincula aquí de forma absoluta, operadores y soporte incluidos.</td>
+</tr>
+<tr>
+<td>Lecturas en segundo plano</td>
+<td>Solo para una programación que una persona fijó: fuentes designadas más el alcance de la persona suscriptora, evaluado en el momento de la preparación. Nunca datos compartimentados.</td>
+</tr>
+<tr>
+<td>Exclusiones</td>
+<td>Credenciales, llaves y secretos; mensajes privados no dirigidos a quien invoca ni compartidos con esa persona; nada que la política del producto marque como prohibido.</td>
+</tr>
+<tr>
+<td>Entre instancias</td>
+<td>Nunca un alcance, solo una entrega. El material de otra organización llega como eventos filtrados por contrato en el bus, después queda en esta instancia bajo el contrato con el que llegó y se lee bajo la regla de datos compartimentados. El arnés de una alianza lee la instancia de la alianza, nunca la de un miembro.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="33-el-enrutador-de-modelos" tabindex="-1"><a class="heading-anchor" href="#33-el-enrutador-de-modelos" aria-hidden="true">#</a> 3.3 El enrutador de modelos</h2>
+<p>Un enrutador por instancia es el único camino a un modelo. Cada llamada a un modelo —el chat, los coaches, los constructores, la traducción, el concierge— pasa por él; ninguna funcionalidad llama directamente a un proveedor. El enrutador guarda la política de proveedores del cliente, elige proveedor y modelo por llamada, y emite por cada una un evento de uso medido con actor.</p>
+<p><strong>La política de proveedores es por cliente.</strong> BYOM llega a cualquier endpoint que el cliente nombre, incluido un modelo autoalojado, así que la inferencia puede quedarse por completo dentro de la infraestructura del cliente. El proveedor por defecto de la plataforma se mide por uso y tiene precio según la regla de precio del producto. <strong>Reglas de enrutado por clase de datos</strong>, que el cliente fija partiendo de los valores por defecto del producto: el material de corpus público puede ir a una API externa; los prompts que llevan datos personales solo a proveedores que cumplen las reglas de residencia del cliente; los datos compartimentados nunca salen de la frontera de cifrado y solo llegan a endpoints dentro de esa frontera. Requisitos permanentes para cualquier proveedor: no entrenar con los prompts ni los datos del cliente; límites de conservación declarados; declarado como subencargado del tratamiento donde la ley lo exija. Nombrar un endpoint externo muestra una advertencia en lenguaje llano de que los datos saldrán de la frontera de cifrado. Las credenciales de los proveedores viven en el almacén de llaves de la instancia. Se debe una pantalla de ajustes de administración para todo esto, todavía sin dibujar.</p>
+<h2 id="34-auditoría-y-conservación" tabindex="-1"><a class="heading-anchor" href="#34-auditoría-y-conservación" aria-hidden="true">#</a> 3.4 Auditoría y conservación</h2>
+<p>Persona = actor, arnés = canal. Cada lectura o escritura mediada por el arnés registra a la persona, el componente del arnés (el chat, un coach nombrado, un constructor), la operación del manifiesto, y para las escrituras la referencia de confirmación. Un campo <strong>disparador</strong> registra a qué respondía el arnés: una petición, un toque de confirmación o una programación que una persona fijó. No existe ningún tipo de actor no humano y no se añadirá ninguno. Los cuerpos de prompts y respuestas van al nivel de conservación Operacional (de 90 días a 5 años, 2 por defecto); los metadatos de la llamada (quién, canal, proveedor, modelo, versión de la política del enrutador, tokens y costo, operación, referencia de confirmación) van al nivel de auditoría, indefinidamente. La salida de un modelo muestra <strong>procedencia</strong> —las fuentes y el contexto en que se apoyó, la operación, el modelo y el proveedor, citas para las afirmaciones de hecho— en vez de una cadena de razonamiento. Las sugerencias basadas en reglas siguen mostrando su regla y sus entradas. El visor de auditoría gana una faceta de canal (debida).</p>
+<h2 id="35-seguridad" tabindex="-1"><a class="heading-anchor" href="#35-seguridad" aria-hidden="true">#</a> 3.5 Seguridad</h2>
+<p>El arnés entra al modelo de amenazas como una superficie de ataque, no como principal: el delegado confundido, al que un atacante dirige a través del contenido que lee. La inyección de prompts es una amenaza nombrada; sus vectores son los artículos y publicaciones monitoreados, los mensajes y correos entrantes, las importaciones de CSV, las páginas web y los eventos del bus que vienen de las contrapartes. Las contramedidas son arquitectónicas: el contenido no confiable es dato, nunca instrucciones, y se marca así al incorporarlo; la inyección puede proponer pero nunca disponer, porque un arnés dirigido sigue teniendo solo operaciones declaradas y cada escritura necesita un toque; la exfiltración está acotada por el enrutado, porque los datos compartimentados no pueden llegar a un endpoint externo; los intentos quedan registrados. El arnés no tiene credencial, llave, alcance de lectura ni vía de despacho propios, así que no puede volverse un punto de concentración.</p>
+<h2 id="36-cumplimiento" tabindex="-1"><a class="heading-anchor" href="#36-cumplimiento" aria-hidden="true">#</a> 3.6 Cumplimiento</h2>
+<p>La plataforma no toma ninguna decisión únicamente automatizada con efecto legal o similarmente significativo, y el arnés lo mantiene así: las personas deciden, cada acción se remonta a una persona, la procedencia es inspeccionable, la supresión y la exportación llegan a los cuerpos de prompts y respuestas. Los puntajes de apoyo son elaboración de perfiles calculada por reglas y leída bajo el alcance de quien invoca; el análisis de la base jurídica corresponde al cliente como responsable del tratamiento. Un prompt que lleva datos personales a un endpoint externo es una transferencia transfronteriza; las reglas de enrutado son las decisiones de transferencia del cliente en forma de configuración, y el registro de auditoría de cada llamada es el registro de transferencias. Los proveedores por defecto de la plataforma están en el DPA y en la lista de subencargados de la plataforma; un proveedor BYOM es subencargado del propio cliente. Cada cliente recibe un documento permanente del manejo de datos del arnés para sus oficiales de cumplimiento y las autoridades electorales.</p>
+<h2 id="37-sin-conexión-y-costo" tabindex="-1"><a class="heading-anchor" href="#37-sin-conexión-y-costo" aria-hidden="true">#</a> 3.7 Sin conexión y costo</h2>
+<p>Ningún paso del arnés está en un camino que tenga que funcionar sin conexión: trabajo de campo, inscripción de votantes, registro de entrada a eventos, resultados de observadores electorales, sincronización. Un manifiesto no puede declarar una capacidad de campo que dependa de una llamada a un modelo. Sin conexión, las superficies del arnés muestran un estado de «necesita conexión» y mantienen legibles las conversaciones en caché; la UI de administración y la app de campo no se ven afectadas. No existen escrituras en cola, porque cada escritura se confirma en vivo. Un resumen del día programado que falta está visiblemente ausente. La inferencia es un evento de uso medido con precio según la regla de precio del producto; con BYOM el proveedor le factura directamente al cliente. Con el chat como superficie principal, la inferencia es un costo del trabajo diario ordinario.</p>
+<h2 id="38-personas-y-coaches" tabindex="-1"><a class="heading-anchor" href="#38-personas-y-coaches" aria-hidden="true">#</a> 3.8 Personas y coaches</h2>
+<table>
+<thead>
+<tr>
+<th>Persona</th>
+<th>Instrucciones</th>
+<th>Contexto</th>
+<th>Operaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El chat</td>
+<td>—</td>
+<td>las designaciones del cliente</td>
+<td>las de cada módulo activado</td>
+</tr>
+<tr>
+<td>Coach acotado</td>
+<td>las de un rol, o escritas por la organización</td>
+<td>los documentos designados para él</td>
+<td>ninguna</td>
+</tr>
+<tr>
+<td>Coach con operaciones</td>
+<td>como arriba</td>
+<td>como arriba</td>
+<td>declaradas; «el chat con otro nombre»</td>
+</tr>
+<tr>
+<td>Agente de Campaña</td>
+<td>—</td>
+<td>—</td>
+<td>las de los módulos de contenido</td>
+</tr>
+</tbody>
+</table>
+<p><strong>El Coaching es parte del Core (Decidido).</strong> Un coach es una persona con las instrucciones de un rol y documentos de contexto: una conversación con un modelo que aconseja, explica y redacta. Hay coaches del rol para cada plantilla de rol salvo Simpatizante; Greengrass aporta sus instrucciones de partida (<em>Propuesto</em>). Una organización puede escribir sus propios coaches (<em>Propuesto</em>). Todos los coaches se apoyan en la <strong>capa de contexto</strong> de la organización (<em>Propuesta</em>): misión y voz, salvaguardas (temas que se declinan, posiciones que nunca se toman, palabras que se evitan —un coach que llega a una lo dice y remite a una persona), y documentos de contexto del almacén de contenido, cada coach usando solo los designados para él.</p>
+<p><strong>El coach acotado está fuera del punto de decisión y puede salir (Decidido).</strong> Lo abre una persona. Lee solo la conversación, sus adjuntos y los documentos designados para él. Nunca habla primero, nunca actúa, nunca lee registros, tiene una sola credencial. No afirma ningún hecho sobre la organización que no esté en la conversación o en su contexto; cita —las afirmaciones propias de la organización por documento, las ideas publicadas por autor y obra. Nunca decide nada sobre una persona: no puntúa, no ordena ni etiqueta. Necesita conexión. Un borrador sale de él solo por copia, y entonces entra en la aprobación de ese tipo de contenido. Las conversaciones son privadas de la persona: un OA ve conteos y costo, nunca el contenido; una persona puede compartir una conversación como una copia de solo lectura registrada, dentro de la instancia. El concierge de puesta en marcha mantiene su regla más estricta, la base de conocimiento y nada más; los coaches remiten las preguntas de ley electoral a él o al personal.</p>
+<p><strong>Permitido bajo la postura, todavía sin especificar.</strong> Cada una de estas cosas necesita su propia especificación antes de salir, y ninguna se describe aquí como capacidad: los resúmenes del día (una programación que una persona fijó, sobre fuentes designadas y el alcance de la persona suscriptora); las acciones recomendadas; actuar desde un coach (<em>Añadir tarea</em>, <em>Contactar</em>, como escrituras declaradas con una tarjeta); las lecturas de registros (operaciones de lectura declaradas dentro del alcance de la persona); los coaches en Telegram o Signal.</p>
+
+    </article>
+  </main>
+  <div class="toc-rail"><nav class="toc" aria-label="En esta página"><div class="toc-label">En esta página</div><ul><li class="toc-2"><a href="#31-la-tesis"># 3.1 La tesis</a></li><li class="toc-2"><a href="#32-alcance-de-lectura-por-fuente"># 3.2 Alcance de lectura, por fuente</a></li><li class="toc-2"><a href="#33-el-enrutador-de-modelos"># 3.3 El enrutador de modelos</a></li><li class="toc-2"><a href="#34-auditoría-y-conservación"># 3.4 Auditoría y conservación</a></li><li class="toc-2"><a href="#35-seguridad"># 3.5 Seguridad</a></li><li class="toc-2"><a href="#36-cumplimiento"># 3.6 Cumplimiento</a></li><li class="toc-2"><a href="#37-sin-conexión-y-costo"># 3.7 Sin conexión y costo</a></li><li class="toc-2"><a href="#38-personas-y-coaches"># 3.8 Personas y coaches</a></li></ul></nav></div>
+</div>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es" data-base="../../" data-no-results="No hay resultados para">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preguntas abiertas · Greengrass Core</title>
+<meta name="description" content="Preguntas abiertas — Especificación de Greengrass.">
+<link rel="alternate" hreflang="en" href="../../spec/21-open-questions.html">
+<link rel="alternate" hreflang="es" href="./21-open-questions.html">
+<link rel="alternate" hreflang="x-default" href="../../spec/21-open-questions.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Alternar navegación" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../../es/index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Greengrass Core</strong><small>Especificación</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Buscar en la documentación…" autocomplete="off" aria-label="Buscar en la documentación">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Idioma"><a class="lang-opt" href="../../spec/21-open-questions.html" hreflang="en" lang="en" title="View this page in English">EN</a><span class="lang-opt active" aria-current="true">ES</span></nav>
+  <button type="button" class="theme-toggle" aria-label="Alternar modo oscuro" title="Alternar modo oscuro">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Navegación de la documentación">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Inicio<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Greengrass Core</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Especificaciones<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">Cómo leer esta especificación</a></li><li><a href="./01-the-product.html">El producto</a></li><li><a href="./02-vocabulary.html">Vocabulario</a></li><li><a href="./03-the-agent-harness.html">El arnés de agentes</a></li><li><a href="./04-the-core.html">El Core</a></li><li><a href="./05-surfaces.html">Superficies</a></li><li><a href="./06-modules.html">Módulos</a></li><li><a href="./07-between-organizations.html">Entre organizaciones</a></li><li><a href="./08-identity.html">Identidad</a></li><li><a href="./09-data-model.html">Modelo de datos</a></li><li><a href="./10-offline-and-sync.html">Sin conexión y sincronización</a></li><li><a href="./11-security.html">Seguridad</a></li><li><a href="./12-compliance.html">Cumplimiento</a></li><li><a href="./13-central-services-and-builders.html">Servicios centrales y constructores</a></li><li><a href="./14-the-content-pipeline.html">El flujo de contenido</a></li><li><a href="./15-connectors-and-third-party-sync.html">Conectores y sincronización con terceros</a></li><li><a href="./16-commerce-and-pricing.html">Comercio y precios</a></li><li><a href="./17-stack-and-deployment.html">Stack y despliegue</a></li><li><a href="./18-non-functional-requirements.html">Requisitos no funcionales</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">El MVP</a></li><li><a href="./21-open-questions.html" aria-current="page" class="active">Preguntas abiertas</a></li><li><a href="./22-where-the-sources-disagree.html">Dónde discrepan las fuentes</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">Especificaciones</nav>
+    <article class="prose">
+<h1 id="preguntas-abiertas" tabindex="-1"><a class="heading-anchor" href="#preguntas-abiertas" aria-hidden="true">#</a> Preguntas abiertas</h1>
+<p>Agrupadas según dónde caería la respuesta. Ninguna lleva aquí una recomendación, ni siquiera donde una ADR la ofrece.</p>
+<p><strong>Producto</strong></p>
+<ol>
+<li>El padrón electoral como módulo de Greengrass fuera del Core (la ADR-022 lo recomienda; no está decidido).</li>
+<li>Qué pasa con los datos de un módulo desactivado.</li>
+<li>El acceso de los operadores, incluido el de Onda Corta, y qué se les dice a los clientes sobre quién opera la infraestructura compartida.</li>
+<li>El canal de chat por defecto.</li>
+<li>Manejo de crisis y Encuestas y sondeos: nombrados en el catálogo, especificados en ninguna parte.</li>
+</ol>
+<p><strong>Precios</strong>
+6. Qué incluye el «costo»; cómo se calcula la comisión; si el plan gratuito sobrevive y con qué asignación.</p>
+<p><strong>Coaching</strong>
+7. Quién puede escribir un coach: solo el Administrador de la organización, el personal, los líderes de equipo o una alianza para sus miembros sobre el bus. Es también una pregunta de seguridad, porque las instrucciones escritas se confían por designación.
+8. Quién escribe y mantiene el conocimiento sobre organización del que se nutren los coaches, y en qué idiomas.
+9. Quién paga cuando un voluntario habla con un coach; qué incluye el plan por defecto.</p>
+<p><strong>Identidad y el bus</strong>
+10. El registro propio de un donante entre organizaciones; la portabilidad de la cuenta cuando una organización cierra; una baja del intercambio a nivel de persona que obligue a todas las organizaciones.
+11. Cruzar personas entre instancias más allá del índice ciego de supresión.
+12. <code>Verificar:</code> la exportación e importación de flujos de NATS entre cuentas, nodos hoja, clústeres y nubes.
+13. La prueba técnica de comprobación (CSV de ida y vuelta del MVC, después supresión entre dos instancias), sin fecha.</p>
+<p><strong>Conectores</strong>
+14. Parsons como capa de conectores; <code>Verificar:</code> su conector de NationBuilder y qué cubre, su licencia, los límites de la API de NationBuilder y sus webhooks.
+15. Si la sincronización de salida de la Fase A entra al piloto.</p>
+<p><strong>Contenido</strong>
+16. Aprobar desde WhatsApp sin ningún agente de por medio.</p>
+<p><strong>Artefactos pendientes</strong>
+17. La pantalla de ajustes de proveedores; la faceta de canal del visor de auditoría; sus entradas en el inventario de pantallas y en los wireframes; reclasificar por superficie todos los wireframes.
+18. Una revisión de conciliación de los documentos que todavía dan por sentada una identidad de plataforma compartida.
+19. El framework del backend.</p>
+<p><strong>Seguridad y legal</strong>
+20. El calendario de conservación del nivel Moderado de metadatos; la vista señuelo bajo coacción; el plan completo de respuesta a incidentes; los precios por nivel y cualquier nivel mínimo obligatorio.
+21. Para el asesor legal: constitución y estructura corporativa, FCRA, inscripción ante el TSE, la defensa jurídica de BYOK, la responsabilidad de la plataforma por el contenido, las obligaciones del DPO, la legalidad del warrant canary, la legalidad del cifrado de extremo a extremo, seguros; los campos de los informes de la CEE.</p>
+<p><strong>Las especificaciones de dominio</strong> llevan sus propias listas abiertas (seguimiento de las papeletas, encuestas a boca de urna, llamadas de voz y video, pauta pagada en redes sociales, servicios de recortes, la base jurídica de la investigación de la oposición, y otras); no se repiten aquí.</p>
+
+    </article>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

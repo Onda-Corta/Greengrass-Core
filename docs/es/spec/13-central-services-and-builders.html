@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es" data-base="../../" data-no-results="No hay resultados para">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servicios centrales y constructores · Greengrass Core</title>
+<meta name="description" content="Servicios centrales y constructores — Especificación de Greengrass.">
+<link rel="alternate" hreflang="en" href="../../spec/13-central-services-and-builders.html">
+<link rel="alternate" hreflang="es" href="./13-central-services-and-builders.html">
+<link rel="alternate" hreflang="x-default" href="../../spec/13-central-services-and-builders.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Alternar navegación" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../../es/index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Greengrass Core</strong><small>Especificación</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Buscar en la documentación…" autocomplete="off" aria-label="Buscar en la documentación">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Idioma"><a class="lang-opt" href="../../spec/13-central-services-and-builders.html" hreflang="en" lang="en" title="View this page in English">EN</a><span class="lang-opt active" aria-current="true">ES</span></nav>
+  <button type="button" class="theme-toggle" aria-label="Alternar modo oscuro" title="Alternar modo oscuro">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Navegación de la documentación">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Inicio<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Greengrass Core</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Especificaciones<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">Cómo leer esta especificación</a></li><li><a href="./01-the-product.html">El producto</a></li><li><a href="./02-vocabulary.html">Vocabulario</a></li><li><a href="./03-the-agent-harness.html">El arnés de agentes</a></li><li><a href="./04-the-core.html">El Core</a></li><li><a href="./05-surfaces.html">Superficies</a></li><li><a href="./06-modules.html">Módulos</a></li><li><a href="./07-between-organizations.html">Entre organizaciones</a></li><li><a href="./08-identity.html">Identidad</a></li><li><a href="./09-data-model.html">Modelo de datos</a></li><li><a href="./10-offline-and-sync.html">Sin conexión y sincronización</a></li><li><a href="./11-security.html">Seguridad</a></li><li><a href="./12-compliance.html">Cumplimiento</a></li><li><a href="./13-central-services-and-builders.html" aria-current="page" class="active">Servicios centrales y constructores</a></li><li><a href="./14-the-content-pipeline.html">El flujo de contenido</a></li><li><a href="./15-connectors-and-third-party-sync.html">Conectores y sincronización con terceros</a></li><li><a href="./16-commerce-and-pricing.html">Comercio y precios</a></li><li><a href="./17-stack-and-deployment.html">Stack y despliegue</a></li><li><a href="./18-non-functional-requirements.html">Requisitos no funcionales</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">El MVP</a></li><li><a href="./21-open-questions.html">Preguntas abiertas</a></li><li><a href="./22-where-the-sources-disagree.html">Dónde discrepan las fuentes</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">Especificaciones</nav>
+    <article class="prose">
+<h1 id="servicios-centrales-y-constructores" tabindex="-1"><a class="heading-anchor" href="#servicios-centrales-y-constructores" aria-hidden="true">#</a> Servicios centrales y constructores</h1>
+<p><strong>Decidido.</strong> Cuatro servicios centrales corren del lado de la plataforma para un cliente por llamada, bajo las credenciales, las llaves y los contratos de ese cliente, y no conservan nada entre llamadas: código compartido, nunca estado compartido. El resultado aterriza donde digan los contratos del cliente. Las encuestas que un cliente encarga por su cuenta son datos del cliente y nunca entran en ningún corpus compartido. Los datos públicos son lo único que puede compartirse, dentro de un país, y solo los datos: las consultas se acotan al cliente y nunca se agregan.</p>
+<table>
+<thead>
+<tr>
+<th>Servicio</th>
+<th>Hace</th>
+<th>Lee</th>
+<th>Resultado</th>
+<th>Calendario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Captura</td>
+<td>Recoge prensa publicada, medios de difusión (TV, radio, pódcasts; transcritos), cuentas públicas de redes sociales, encuestas publicadas</td>
+<td>Solo fuentes públicas; nunca mensajería cerrada</td>
+<td>La bandeja de monitoreo del cliente</td>
+<td>Condicionada al sondeo de corpus de la Iteración 0; menos del 30 % de cobertura alcanzable en Brasil la elimina</td>
+</tr>
+<tr>
+<td>Análisis</td>
+<td>Análisis electoral sobre resultados publicados; entrega de investigación de la oposición y de hallazgos de investigación propia</td>
+<td>Resultados publicados; hallazgos de investigación, nunca compartidos</td>
+<td>El cliente; la investigación, en el compartimento que nombre su contrato</td>
+<td>Investigación en las Iteraciones 4–6; análisis electoral sin fecha</td>
+</tr>
+<tr>
+<td>Constructores</td>
+<td>Producen borradores de texto, imágenes o video a partir del encargo de una persona</td>
+<td>Solo el encargo, los puntos de mensaje seleccionados y los recursos adjuntos; sin vía hacia contactos, registros de votantes, mensajes, donaciones ni compartimentos</td>
+<td>Un borrador en la instancia del cliente, marcado como generado, que entra al flujo de aprobación de su tipo</td>
+<td>Texto en la Iteración 7; imagen y video aceptados en los mismos términos</td>
+</tr>
+<tr>
+<td>Transporte por canal</td>
+<td>Envíos por correo, SMS y WhatsApp; distribución a cuentas de redes sociales</td>
+<td>Los mensajes propios del cliente</td>
+<td>El destinatario, después de las tres capas del momento del envío</td>
+<td>Especificado</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Los constructores</strong> no tienen ninguna de las características condicionadas del arnés: los invoca una persona, leen lo que se les entrega, devuelven un borrador y nunca un envío, no tienen credencial de transporte por canal, no afirman ningún hecho ni cifra que no esté en su material de origen, y cada llamada se mide. Dos condiciones aplican a imagen y video: una persona real e identificable puede retratarse solo con el consentimiento documentado de esa persona, registrado y adjunto al recurso; los medios generados que se publican llevan metadatos de procedencia (generado, modelo, fecha) y una identificación visible dondequiera que muestren a una persona real o la ley lo exija; el producto puede exigir más. La <em>edición</em> de video sigue siendo externa; un video generado es un archivo terminado que entra al redactor como una subida.</p>
+<p>Costos medidos: transcripción por minuto, cargos por mensaje de las pasarelas, inferencia y generación. El correo autoalojado tiene costo fijo. Disponibilidad por nivel: Estándar y Reforzado tienen todo; Máximo tiene los servicios que cruzan el perímetro solo con una aceptación explícita; Autoalojado los tiene desactivados por defecto.</p>
+
+    </article>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>

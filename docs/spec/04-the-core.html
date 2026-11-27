@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../" data-no-results="No results for">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Core · Greengrass Core</title>
+<meta name="description" content="The Core — Greengrass specification.">
+<link rel="alternate" hreflang="en" href="./04-the-core.html">
+<link rel="alternate" hreflang="es" href="../es/spec/04-the-core.html">
+<link rel="alternate" hreflang="x-default" href="./04-the-core.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Greengrass Core</strong><small>Specification</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Search docs…" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Language"><span class="lang-opt active" aria-current="true">EN</span><a class="lang-opt" href="../es/spec/04-the-core.html" hreflang="es" lang="es" title="Ver esta página en español">ES</a></nav>
+  <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Home<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Greengrass Core</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Specifications<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">How to read this specification</a></li><li><a href="./01-the-product.html">The product</a></li><li><a href="./02-vocabulary.html">Vocabulary</a></li><li><a href="./03-the-agent-harness.html">The agent harness</a></li><li><a href="./04-the-core.html" aria-current="page" class="active">The Core</a></li><li><a href="./05-surfaces.html">Surfaces</a></li><li><a href="./06-modules.html">Modules</a></li><li><a href="./07-between-organizations.html">Between organizations</a></li><li><a href="./08-identity.html">Identity</a></li><li><a href="./09-data-model.html">Data model</a></li><li><a href="./10-offline-and-sync.html">Offline and sync</a></li><li><a href="./11-security.html">Security</a></li><li><a href="./12-compliance.html">Compliance</a></li><li><a href="./13-central-services-and-builders.html">Central services and builders</a></li><li><a href="./14-the-content-pipeline.html">The content pipeline</a></li><li><a href="./15-connectors-and-third-party-sync.html">Connectors and third-party sync</a></li><li><a href="./16-commerce-and-pricing.html">Commerce and pricing</a></li><li><a href="./17-stack-and-deployment.html">Stack and deployment</a></li><li><a href="./18-non-functional-requirements.html">Non-functional requirements</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">The MVP</a></li><li><a href="./21-open-questions.html">Open questions</a></li><li><a href="./22-where-the-sources-disagree.html">Where the sources disagree</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">Specifications</nav>
+    <article class="prose">
+<h1 id="the-core" tabindex="-1"><a class="heading-anchor" href="#the-core" aria-hidden="true">#</a> The Core</h1>
+<p>Every instance gets all of this, always, whatever modules the client enables. The Core is headless: each item is an API with events and has no screens of its own beyond what the admin UI needs to configure it. The grouping is <em>Proposed</em>; the standing of each row is its own.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Contents</th>
+<th>Standing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trust</td>
+<td>Isolation tiers; identity and passkeys, one identity service per client; keys and BYOK; sharing contracts; the audit log</td>
+<td><strong>Decided</strong></td>
+</tr>
+<tr>
+<td>Data: the CRM</td>
+<td>People and the omni-list; record types; consent per channel and per purpose; dedup by suggest-and-confirm; segments; import and export; third-party sync</td>
+<td><strong>Decided</strong></td>
+</tr>
+<tr>
+<td>Content</td>
+<td>Content store; versioned assets; approval pipeline in rounds</td>
+<td><em>Proposed</em> grouping; the pipeline is <strong>Decided</strong></td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>Channel transport with consent checks, frequency caps, the quiet window and mutual suppression</td>
+<td><em>Proposed</em> grouping; each layer <strong>Decided</strong></td>
+</tr>
+<tr>
+<td>Commerce</td>
+<td>Catalogue, entitlements, metering</td>
+<td><strong>Decided</strong></td>
+</tr>
+<tr>
+<td>Events</td>
+<td>The per-instance event stream; the bus, with its export filter and import landing</td>
+<td><strong>Decided</strong></td>
+</tr>
+<tr>
+<td>Coaching</td>
+<td>Role coaches; coaches the organization writes; the context layer</td>
+<td><strong>Decided</strong> in the Core</td>
+</tr>
+<tr>
+<td>The agent harness</td>
+<td>The harness, its model router and personas; declared operations; the human gate</td>
+<td><strong>Decided</strong></td>
+</tr>
+<tr>
+<td>Product configuration</td>
+<td>Brand, vocabulary, catalogue visibility, price rules, policy defaults</td>
+<td><em>Proposed</em></td>
+</tr>
+<tr>
+<td>Plumbing</td>
+<td>Integration hub and connectors; AI abstraction (BYOM); localization; the offline sync engine; the public API and webhooks</td>
+<td><em>Proposed</em> grouping; components <strong>Decided</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The CRM is in the Core because one person record, consent and dedup underlie nearly every module, and keeping them in one place is what makes a person's opt-out hold everywhere inside an instance. A module that does not use the CRM still runs with it empty. Two comms-intelligence primitives are <em>Proposed</em> as Core: the actor graph (outlets, ownership, journalists, analysts) as CRM entities and relationships, and the claims ledger (claim, sources, verification status, approved response) as a content item. The compartmented dossier stays module-specific. Nothing electoral lives in the Core; the voter file's placement is <strong>Open</strong> (<a href="./06-modules.html">§ 6</a>).</p>
+
+    </article>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
