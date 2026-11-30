@@ -42,9 +42,8 @@
     <nav class="breadcrumb" aria-label="Breadcrumb">Specifications</nav>
     <article class="prose">
 <h1 id="the-agent-harness" tabindex="-1"><a class="heading-anchor" href="#the-agent-harness" aria-hidden="true">#</a> The agent harness</h1>
-<p><strong>Decided</strong> throughout unless marked. This section is the posture every other section works under.</p>
 <h2 id="31-the-thesis" tabindex="-1"><a class="heading-anchor" href="#31-the-thesis" aria-hidden="true">#</a> 3.1 The thesis</h2>
-<p>The Core is a per-tenant agent harness. One harness per instance, inside the client's own encryption boundary. It reads what it is allowed to read, holds only the credentials the client has entitlements for, and reaches action only through operations declared in module manifests. The chat is its primary interface and acts as the person's hands: under the invoking person's own role, scopes and sharing contracts. Reads need no confirmation; writes always do. It never acts in the background. The audit log records the person as the actor and the chat as the channel. The model chooses among declared operations and cannot invent one.</p>
+<p>The Core is a per-tenant agent harness. One harness per instance, inside the client's own hosting and encryption boundary. It reads what it is allowed to read, holds only the credentials the client has entitlements for, and reaches action only through operations declared in module manifests. A chat with an agent in the admin UI is its primary interface and acts as the person's hands: under the invoking user’s own role, scopes and sharing contracts. Reads need no confirmation; writes always do. It never acts in the background. The audit log records the user as the actor and the agent chat as the channel.</p>
 <p><em>Machine proposes, human disposes</em> is a stated cross-cutting principle with three forms:</p>
 <ol>
 <li><strong>No agent dispatches.</strong> Nothing reaches a recipient except through a person's send, or a schedule a person set. The harness holds no credential to channel transport.</li>

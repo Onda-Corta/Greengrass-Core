@@ -10,6 +10,7 @@ El vocabulario está *Propuesto* en la ADR-022, salvo donde aquello que un térm
 | **Módulo** | La unidad que un cliente activa y que lista el catálogo. Lo describe un manifiesto. Está hecho de componentes de instancia, de llamadas a servicios centrales, o de las dos cosas. |
 | **Componente de instancia** | Código que corre dentro de la instancia. (Los documentos anteriores dicen «módulo interno».) |
 | **Servicio central** | Código que corre del lado de la plataforma para un cliente por llamada y no conserva nada entre llamadas: captura, análisis, constructores, transporte por canal. |
+| **Constructor** | El módulo que redacta contenido a partir del encargo de una persona: artes publicitarios, textos, ilustraciones, video. Distinto de los *constructores*, el servicio central al que llama. |
 | **Superficie** | Donde una persona hace el trabajo: el chat, la UI de administración o la app de campo. |
 | **Conector** | Un enlace con una herramienta externa, como NationBuilder. Vive en el centro de integraciones; no es un módulo. |
 | **Arnés de agentes** | El mecanismo por instancia dentro del cual corre toda capacidad de IA. Uno por instancia, nunca entre instancias. |

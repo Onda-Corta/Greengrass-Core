@@ -1,10 +1,8 @@
 # The agent harness
 
-**Decided** throughout unless marked. This section is the posture every other section works under.
-
 ## 3.1 The thesis
 
-The Core is a per-tenant agent harness. One harness per instance, inside the client's own encryption boundary. It reads what it is allowed to read, holds only the credentials the client has entitlements for, and reaches action only through operations declared in module manifests. The chat is its primary interface and acts as the person's hands: under the invoking person's own role, scopes and sharing contracts. Reads need no confirmation; writes always do. It never acts in the background. The audit log records the person as the actor and the chat as the channel. The model chooses among declared operations and cannot invent one.
+The Core is a per-tenant agent harness. One harness per instance, inside the client's own hosting and encryption boundary. It reads what it is allowed to read, holds only the credentials the client has entitlements for, and reaches action only through operations declared in module manifests. A chat with an agent in the admin UI is its primary interface and acts as the person's hands: under the invoking user’s own role, scopes and sharing contracts. Reads need no confirmation; writes always do. It never acts in the background. The audit log records the user as the actor and the agent chat as the channel.
 
 *Machine proposes, human disposes* is a stated cross-cutting principle with three forms:
 

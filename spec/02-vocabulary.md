@@ -10,6 +10,7 @@ The vocabulary is *Proposed* in ADR-022 except where a term's referent is itself
 | **Module** | The unit a client enables and the catalogue lists. Described by a manifest. Made of in-tenant components, central-service calls, or both. |
 | **In-tenant component** | Code that runs inside the instance. (Older documents say "internal module".) |
 | **Central service** | Code that runs platform-side for one client per call and keeps nothing between calls: Capture, Analysis, Builders, channel transport. |
+| **Builder** | The module that drafts content from a person's brief: ad art, copy, artwork, video. Distinct from *Builders*, the central service it calls. |
 | **Surface** | Where a person does the work: the chat, the admin UI, or the field app. |
 | **Connector** | A link to an outside tool such as NationBuilder. Lives in the integration hub; not a module. |
 | **Agent harness** | The per-instance mechanism every AI capability runs inside. One per instance, never cross-instance. |

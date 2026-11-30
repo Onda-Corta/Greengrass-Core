@@ -25,7 +25,7 @@ First-party modules ship in the deployment image and are switched on by entitlem
 | Radio & TV monitoring | Capture (broadcast, transcribed), actor graph | Gated on the Iteration 0 corpus probe; transcription is a metered cost |
 | Social monitoring | Capture (public accounts) | Gated on Iteration 0; public accounts only |
 | Press summary | Capture (press), text builder | Gated on Iteration 0 |
-| Ad-art builder | Builders, content pipeline, brand templates | Generated images carry the consent and provenance conditions of [§ 13](13-central-services-and-builders.md) |
+| Builder | Builders, content pipeline, brand templates | **Decided** 2026-11-30 as a module. Drafts content from a person's brief and carries each draft through the approval rounds of [§ 14](14-the-content-pipeline.md). It covers every kind of building — ad art, copy, artwork, video — and its scope grows over time. Generated images and video carry the consent and provenance conditions of [§ 13](13-central-services-and-builders.md) |
 | Content distribution | Channel transport, content pipeline, CRM | Outreach, press and social |
 | Crisis management | Monitoring, claims ledger, talking points | Named, not specified |
 | Polls & surveys | CRM, channel transport | Named, not specified; a client's own polling never enters the shared corpus |
@@ -38,4 +38,4 @@ First-party modules ship in the deployment image and are switched on by entitlem
 | Opposition research & vetting | Analysis, compartments | Legal review per country |
 | Activism | CRM, text builder | Public pages |
 
-Not modules: the Campaign Agent (a persona plus a module set) and connectors.
+Not modules: the Campaign Agent (a persona plus a module set, the Builder among them) and connectors.
