@@ -18,4 +18,5 @@ The corpus marks contradictions rather than fixing them silently. These are the 
 | Auto-merge | ADR-004: no automatic merging | ADR-016 §83: 95% and above auto-merges with rollback | The three-tier rule |
 | The 70–80% figure | ADR-023 § Context: of daily staff work | ADR-023 § Three surfaces: of staff and candidate work, not field | Stated without the number |
 | Candidate as gate | press.md philosophy: nothing goes public without the candidate's awareness | ADR-021: an Approver may be final; an emergency bypass exists | ADR-021's mechanism |
+| Crisis management | ADR-022: named, not specified; described as the claims-ledger workflow, from attack to talking point | This document: a case built from an intake, with the claims ledger inside it | § 6.3 proposes the second as including the first, marked *Proposed here*; the corpus has no record of it yet |
 | Earlier AI features | workflows.md, support.md, geography.md, gotv.md specify AI drafting, the concierge, translation and reallocation suggestions without naming the router | ADR-018: every model call goes through the router | The router rule governs; the five features stand as narrow configurations |

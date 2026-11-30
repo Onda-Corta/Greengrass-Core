@@ -15,6 +15,7 @@
 | V | Voluntario | Sus propias asignaciones | Turnos, tareas y eventos; herramientas de trabajo de campo y de jornadas de llamadas sin conexión; su propia actividad y perfil. No puede ver los datos personales de otros ni los datos financieros, enviar comunicaciones masivas, exportar ni editar el CRM más allá de sus propios datos de campo |
 | TL | Líder de equipo de voluntarios | Su propio equipo, una operación | Lista del equipo, registro de entrada, avance del territorio del equipo, reasignación durante la operación, reporte de problemas, un panel de equipo. No puede crear turnos ni territorios |
 | C | Candidato | Curado | Paneles, perfil público, totales de recaudación, agenda, mensajería interna, aprobación del contenido público |
+| — | Aprobador del titular | Un titular | *Propuesto aquí.* Los casos y las piezas del titular; aprobar o devolver sus piezas; responder una entrevista de entrada; resúmenes del día sobre el titular. Un candidato que aprueba el contenido de su propia campaña es un caso de este rol |
 | S | Simpatizante | Sí mismo | Perfil, historial de donaciones, preferencias de consentimiento, confirmaciones de asistencia a eventos públicos, donar |
 | — | Administrador de la plataforma | Fuera de toda instancia | Aprovisionar, suspender y dar de baja; facturación entre clientes; monitoreo; despliegues. Sin suplantación. El acceso de lectura está **Abierto** ([§ 11](11-security.md)) |
 

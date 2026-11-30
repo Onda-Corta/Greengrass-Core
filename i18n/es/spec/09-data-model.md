@@ -27,6 +27,9 @@
 | `Event` | type, rsvp_settings, rsvps[], attendance[] |
 | `Communication` | channel (email / sms / whatsapp), purpose (transactional / event / fundraising / gotv / activism / newsletter), segment, stats |
 | `ContentItem` | content_type, variants[] {language BCP 47, body, status (draft / ai_generated / human_reviewed / published), reviewed_by}, source_language; rondas y recursos versionados según el [§ 14](14-the-content-pipeline.md) |
+| `Principal` | *Propuesto aquí.* kind (self / candidacy / committee / client / brand …), registro del CRM (organización o Person), jurisdicción, versiones del perfil, titular padre |
+| `Case` | *Propuesto aquí.* titular, título, descripción, jurisdicción, comité y vocero, estado (draft / active / closed), documento de entrada (campos, respuestas, vacíos anotados al publicar), enlaces a piezas de contenido, afirmaciones, grupos de palabras clave, informes de investigación y tareas |
+| `Task` | *Propuesto aquí*; ubicación **Abierta**. título, persona asignada, fecha de entrega, estado, comentarios, registro enlazado, origen (persona / propuesta confirmada) |
 | `AuditEntry` | actor (una persona, o un Administrador de la plataforma en el registro separado de la plataforma), action, entity, diferencia cifrada, ip, device, timestamp; canal y disparador en las acciones mediadas por el arnés |
 
 ## 9.3 Reglas de integridad

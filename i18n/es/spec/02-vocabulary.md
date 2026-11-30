@@ -23,4 +23,7 @@ El vocabulario está *Propuesto* en la ADR-022, salvo donde aquello que un térm
 | **Compartimento** | Un contrato de intercambio cuyas partes son individuos nombrados. |
 | **Flujo de eventos** | El flujo por instancia de eventos de dominio y de uso; la columna vertebral de integración. |
 | **El bus** | Exportaciones filtradas por contrato del flujo de una instancia hacia las instancias con las que tiene contratos. |
+| **Titular** | *Propuesto aquí.* La organización o la persona para quien se hace el trabajo: por defecto, el propio cliente; también una candidatura o un comité regional en un partido, o un cliente o una marca de una agencia. Vive en el CRM; la designación, el uso y los casos se pueden acotar a él. |
+| **Caso** | *Propuesto aquí.* Una situación que se maneja para un titular, en Manejo de crisis ([§ 6.3](06-modules.md#63-manejo-de-crisis)). |
+| **Marcador de vacío** | *Propuesto aquí.* Una marca visible que deja un borrador donde le falta un dato, en vez de inventarlo ([§ 6.5](06-modules.md#65-trabajo-de-contenido)). |
 | **Derecho de uso** | Un registro por cliente y por servicio central, creado cuando un OA lo activa; lleva una credencial acotada y un tope de gasto. |

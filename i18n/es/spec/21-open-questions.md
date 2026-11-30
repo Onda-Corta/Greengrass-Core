@@ -7,7 +7,7 @@ Agrupadas según dónde caería la respuesta. Ninguna lleva aquí una recomendac
 2. Qué pasa con los datos de un módulo desactivado.
 3. El acceso de los operadores, incluido el de Onda Corta, y qué se les dice a los clientes sobre quién opera la infraestructura compartida.
 4. El canal de chat por defecto.
-5. Manejo de crisis y Encuestas y sondeos: nombrados en el catálogo, especificados en ninguna parte.
+5. Encuestas y sondeos: nombrado en el catálogo, especificado en ninguna parte. Manejo de crisis se especifica solo en este documento ([§ 6.3](06-modules.md#63-manejo-de-crisis)), como *Propuesto aquí*.
 
 **Precios**
 6. Qué incluye el «costo»; cómo se calcula la comisión; si el plan gratuito sobrevive y con qué asignación.
@@ -38,5 +38,14 @@ Agrupadas según dónde caería la respuesta. Ninguna lleva aquí una recomendac
 **Seguridad y legal**
 20. El calendario de conservación del nivel Moderado de metadatos; la vista señuelo bajo coacción; el plan completo de respuesta a incidentes; los precios por nivel y cualquier nivel mínimo obligatorio.
 21. Para el asesor legal: constitución y estructura corporativa, FCRA, inscripción ante el TSE, la defensa jurídica de BYOK, la responsabilidad de la plataforma por el contenido, las obligaciones del DPO, la legalidad del warrant canary, la legalidad del cifrado de extremo a extremo, seguros; los campos de los informes de la CEE.
+
+**Funcionalidad propuesta aquí** ([§ 6.3 al § 6.6](06-modules.md#63-manejo-de-crisis))
+22. Si las tareas son un módulo o parte del Core.
+23. Si una sola tarjeta de confirmación puede confirmar un conjunto de escrituras, como las propuestas que produce un documento de entrada.
+24. Dónde corre la investigación a pedido: una operación de lectura declarada sobre contenido web no confiable, una extensión del servicio de Análisis, u otra cosa.
+25. Cómo responde una entrevista, o aprueba, alguien del lado del titular sin una cuenta en la instancia.
+26. Si el punto de decisión de la Iteración 0 aplica al monitoreo en un mercado donde la captura ya funciona, como Puerto Rico.
+27. Los derechos de grabación y redistribución de la radio y la televisión capturadas.
+28. Los valores por defecto de cada ajuste de aprobación del [§ 14](14-the-content-pipeline.md).
 
 **Las especificaciones de dominio** llevan sus propias listas abiertas (seguimiento de las papeletas, encuestas a boca de urna, llamadas de voz y video, pauta pagada en redes sociales, servicios de recortes, la base jurídica de la investigación de la oposición, y otras); no se repiten aquí.
