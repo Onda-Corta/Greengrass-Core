@@ -70,7 +70,7 @@
 <tr>
 <td>Radio &amp; TV monitoring</td>
 <td>Capture (broadcast, transcribed), actor graph</td>
-<td>Gated on the Iteration 0 corpus probe; transcription is a metered cost</td>
+<td>Gated on the Iteration 0 corpus probe; transcription is a metered cost. What every monitoring module does is in <a href="#64-monitoring">§ 6.4</a></td>
 </tr>
 <tr>
 <td>Social monitoring</td>
@@ -85,17 +85,17 @@
 <tr>
 <td>Builder</td>
 <td>Builders, content pipeline, brand templates</td>
-<td><strong>Decided</strong> 2026-11-30 as a module. Drafts content from a person's brief and carries each draft through the approval rounds of <a href="./14-the-content-pipeline.html">§ 14</a>. It covers every kind of building — ad art, copy, artwork, video — and its scope grows over time. Generated images and video carry the consent and provenance conditions of <a href="./13-central-services-and-builders.html">§ 13</a></td>
+<td><strong>Decided</strong> 2026-11-30 as a module. Drafts content from a person's brief and carries each draft through the approval rounds of <a href="./14-the-content-pipeline.html">§ 14</a>. It covers every kind of building — ad art, copy, artwork, video — and its scope grows over time. Generated images and video carry the consent and provenance conditions of <a href="./13-central-services-and-builders.html">§ 13</a>. It also works inside the document editor (<a href="#65-content-work">§ 6.5</a>)</td>
 </tr>
 <tr>
 <td>Content distribution</td>
 <td>Channel transport, content pipeline, CRM</td>
-<td>Outreach, press and social</td>
+<td>Outreach, press and social, and the calendar of planned content</td>
 </tr>
 <tr>
 <td>Crisis management</td>
-<td>Monitoring, claims ledger, talking points</td>
-<td>Named, not specified</td>
+<td>Claims ledger, talking points, Builder, Tasks; monitoring when enabled</td>
+<td><em>Proposed here</em> in <a href="#63-crisis-management">§ 6.3</a>. The corpus names it and does not specify it (<a href="./22-where-the-sources-disagree.html">§ 22</a>)</td>
 </tr>
 <tr>
 <td>Polls &amp; surveys</td>
@@ -142,13 +142,60 @@
 <td>CRM, text builder</td>
 <td>Public pages</td>
 </tr>
+<tr>
+<td>Tasks</td>
+<td>CRM</td>
+<td><em>Proposed here</em> in <a href="#66-tasks">§ 6.6</a>; whether tasks are a module or part of the Core is <strong>Open</strong></td>
+</tr>
 </tbody>
 </table>
-<p>Not modules: the Campaign Agent (a persona plus a module set, the Builder among them) and connectors.</p>
+<p>Not modules: the Campaign Agent (a persona plus a module set, the Builder among them) and connectors. Not part of any module: managing outside content creators — creator rosters, dispatch of briefs to creators, an inbox for their submissions. The corpus specified that program once and withdrew it.</p>
+<p>The modules in § 6.3 to § 6.6 are specified generically. Nothing in them is specific to one kind of client: a party running several candidacies and an agency serving several companies use them the same way, each through its principals (<a href="./02-vocabulary.html">§ 2</a>). Their functionality is drawn from working products, a crisis-management platform for public relations agencies chief among them, and the corpus holds no record of it yet. All of it is <em>Proposed here</em>: it carries back to the corpus as an ADR before anything is built on it.</p>
+<h2 id="63-crisis-management" tabindex="-1"><a class="heading-anchor" href="#63-crisis-management" aria-hidden="true">#</a> 6.3 Crisis management</h2>
+<p><em>Proposed here.</em> A <strong>case</strong> is one situation handled for one principal: a rumour about a candidate, a product recall at a company, a water outage at a cooperative. It records the principal, a title and description, the jurisdiction (taken from the principal, editable), the crisis committee and its spokesperson, a status (<code>draft → active → closed</code>), and everything produced for it: the intake, drafts, claims, keyword sets, research reports and tasks. The case view gathers all of it. When the case lacks something it needs — an unpublished intake, a module the client has not enabled, a missing spend cap — the view says which, and links to where it is fixed.</p>
+<p><strong>Intake.</strong> Two paths fill the same intake document.</p>
+<ul>
+<li><strong>The guided interview</strong> is a persona of the harness. It starts from what the case and the principal's profile already hold, so it never asks for what it was told. It proposes each question; the person running the interview edits or approves it before it is asked. After each answer it offers observations, risks and sensitive data, visible to staff only. The interview can be paused and resumed, previewed as the respondent sees it, and closed with open items only with an internal note. Each question declares the field its answer fills, so an answer never stays only in the transcript.</li>
+<li><strong>The fixed form</strong> asks the same fields in sections, saves as it goes and needs no model. It is the path for a client with no model configured.</li>
+</ul>
+<p>How someone on the principal's side answers without an account in the instance is <strong>Open</strong> (<a href="./21-open-questions.html">§ 21</a>).</p>
+<p><strong>Publishing the intake.</strong> A person publishes it. Before it goes, the screen lists the empty fields; the person goes back, or publishes with the gaps recorded on the case. Publishing produces two kinds of output:</p>
+<ul>
+<li><strong>Drafts</strong> — a management plan, a holding statement, questions and answers, an internal message; the set is configurable per organization. Each draft enters the content pipeline marked generated, with every gap marked (<a href="#65-content-work">§ 6.5</a>).</li>
+<li><strong>Proposals</strong> — keyword sets for monitoring, research topics and tasks. They are writes, so they arrive on a card and a person confirms them. Whether one tap may confirm the whole set is <strong>Open</strong> (<a href="./21-open-questions.html">§ 21</a>).</li>
+</ul>
+<p>Drafts regenerate when a person asks, for example after new material reaches the knowledge base. A regeneration opens a new round and never overwrites an approved piece.</p>
+<p><strong>Claims.</strong> A monitoring match on a case's keywords can become a claim in the claims ledger (<a href="./04-the-core.html">§ 4</a>). It is sourced, given a verification status and answered with an approved response, which becomes a talking point. The intake and the claims ledger share the case: the first starts from what the principal says happened, the second from what is being said about it.</p>
+<p><strong>Research.</strong> A person asks for a report on a topic. The report cites a source for every factual claim, opens with what it could not determine, and lands in the case as a document. Where research runs is <strong>Open</strong> (<a href="./21-open-questions.html">§ 21</a>): it is not a builder, which reads only what it is handed, nor Capture, which collects without researching.</p>
+<p><strong>An urgent message.</strong> A message from the principal's side that reads as urgent becomes a card for the staff on call: open a draft case, pre-filled from the message? A person's tap opens it. The module never opens a case on its own, because a write without a confirmation is beyond the harness's posture (<a href="./03-the-agent-harness.html">§ 3</a>). The message itself is untrusted content.</p>
+<p><strong>The principal's side.</strong> The principal approver (<a href="./19-roles.html">§ 19</a>) works in the chat on the channel the client enables: reads the principal's cases, approves or sends back its pieces, answers the interview, and may subscribe to a morning briefing of what monitoring found about the principal, prepared under their own scope.</p>
+<p><strong>Surfaces.</strong> The chat carries the interview, the briefings, the approvals and the confirmation cards; the admin UI carries the case view, the fixed form and the committee.</p>
+<h2 id="64-monitoring" tabindex="-1"><a class="heading-anchor" href="#64-monitoring" aria-hidden="true">#</a> 6.4 Monitoring</h2>
+<p><em>Proposed here</em>, for all three monitoring modules; the Iteration 0 gate of <a href="./13-central-services-and-builders.html">§ 13</a> stands.</p>
+<ul>
+<li><strong>Keyword sets</strong> belong to a case or a principal. They are the client's own queries: never shared with another client, never visible to an alliance or association the client belongs to, never aggregated. The corpus they run over is public and may be shared; the keywords, the matches and the responses may not.</li>
+<li><strong>Sources</strong> are chosen by a person. None is preselected, in keeping with the rule that nothing is enabled by default.</li>
+<li><strong>The spend cap</strong> is set where monitoring is set up, beside the sources. When the cap or the entitlement is missing, the screen says so and links to it.</li>
+<li><strong>A match</strong> reports the outlet, the programme or account, the time, the quotation and a link, and lands in the monitoring inbox and in every case whose keywords it matches.</li>
+<li><strong>The daily view</strong> shows the day's schedule of captured programmes and the day's summary, and needs no search.</li>
+</ul>
+<p>Radio &amp; TV monitoring adds what the Broadcast Monitor of <a href="./01-the-product.html">§ 1</a> does today: scheduled capture, transcription, a summary per programme and per day, and a catalogue of commercial messages by advertiser. The neutral summary is public material and may be shared. A <strong>lens</strong> — the day read for one client — is that client's own, prepared under its keys and metered to it. Matching a case's keywords against broadcast needs a search index over the corpus, which the Broadcast Monitor does not have yet.</p>
+<h2 id="65-content-work" tabindex="-1"><a class="heading-anchor" href="#65-content-work" aria-hidden="true">#</a> 6.5 Content work</h2>
+<p><em>Proposed here.</em> What a person does with a piece before it enters review.</p>
+<ul>
+<li><strong>The Builder in the editor.</strong> A person selects a passage and asks for a rewrite. The proposal appears as before and after, and the person replaces the passage, inserts the proposal below it, or discards it. The editor itself — pages, tables, images, comments — is the admin UI's.</li>
+<li><strong>Gap markers.</strong> A draft marks what it does not know — a date, a spokesperson, a figure — with a visible marker instead of inventing it. Markers show in review, and approval policy may refuse a piece that still carries one (<a href="./14-the-content-pipeline.html">§ 14</a>).</li>
+<li><strong>Principal profiles.</strong> A versioned profile of each principal, built by an interview: voice, positions, audiences, words avoided. For a candidacy it is the candidate's; for an agency's client, the brand's. The profiles are listed in one place, and a profile cannot be published with fewer answers than the organization requires. A published profile joins the context layer, designated for that principal's work (<a href="./03-the-agent-harness.html#32-read-scope-per-source">§ 3.2</a>).</li>
+<li><strong>Knowledge per principal.</strong> Files and style guides per content type, designated for one principal or for the whole organization. Search results show the source by title, never a raw relevance score.</li>
+<li><strong>The strategy check.</strong> A bounded coach the product supplies (<a href="./03-the-agent-harness.html#38-personas-and-coaches">§ 3.8</a>). A person hands it a document; it reads that document and the strategy documents designated for it, and says where the document departs from the strategy. With no strategy documents designated, it says that instead of failing.</li>
+<li><strong>Private drafts and the organization's library</strong> live in the content store; export is in <a href="./14-the-content-pipeline.html">§ 14</a>.</li>
+</ul>
+<h2 id="66-tasks" tabindex="-1"><a class="heading-anchor" href="#66-tasks" aria-hidden="true">#</a> 6.6 Tasks</h2>
+<p><em>Proposed here.</em> Whether tasks are a module or part of the Core is <strong>Open</strong>; a coach's <em>Add task</em> and the Volunteer Coordinator's tasks (<a href="./19-roles.html">§ 19</a>) already assume them. A task has a title, an assignee, a due date, a status and comments, and links to a case or to any record. A person creates it, or the harness proposes it and a person confirms it. Views: one's own tasks, the team's, by principal, and a Gantt chart. Assignment sends a notification on the assignee's channel.</p>
 
     </article>
   </main>
-  <div class="toc-rail"><nav class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ul><li class="toc-2"><a href="#61-the-contract"># 6.1 The contract</a></li><li class="toc-2"><a href="#62-the-catalogue"># 6.2 The catalogue</a></li></ul></nav></div>
+  <div class="toc-rail"><nav class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ul><li class="toc-2"><a href="#61-the-contract"># 6.1 The contract</a></li><li class="toc-2"><a href="#62-the-catalogue"># 6.2 The catalogue</a></li><li class="toc-2"><a href="#63-crisis-management"># 6.3 Crisis management</a></li><li class="toc-2"><a href="#64-monitoring"># 6.4 Monitoring</a></li><li class="toc-2"><a href="#65-content-work"># 6.5 Content work</a></li><li class="toc-2"><a href="#66-tasks"># 6.6 Tasks</a></li></ul></nav></div>
 </div>
 <script src="../assets/search.js" defer></script>
 <script src="../assets/app.js" defer></script>
