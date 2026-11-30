@@ -1454,3 +1454,35 @@ enmiendas que la revisión deja en los demás documentos.
 | copy (lo que escribe el Constructor) | **textos** | No *copy*. |
 | artwork | **ilustraciones** | Distinto de *artes publicitarios* (`ad art`). |
 | Broadcast Monitor (la demostración) | **Monitor de difusión** | Como en el marco de navegación de la demostración. Reemplaza a *Media Monitor* / *Monitor de medios*. Distinto de *monitoreo de medios*, la capacidad. |
+
+# Términos añadidos para los módulos genéricos (§ 6.3 a § 6.6)
+
+## Reglas resueltas
+
+- **`Proposed here` es *Propuesto aquí*.** Marca la funcionalidad que este documento propone y que el corpus todavía no registra. Se distingue de *Propuesto* a secas, que remite a una ADR.
+- **`principal` sigue siendo *titular*,** como en `demo.md`, ahora con el sentido genérico: la organización o la persona para quien se hace el trabajo. En los nombres de entidad (`Principal`) y en los valores de enumeración no se traduce.
+- **Las entidades nuevas del modelo de datos (`Principal`, `Case`, `Task`) y sus valores (`draft / active / closed`, `self / candidacy / committee / client / brand`) quedan en inglés,** como el resto del § 9.
+
+## Tabla
+
+| Inglés | Español | Nota |
+|---|---|---|
+| Proposed here | ***Propuesto aquí*** | Marca de situación. |
+| principal (genérico) | **titular** | Ver la regla de arriba. |
+| principal approver | **aprobador del titular** | Rol propuesto en el § 19. |
+| principal profile | **perfil del titular** | Lo que la plataforma de agencias llamaba *Brand DNA*. |
+| case | **caso** | Una situación que se maneja para un titular. |
+| intake / intake document | **entrada** / **documento de entrada** | Lo que la plataforma de agencias llamaba *Trigger Document*. |
+| guided interview | **entrevista guiada** | |
+| fixed form | **formulario fijo** | |
+| holding statement | **comunicado preliminar** | |
+| crisis committee | **comité de crisis** | |
+| gap marker | **marcador de vacío** | Distinto de *marcador de posición* y de *valor provisional*. |
+| keyword set | **grupo de palabras clave** | |
+| daily view | **vista diaria** | |
+| lens (del Monitor de difusión) | **lente** | Como en el § 1. Femenino: *una lente*. |
+| strategy check | **revisión estratégica** | Un coach acotado. |
+| research report | **informe de investigación** | |
+| shared library (de una alianza) | **biblioteca compartida** | |
+| task / Gantt chart | **tarea** / **diagrama de Gantt** | |
+

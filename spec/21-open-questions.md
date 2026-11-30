@@ -7,7 +7,7 @@ Grouped by where the answer would land. None has a recommendation attached here,
 2. What happens to a disabled module's data.
 3. Operator access, including Onda Corta's, and what clients are told about who operates the shared infrastructure.
 4. The default chat channel.
-5. Crisis management and Polls & surveys: named in the catalogue, specified nowhere.
+5. Polls & surveys: named in the catalogue, specified nowhere. Crisis management is specified only in this document ([§ 6.3](06-modules.md#63-crisis-management)), as *Proposed here*.
 
 **Pricing**
 6. What "cost" includes; how the commission is calculated; whether a free tier survives and with what allowance.
@@ -38,5 +38,14 @@ Grouped by where the answer would land. None has a recommendation attached here,
 **Security and legal**
 20. The Moderate metadata tier's retention schedule; the duress decoy view; the full incident response plan; per-tier pricing and any mandatory minimum tier.
 21. For counsel: incorporation and corporate structure, FCRA, TSE registration, BYOK defensibility, platform liability for content, DPO obligations, warrant canary legality, end-to-end encryption legality, insurance; the CEE's reporting fields.
+
+**Functionality proposed here** ([§ 6.3 to § 6.6](06-modules.md#63-crisis-management))
+22. Whether tasks are a module or part of the Core.
+23. Whether one confirmation card may confirm a set of writes, such as the proposals an intake produces.
+24. Where on-demand research runs: a declared read operation over untrusted web content, an extension of the Analysis service, or something else.
+25. How someone on the principal's side answers an interview, or approves, without an account in the instance.
+26. Whether the Iteration 0 gate binds monitoring in a market where capture already runs, such as Puerto Rico.
+27. Recording and redistribution rights for captured radio and TV.
+28. The defaults for each approval setting of [§ 14](14-the-content-pipeline.md).
 
 **Domain specs** carry their own open lists (ballot tracking, exit polling, voice and video calls, paid social, clipping services, oppo-research legal basis, and others); they are not repeated here.

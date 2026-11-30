@@ -27,6 +27,9 @@
 | `Event` | type, rsvp_settings, rsvps[], attendance[] |
 | `Communication` | channel (email / sms / whatsapp), purpose (transactional / event / fundraising / gotv / activism / newsletter), segment, stats |
 | `ContentItem` | content_type, variants[] {language BCP 47, body, status (draft / ai_generated / human_reviewed / published), reviewed_by}, source_language; rounds and versioned assets per [§ 14](14-the-content-pipeline.md) |
+| `Principal` | *Proposed here.* kind (self / candidacy / committee / client / brand …), CRM record (organization or Person), jurisdiction, profile versions, parent principal |
+| `Case` | *Proposed here.* principal, title, description, jurisdiction, committee and spokesperson, status (draft / active / closed), intake (fields, answers, gaps recorded at publication), links to content items, claims, keyword sets, research reports and tasks |
+| `Task` | *Proposed here*; placement **Open**. title, assignee, due date, status, comments, linked record, origin (person / confirmed proposal) |
 | `AuditEntry` | actor (a person, or a Platform Admin on the separate platform trail), action, entity, encrypted diff, ip, device, timestamp; channel and trigger for harness-mediated actions |
 
 ## 9.3 Integrity rules

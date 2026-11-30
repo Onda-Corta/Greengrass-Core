@@ -23,4 +23,7 @@ The vocabulary is *Proposed* in ADR-022 except where a term's referent is itself
 | **Compartment** | A sharing contract whose parties are named individuals. |
 | **Event stream** | The per-instance stream of domain and usage events; the integration spine. |
 | **The bus** | Contract-filtered exports of one instance's stream to the instances it has contracts with. |
+| **Principal** | *Proposed here.* The organization or person the work is done for: by default the client itself; also a candidacy or a regional committee in a party, or a client or brand of an agency. Held in the CRM; designation, usage and cases can be scoped to it. |
+| **Case** | *Proposed here.* One situation handled for one principal, in Crisis management ([§ 6.3](06-modules.md#63-crisis-management)). |
+| **Gap marker** | *Proposed here.* A visible mark a draft leaves where it lacks a fact, instead of inventing one ([§ 6.5](06-modules.md#65-content-work)). |
 | **Entitlement** | One record per client per central service, created when an Org Admin enables it; carries one scoped credential and a spend cap. |

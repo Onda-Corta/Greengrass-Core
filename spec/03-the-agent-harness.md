@@ -19,7 +19,7 @@ The harness holds no read scope of its own.
 | Source | Rule |
 |---|---|
 | Interactive reads | The invoking person's scope, at the moment they ask: CRM, support scores, donation totals, whatever their role and contracts include. |
-| Designated sources | Corpora an Org Admin designates for grounding regardless of the invoker's scope — strategy documents, the knowledge base, the context layer, geo data — per audience: org-wide, per role, per coach. Designation is logged and listed in one place. A document held under a sharing contract cannot be designated. |
+| Designated sources | Corpora an Org Admin designates for grounding regardless of the invoker's scope — strategy documents, the knowledge base, the context layer, geo data — per audience: org-wide, per role, per coach, and — *proposed here* — per principal. Designation is logged and listed in one place. A document held under a sharing contract cannot be designated. |
 | Compartmented data | Only under the invoking person's own contract, never more than they could read, never in the background. Logged as that person's read through the harness. The no-superuser-read-path rule binds here absolutely, operators and support included. |
 | Background reads | Only for a schedule a person set: designated sources plus the subscriber's scope, evaluated at preparation time. Never compartmented data. |
 | Excluded | Credentials, keys and secrets; private messages not addressed to or shared with the invoker; anything the product's policy marks off-limits. |

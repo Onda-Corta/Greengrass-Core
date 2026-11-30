@@ -15,6 +15,7 @@
 | V | Volunteer | Own assignments | Shifts, tasks and events; offline canvassing and phone-bank tools; own activity and profile. Cannot see others' personal data or financials, send mass communications, export, or edit the CRM beyond their own canvass data |
 | TL | Volunteer Team Lead | Own team, one operation | Roster, check-in, team turf progress, in-operation reassignment, flagging issues, a team dashboard. Cannot create shifts or turfs |
 | C | Candidate | Curated | Dashboards, public profile, fundraising totals, schedule, internal messaging, approval of public content |
+| — | Principal approver | One principal | *Proposed here.* The principal's cases and pieces; approval or revision of its pieces; answering an intake interview; briefings about the principal. A candidate who approves their own campaign's content is one case of it |
 | S | Supporter | Self | Profile, donation history, consent preferences, public RSVPs, donating |
 | — | Platform Admin | Outside any instance | Provision, suspend and decommission; billing across clients; monitoring; deployments. No impersonation. Read access is **Open** ([§ 11](11-security.md)) |
 
