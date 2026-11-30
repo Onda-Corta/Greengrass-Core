@@ -25,7 +25,7 @@ Los módulos propios vienen en la imagen de despliegue y se activan por derecho 
 | Monitoreo de radio y TV | Captura (medios de difusión, transcritos), grafo de actores | Condicionado al sondeo de corpus de la Iteración 0; la transcripción es un costo medido |
 | Monitoreo de redes | Captura (cuentas públicas) | Condicionado a la Iteración 0; solo cuentas públicas |
 | Resumen de prensa | Captura (prensa), constructor de texto | Condicionado a la Iteración 0 |
-| Constructor de artes publicitarios | Constructores, flujo de contenido, plantillas de identidad visual | Las imágenes generadas llevan las condiciones de consentimiento y procedencia del [§ 13](13-central-services-and-builders.md) |
+| Constructor | Constructores, flujo de contenido, plantillas de identidad visual | **Decidido** el 2026-11-30 como módulo. Redacta contenido a partir del encargo de una persona y lleva cada borrador por las rondas de aprobación del [§ 14](14-the-content-pipeline.md). Cubre todo tipo de construcción —artes publicitarios, textos, ilustraciones, video— y su alcance crece con el tiempo. Las imágenes y los videos generados llevan las condiciones de consentimiento y procedencia del [§ 13](13-central-services-and-builders.md) |
 | Distribución de contenido | Transporte por canal, flujo de contenido, CRM | Contacto, prensa y redes |
 | Manejo de crisis | Monitoreo, libro de afirmaciones, puntos de mensaje | Nombrado, sin especificar |
 | Encuestas y sondeos | CRM, transporte por canal | Nombrado, sin especificar; las encuestas propias de un cliente nunca entran al corpus compartido |
@@ -38,4 +38,4 @@ Los módulos propios vienen en la imagen de despliegue y se activan por derecho 
 | Investigación de la oposición e investigación propia | Análisis, compartimentos | Revisión legal por país |
 | Activismo | CRM, constructor de texto | Páginas públicas |
 
-No son módulos: el Agente de Campaña (una persona más un conjunto de módulos) y los conectores.
+No son módulos: el Agente de Campaña (una persona más un conjunto de módulos, entre ellos el Constructor) y los conectores.

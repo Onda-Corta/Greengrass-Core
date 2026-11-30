@@ -1439,3 +1439,18 @@ enmiendas que la revisión deja en los demás documentos.
 | contract key | **llave de contrato** | La tienen los miembros, nunca GreenGrass; rota al cambiar la membresía. |
 | kept so the reversal is visible | **se conserva para que el cambio de criterio quede a la vista** | Fórmula fija de las notas de reversión. |
 | cross-organization dedup | **deduplicación entre organizaciones** | Ya en uso. Lo que la capa anterior prometía y el bus no reemplaza. |
+
+# Términos añadidos para el Constructor como módulo
+
+## Reglas resueltas
+
+- **Builder** (el módulo, con mayúscula) es **Constructor**, como en el marco de navegación de la demostración. Absorbe al *Constructor de artes publicitarios*, que deja de ser una fila propia del catálogo. *Builders* (el servicio central, en plural y minúscula) sigue siendo **los constructores**; no se confunden.
+
+## Tabla
+
+| Inglés | Español | Nota |
+|---|---|---|
+| Builder (el módulo) | **Constructor** | Decidido el 2026-11-30. Cubre artes publicitarios, textos, ilustraciones y video. |
+| copy (lo que escribe el Constructor) | **textos** | No *copy*. |
+| artwork | **ilustraciones** | Distinto de *artes publicitarios* (`ad art`). |
+| Broadcast Monitor (la demostración) | **Monitor de difusión** | Como en el marco de navegación de la demostración. Reemplaza a *Media Monitor* / *Monitor de medios*. Distinto de *monitoreo de medios*, la capacidad. |

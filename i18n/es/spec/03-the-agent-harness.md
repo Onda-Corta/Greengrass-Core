@@ -1,10 +1,8 @@
 # El arnés de agentes
 
-**Decidido** en su totalidad salvo donde se indica. Esta sección es la postura bajo la que trabajan todas las demás.
-
 ## 3.1 La tesis
 
-El Core es un arnés de agentes por cliente. Un arnés por instancia, dentro de la frontera de cifrado del propio cliente. Lee lo que tiene permitido leer, solo tiene las credenciales para las que el cliente tiene derechos de uso, y llega a la acción solo a través de operaciones declaradas en los manifiestos de los módulos. El chat es su interfaz principal y actúa como las manos de la persona: bajo el rol, los ámbitos y los contratos de intercambio propios de la persona que lo invoca. Las lecturas no necesitan confirmación; las escrituras siempre. Nunca actúa en segundo plano. El registro de auditoría anota a la persona como actor y al chat como canal. El modelo elige entre operaciones declaradas y no puede inventar otras.
+El Core es un arnés de agentes por cliente. Un arnés por instancia, dentro de la frontera de alojamiento y de cifrado del propio cliente. Lee lo que tiene permitido leer, solo tiene las credenciales para las que el cliente tiene derechos de uso, y llega a la acción solo a través de operaciones declaradas en los manifiestos de los módulos. Un chat con un agente en la UI de administración es su interfaz principal y actúa como las manos de la persona: bajo el rol, los ámbitos y los contratos de intercambio propios de la persona usuaria que lo invoca. Las lecturas no necesitan confirmación; las escrituras siempre. Nunca actúa en segundo plano. El registro de auditoría anota a la persona usuaria como actor y al chat con el agente como canal.
 
 *La máquina propone, la persona dispone* es un principio transversal enunciado, con tres formas:
 
