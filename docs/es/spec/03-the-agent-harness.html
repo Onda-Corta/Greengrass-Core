@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>El arnés de agentes · Greengrass Core</title>
-<meta name="description" content="El arnés de agentes — Especificación de Greengrass.">
+<title>El arnés de agentes · Core</title>
+<meta name="description" content="El arnés de agentes — Especificación de Core.">
 <link rel="alternate" hreflang="en" href="../../spec/03-the-agent-harness.html">
 <link rel="alternate" hreflang="es" href="./03-the-agent-harness.html">
 <link rel="alternate" hreflang="x-default" href="../../spec/03-the-agent-harness.html">
@@ -19,7 +19,7 @@
   </button>
   <a class="brand" href="../../es/index.html">
     <span class="brand-mark" aria-hidden="true"></span>
-    <span class="brand-text"><strong>Greengrass Core</strong><small>Especificación</small></span>
+    <span class="brand-text"><strong>Core</strong><small>Especificación</small></span>
   </a>
   <div class="search">
     <input type="search" id="search-input" placeholder="Buscar en la documentación…" autocomplete="off" aria-label="Buscar en la documentación">
@@ -34,7 +34,7 @@
   <div class="sidebar-backdrop" hidden></div>
   <aside class="sidebar" aria-label="Navegación de la documentación">
     <nav class="nav">
-<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Inicio<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Greengrass Core</a></li></ul></div>
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Inicio<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Core</a></li></ul></div>
 <div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Especificaciones<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">Cómo leer esta especificación</a></li><li><a href="./01-the-product.html">El producto</a></li><li><a href="./02-vocabulary.html">Vocabulario</a></li><li><a href="./03-the-agent-harness.html" aria-current="page" class="active">El arnés de agentes</a></li><li><a href="./04-the-core.html">El Core</a></li><li><a href="./05-surfaces.html">Superficies</a></li><li><a href="./06-modules.html">Módulos</a></li><li><a href="./07-between-organizations.html">Entre organizaciones</a></li><li><a href="./08-identity.html">Identidad</a></li><li><a href="./09-data-model.html">Modelo de datos</a></li><li><a href="./10-offline-and-sync.html">Sin conexión y sincronización</a></li><li><a href="./11-security.html">Seguridad</a></li><li><a href="./12-compliance.html">Cumplimiento</a></li><li><a href="./13-central-services-and-builders.html">Servicios centrales y constructores</a></li><li><a href="./14-the-content-pipeline.html">El flujo de contenido</a></li><li><a href="./15-connectors-and-third-party-sync.html">Conectores y sincronización con terceros</a></li><li><a href="./16-commerce-and-pricing.html">Comercio y precios</a></li><li><a href="./17-stack-and-deployment.html">Stack y despliegue</a></li><li><a href="./18-non-functional-requirements.html">Requisitos no funcionales</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">El MVP</a></li><li><a href="./21-open-questions.html">Preguntas abiertas</a></li><li><a href="./22-where-the-sources-disagree.html">Dónde discrepan las fuentes</a></li></ul></div>
     </nav>
   </aside>
@@ -136,7 +136,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>El Coaching es parte del Core (Decidido).</strong> Un coach es una persona con las instrucciones de un rol y documentos de contexto: una conversación con un modelo que aconseja, explica y redacta. Hay coaches del rol para cada plantilla de rol salvo Simpatizante; Greengrass aporta sus instrucciones de partida (<em>Propuesto</em>). Una organización puede escribir sus propios coaches (<em>Propuesto</em>). Todos los coaches se apoyan en la <strong>capa de contexto</strong> de la organización (<em>Propuesta</em>): misión y voz, salvaguardas (temas que se declinan, posiciones que nunca se toman, palabras que se evitan —un coach que llega a una lo dice y remite a una persona), y documentos de contexto del almacén de contenido, cada coach usando solo los designados para él.</p>
+<p><strong>El Coaching es parte del Core (Decidido).</strong> Un coach es una persona con las instrucciones de un rol y documentos de contexto: una conversación con un modelo que aconseja, explica y redacta. Hay coaches del rol para cada plantilla de rol salvo Simpatizante; el proyecto mismo aporta sus instrucciones de partida (<em>Propuesto</em>). Una organización puede escribir sus propios coaches (<em>Propuesto</em>). Todos los coaches se apoyan en la <strong>capa de contexto</strong> de la organización (<em>Propuesta</em>): misión y voz, salvaguardas (temas que se declinan, posiciones que nunca se toman, palabras que se evitan —un coach que llega a una lo dice y remite a una persona), y documentos de contexto del almacén de contenido, cada coach usando solo los designados para él.</p>
 <p><strong>El coach acotado está fuera del punto de decisión y puede salir (Decidido).</strong> Lo abre una persona. Lee solo la conversación, sus adjuntos y los documentos designados para él. Nunca habla primero, nunca actúa, nunca lee registros, tiene una sola credencial. No afirma ningún hecho sobre la organización que no esté en la conversación o en su contexto; cita —las afirmaciones propias de la organización por documento, las ideas publicadas por autor y obra. Nunca decide nada sobre una persona: no puntúa, no ordena ni etiqueta. Necesita conexión. Un borrador sale de él solo por copia, y entonces entra en la aprobación de ese tipo de contenido. Las conversaciones son privadas de la persona: un OA ve conteos y costo, nunca el contenido; una persona puede compartir una conversación como una copia de solo lectura registrada, dentro de la instancia. El concierge de puesta en marcha mantiene su regla más estricta, la base de conocimiento y nada más; los coaches remiten las preguntas de ley electoral a él o al personal.</p>
 <p><strong>Permitido bajo la postura, todavía sin especificar.</strong> Cada una de estas cosas necesita su propia especificación antes de salir, y ninguna se describe aquí como capacidad: los resúmenes del día (una programación que una persona fijó, sobre fuentes designadas y el alcance de la persona suscriptora); las acciones recomendadas; actuar desde un coach (<em>Añadir tarea</em>, <em>Contactar</em>, como escrituras declaradas con una tarjeta); las lecturas de registros (operaciones de lectura declaradas dentro del alcance de la persona); los coaches en Telegram o Signal.</p>
 

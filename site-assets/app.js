@@ -1,4 +1,4 @@
-// GreenGrass docs — UI behaviour: theme toggle, mobile nav, collapsible sidebar
+// Core docs — UI behaviour: theme toggle, mobile nav, collapsible sidebar
 // sections, and "On this page" scrollspy. Zero dependencies.
 (function () {
   'use strict';

@@ -93,7 +93,7 @@ done
 kill -0 "$SERVER_PID" 2>/dev/null || { echo "error: server failed to start." >&2; exit 1; }
 
 echo
-echo "    GreenGrass docs  →  ${URL}"
+echo "    Core docs  →  ${URL}"
 echo "    Ctrl-C to stop."
 echo
 

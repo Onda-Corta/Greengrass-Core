@@ -1,4 +1,4 @@
-// Greengrass-Core documentation site generator.
+// Documentation site generator for the Core specification.
 //
 // Scans every Markdown file in the repo, renders each to a styled, self-contained
 // HTML page (mirroring the directory structure), generates a grouped sidebar table
@@ -17,7 +17,7 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'docs');
 const ASSETS_SRC = path.join(ROOT, 'site-assets');
 
-const SITE_TITLE = 'Greengrass Core';   // proper noun - never translated
+const SITE_TITLE = 'Core';   // proper noun - never translated
 
 // ---------------------------------------------------------------------------
 // Languages. English sources live at the repo root; every other language
@@ -31,7 +31,7 @@ const LANGS = [
     code: 'en', htmlLang: 'en', label: 'EN', srcPrefix: '', outPrefix: '',
     ui: {
       subtitle: 'Specification',
-      descSuffix: 'Greengrass specification.',
+      descSuffix: 'Core specification.',
       skip: 'Skip to content',
       navToggle: 'Toggle navigation',
       searchPlaceholder: 'Search docs\u2026',
@@ -57,7 +57,7 @@ const LANGS = [
     code: 'es', htmlLang: 'es', label: 'ES', srcPrefix: 'i18n/es/', outPrefix: 'es/',
     ui: {
       subtitle: 'Especificaci\u00f3n',
-      descSuffix: 'Especificaci\u00f3n de Greengrass.',
+      descSuffix: 'Especificaci\u00f3n de Core.',
       skip: 'Saltar al contenido',
       navToggle: 'Alternar navegaci\u00f3n',
       searchPlaceholder: 'Buscar en la documentaci\u00f3n\u2026',

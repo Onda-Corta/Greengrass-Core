@@ -1,4 +1,4 @@
-// GreenGrass docs — client-side search over a prebuilt JSON index.
+// Core docs — client-side search over a prebuilt JSON index.
 // No external libraries: tokenized substring matching with simple field weighting.
 (function () {
   'use strict';

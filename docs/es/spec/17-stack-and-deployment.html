@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stack y despliegue · Greengrass Core</title>
-<meta name="description" content="Stack y despliegue — Especificación de Greengrass.">
+<title>Stack y despliegue · Core</title>
+<meta name="description" content="Stack y despliegue — Especificación de Core.">
 <link rel="alternate" hreflang="en" href="../../spec/17-stack-and-deployment.html">
 <link rel="alternate" hreflang="es" href="./17-stack-and-deployment.html">
 <link rel="alternate" hreflang="x-default" href="../../spec/17-stack-and-deployment.html">
@@ -19,7 +19,7 @@
   </button>
   <a class="brand" href="../../es/index.html">
     <span class="brand-mark" aria-hidden="true"></span>
-    <span class="brand-text"><strong>Greengrass Core</strong><small>Especificación</small></span>
+    <span class="brand-text"><strong>Core</strong><small>Especificación</small></span>
   </a>
   <div class="search">
     <input type="search" id="search-input" placeholder="Buscar en la documentación…" autocomplete="off" aria-label="Buscar en la documentación">
@@ -34,7 +34,7 @@
   <div class="sidebar-backdrop" hidden></div>
   <aside class="sidebar" aria-label="Navegación de la documentación">
     <nav class="nav">
-<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Inicio<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Greengrass Core</a></li></ul></div>
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Inicio<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Core</a></li></ul></div>
 <div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Especificaciones<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">Cómo leer esta especificación</a></li><li><a href="./01-the-product.html">El producto</a></li><li><a href="./02-vocabulary.html">Vocabulario</a></li><li><a href="./03-the-agent-harness.html">El arnés de agentes</a></li><li><a href="./04-the-core.html">El Core</a></li><li><a href="./05-surfaces.html">Superficies</a></li><li><a href="./06-modules.html">Módulos</a></li><li><a href="./07-between-organizations.html">Entre organizaciones</a></li><li><a href="./08-identity.html">Identidad</a></li><li><a href="./09-data-model.html">Modelo de datos</a></li><li><a href="./10-offline-and-sync.html">Sin conexión y sincronización</a></li><li><a href="./11-security.html">Seguridad</a></li><li><a href="./12-compliance.html">Cumplimiento</a></li><li><a href="./13-central-services-and-builders.html">Servicios centrales y constructores</a></li><li><a href="./14-the-content-pipeline.html">El flujo de contenido</a></li><li><a href="./15-connectors-and-third-party-sync.html">Conectores y sincronización con terceros</a></li><li><a href="./16-commerce-and-pricing.html">Comercio y precios</a></li><li><a href="./17-stack-and-deployment.html" aria-current="page" class="active">Stack y despliegue</a></li><li><a href="./18-non-functional-requirements.html">Requisitos no funcionales</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">El MVP</a></li><li><a href="./21-open-questions.html">Preguntas abiertas</a></li><li><a href="./22-where-the-sources-disagree.html">Dónde discrepan las fuentes</a></li></ul></div>
     </nav>
   </aside>
@@ -121,7 +121,7 @@
 </tr>
 </tbody>
 </table>
-<p>Un clúster de Kubernetes por país aloja las instancias de ese país más los servicios de plataforma locales (agente de aprovisionamiento, monitoreo). Una plataforma central en la jurisdicción de constitución aloja el retransmisor (solo metadatos de enrutamiento), la administración de la plataforma, la facturación y el orquestador de aprovisionamiento. El aprovisionamiento es totalmente automático y de autoservicio, sin intervención humana. Los clientes autoalojados reciben imágenes de contenedor y charts de Helm con actualización automática y reversión; los parches de seguridad se aplican de inmediato y no se pueden aplazar, las demás actualizaciones se pueden aplazar hasta unas dos semanas; sin telemetría por defecto. URL por defecto <code>orgname.greengrass.app</code>, dominios propios por CNAME con Let's Encrypt.</p>
+<p>Un clúster de Kubernetes por país aloja las instancias de ese país más los servicios de plataforma locales (agente de aprovisionamiento, monitoreo). Una plataforma central en la jurisdicción de constitución aloja el retransmisor (solo metadatos de enrutamiento), la administración de la plataforma, la facturación y el orquestador de aprovisionamiento. El aprovisionamiento es totalmente automático y de autoservicio, sin intervención humana. Los clientes autoalojados reciben imágenes de contenedor y charts de Helm con actualización automática y reversión; los parches de seguridad se aplican de inmediato y no se pueden aplazar, las demás actualizaciones se pueden aplazar hasta unas dos semanas; sin telemetría por defecto. URL por defecto <code>orgname.&lt;dominio-del-producto&gt;</code> (no hay dominio escogido), dominios propios por CNAME con Let's Encrypt.</p>
 <p>La <strong>API pública</strong> es REST, documentada, versionada, con OAuth2 y CRUD completo acotado por el rol y los ámbitos de quien llama: la misma API que usan los frontends, sin ninguna puerta trasera privada. Límites de solicitudes por instancia y por llave, que el Administrador de la organización puede ajustar, y encabezados <code>X-RateLimit-*</code>. <strong>Webhooks</strong> hacia endpoints que configura el cliente, para los eventos de dominio. El <strong>centro de integraciones</strong> le da a cada sistema externo un adaptador por instancia (autenticación, límites de solicitudes, mapeo) con registro de auditoría y estados de la integración (Conectada, Degradada, Fallida; alerta en la app, después correo tras tres fallos, después un banner para las integraciones críticas); los servicios centrales se consumen por el mismo centro. Los <strong>pagos</strong> pasan por una interfaz de adaptadores (crear la intención de pago, procesar, reembolsar, estado, listar, informe de cumplimiento) con Stripe a nivel global más ATH Móvil, PIX, PromptPay, UPI, OMT y efectivo; el cliente es el comerciante registrado y contrata su propio procesador; se aceptan varias monedas y se liquida en una sola, con la tasa de cambio registrada. Los adaptadores de <strong>comunicaciones</strong> cubren el correo autoalojado por país (SPF, DKIM y DMARC por cliente, calentamiento de IP), SMS y WhatsApp independientes del proveedor (Twilio, Vonage, proveedores locales), y la publicación, la programación y la analítica en redes sociales, con copiar y pegar como alternativa de reserva obligatoria. Los <strong>datos electorales</strong> siguen un esquema estándar (centros de votación, candidaturas, límites, resultados) con conectores por jurisdicción donde existan fuentes de datos y con importación por CSV en todas partes.</p>
 
     </article>
