@@ -1,6 +1,6 @@
 # Connectors and third-party sync
 
-This section is the technical side of the open interoperability described in [§ 1](01-the-product.md). Connectors are one of its two routes; the other is the public API, which any outside tool can call under OAuth inside the role and scopes it is granted, and the webhooks that announce the instance's events ([§ 17](17-stack-and-deployment.md)). NationBuilder is the first connector because MVC runs on it and the pilot has to bring MVC in. A product built alongside Greengrass with overlapping functionality, such as BeCause, would connect by the same two routes; no connector for one is specified.
+This section is the technical side of the open interoperability described in [§ 1](01-the-product.md). Connectors are one of its two routes; the other is the public API, which any outside tool can call under OAuth inside the role and scopes it is granted, and the webhooks that announce the instance's events ([§ 17](17-stack-and-deployment.md)). NationBuilder is the first connector because MVC runs on it and the pilot has to bring MVC in. A product built alongside this one with overlapping functionality, such as BeCause, would connect by the same two routes; no connector for one is specified.
 
 **Decided:** the Core CRM syncs both ways with third-party tools; NationBuilder first; by CSV first, to bring MVC in; the rules and the connectors live in the Core. Sync is not a module; a connector sits in the integration hub, is enabled per organization, holds only its own credential from Vault and never touches the database directly.
 

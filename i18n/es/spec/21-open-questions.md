@@ -3,7 +3,7 @@
 Agrupadas según dónde caería la respuesta. Ninguna lleva aquí una recomendación, ni siquiera donde una ADR la ofrece.
 
 **Producto**
-1. El padrón electoral como módulo de Greengrass fuera del Core (la ADR-022 lo recomienda; no está decidido).
+1. El padrón electoral como módulo fuera del Core (la ADR-022 lo recomienda; no está decidido).
 2. Qué pasa con los datos de un módulo desactivado.
 3. El acceso de los operadores, incluido el de Onda Corta, y qué se les dice a los clientes sobre quién opera la infraestructura compartida.
 4. El canal de chat por defecto.

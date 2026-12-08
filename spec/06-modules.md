@@ -32,7 +32,7 @@ First-party modules ship in the deployment image and are switched on by entitlem
 | Events & volunteers | CRM | Field check-in |
 | Fundraising & payments | CRM, payment adapters | **Decided:** one module with a shared payment layer (the adapters) and donation handling on top: contribution limits, campaign-finance reporting, alliance splits |
 | Street operations | Voter File, offline engine | Canvassing, voter registration, GOTV |
-| Voter File | Core CRM | **Recommended, not decided** as a Greengrass module outside the Core, which holds nothing electoral. Until decided the voter data stays on the Person record as [§ 9](09-data-model.md) shows |
+| Voter File | Core CRM | **Recommended, not decided** as a module outside the Core, which holds nothing electoral. Until decided the voter data stays on the Person record as [§ 9](09-data-model.md) shows |
 | Electoral analysis | Analysis, Voter File, geography | Not scheduled |
 | Coalition Trust | CRM, bus, mutual suppression | The MVP ([§ 20](20-the-mvp.md)); alliances of parties |
 | Opposition research & vetting | Analysis, compartments | Legal review per country |

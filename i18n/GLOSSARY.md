@@ -1,6 +1,6 @@
-# Glosario de traducción — GreenGrass
+# Glosario de traducción — Core
 
-Terminología canónica para la traducción al español de la documentación de GreenGrass.
+Terminología canónica para la traducción al español de la documentación de esta especificación.
 Este archivo es el contrato: si un término aparece aquí, se traduce así en **todos** los
 documentos. Cuando haga falta un término nuevo que se repita, añádelo aquí antes de usarlo.
 
@@ -20,7 +20,7 @@ Registro directo y llano — el mismo que el inglés original, no el español ad
 
 ## Términos del producto — no se traducen
 
-GreenGrass · NationBuilder · Action Network · Mobilize · WhatsApp · ATH Móvil · Venmo · Zelle
+NationBuilder · Action Network · Mobilize · WhatsApp · ATH Móvil · Venmo · Zelle
 BYOK · passkey · Shamir · SMS · CRM · GOTV · webhook · API · token
 
 **Notas de uso:**
@@ -884,7 +884,7 @@ Fijados antes de traducir la ADR y las secciones que enmienda, para que la tradu
 | billing plane | **plano de facturación** | Son dos: la suscripción fija y el traslado al costo. *Plano*, no *plan*: el plan ya es el `tier` de suscripción. |
 | flat subscription | **suscripción fija** | Coherente con *niveles de suscripción fija* y *planes fijos*, ya en uso. |
 | pass-through (at cost) | **traslado al costo** | Coherente con `processing fee pass-through → traslado del cargo por procesamiento`. |
-| markup / margin | **margen** | *GreenGrass no le carga margen a los costos medidos.* No *sobreprecio*, que suena a abuso; no *comisión*, que ya es la de las donaciones. |
+| markup / margin | **margen** | *La plataforma no le carga margen a los costos medidos.* No *sobreprecio*, que suena a abuso; no *comisión*, que ya es la de las donaciones. |
 | no margin | **sin margen** | |
 | spend cap | **tope de gasto** | Como `frequency cap → tope de frecuencia`. |
 | soft warning / hard stop | **aviso** / **corte** | El tope de gasto tiene un aviso y un corte. |
@@ -957,7 +957,7 @@ Fijados antes de traducir la ADR-020 y las secciones de la hoja de ruta y la arq
 
 # Términos añadidos para la ADR-021 (flujo de aprobación de contenido)
 
-Fijados antes de traducir la ADR-021 y las secciones que registran sus pantallas. La primera versión de la ADR-021 especificaba también un programa de creadores; se retiró el mismo día, porque GreenGrass no es una herramienta para gestionar creadores de contenido. Sus términos quedan abajo, marcados como retirados, para que nadie los reintroduzca sin darse cuenta.
+Fijados antes de traducir la ADR-021 y las secciones que registran sus pantallas. La primera versión de la ADR-021 especificaba también un programa de creadores; se retiró el mismo día, porque el producto no es una herramienta para gestionar creadores de contenido. Sus términos quedan abajo, marcados como retirados, para que nadie los reintroduzca sin darse cuenta.
 
 ## Flujo de contenido
 
@@ -1115,7 +1115,8 @@ vocabulario: donde ese texto ya tiene una palabra, se usa esa y no otra.
 
 ## Reglas resueltas
 
-- **`Greengrass` nombra ahora el producto del carril político, no la infraestructura.** El
+- *Histórica, sustituida el 8 de diciembre de 2026 (ver «Términos añadidos para el producto
+  sin nombre»):* **`Greengrass` nombra ahora el producto del carril político, no la infraestructura.** El
   corpus escribe `GreenGrass` en todas partes y con ese nombre se refería a la plataforma
   entera. No se normaliza ni en un sentido ni en el otro: los documentos anteriores quedan
   como están y la diferencia de grafía queda anotada como `REVISIT:` en la ADR-022, en los
@@ -1149,7 +1150,7 @@ vocabulario: donde ese texto ya tiene una palabra, se usa esa y no otra.
 | lane-only (module) | **de un solo carril** | *Módulo de un solo carril.* |
 | lane-neutral | **neutral respecto al carril** | |
 | lane configuration / lane rule | **configuración de carril** / **regla del carril** | |
-| Greengrass (el producto) | **Greengrass** | Ver la regla de arriba. |
+| Greengrass (el producto) | ~~Greengrass~~ **el producto** | *Histórico.* Desde el 8 de diciembre de 2026 el producto no tiene nombre; ver «Términos añadidos para el producto sin nombre». |
 | Basecamp (PR Media / Relacionistas.app) | **Basecamp (PR Media/Relacionistas.app)** | No se traduce. |
 | Blimp.io · Onda Corta · R&R · PIP · MVC · Alianza de País · Asociación de Publicistas | *(no se traducen)* | En inglés la Asociación y la Alianza también quedan en español. |
 | client | **cliente** | La organización que contrata el producto de un carril. `tenant → organización` no cambia; *cliente* se usa cuando lo que importa es la relación comercial. |
@@ -1162,7 +1163,7 @@ vocabulario: donde ese texto ya tiene una palabra, se usa esa y no otra.
 | manifest | **manifiesto** | *El manifiesto del módulo.* |
 | signed module package | **paquete de módulo firmado** | |
 | vetted partner | **tercero aprobado** | Quien podrá construir módulos más adelante. No *socio*, que ya es el de una coalición. |
-| first-party module | **módulo propio** | Construido por GreenGrass. |
+| first-party module | **módulo propio** | Construido por el proyecto mismo. |
 | release train | **tren de versiones** | Cada carril fija las versiones que corre y actualiza a su ritmo. |
 | to pin (a version) | **fijar** (una versión) | |
 | breaking change / deprecation window | **cambio incompatible** / **plazo de retirada** | |
@@ -1226,7 +1227,7 @@ Los nombres en español son los del texto original.
 | export / import (de un flujo de eventos) | **exportación** / **importación** | *Cada organización exporta un subconjunto filtrado de su flujo.* |
 | filtered at the source | **filtrado en el origen** | |
 | opaque in transit | **opaco en tránsito** | |
-| relay | **retransmisor** | Lo que GreenGrass opere entre instancias: ve metadatos de enrutamiento, nunca contenido. |
+| relay | **retransmisor** | Lo que la plataforma opere entre instancias: ve metadatos de enrutamiento, nunca contenido. |
 | routing metadata | **metadatos de enrutamiento** | |
 | durable consumer | **consumidor duradero** | |
 | request and reply | **solicitud y respuesta** | |
@@ -1436,7 +1437,7 @@ enmiendas que la revisión deja en los demás documentos.
 | import landing | **destino de importación** | Componente del Core: escribe lo entregado en el almacén de la instancia, marcado con su contrato y como contenido no confiable. Acuñado aquí. |
 | schema versioning | **versionado de esquemas** | Una exportación nunca emite una versión que la receptora no dijo entender. |
 | untrusted at ingestion | **no confiable al incorporarlo** | Como `untrusted content → contenido no confiable`, ya fijado. *Los eventos del bus son datos no confiables.* |
-| contract key | **llave de contrato** | La tienen los miembros, nunca GreenGrass; rota al cambiar la membresía. |
+| contract key | **llave de contrato** | La tienen los miembros, nunca la plataforma; rota al cambiar la membresía. |
 | kept so the reversal is visible | **se conserva para que el cambio de criterio quede a la vista** | Fórmula fija de las notas de reversión. |
 | cross-organization dedup | **deduplicación entre organizaciones** | Ya en uso. Lo que la capa anterior prometía y el bus no reemplaza. |
 
@@ -1508,3 +1509,28 @@ Fijado el 2026-12-08, cuando se nombró lo que el sitio de demostraciones carga.
 | Campaign Manager (la demostración) | **Gestor de campañas** | Como en la barra lateral de core.ondacorta.net. No es el Constructor (*Builder*), que es un módulo aparte por desarrollar. |
 | Content Strategy (la sección) | **Estrategia de contenido** | Muestra el sitio propio del client pack cargado. |
 | Add more modules | **Añadir más módulos** | El enlace de la barra lateral a los módulos futuros. |
+
+---
+
+# Términos añadidos para el producto sin nombre
+
+Decidido el 8 de diciembre de 2026 por quien dirige el producto. La especificación deja de
+usar el nombre *Greengrass*; el corpus de especificaciones, que es la fuente, lo conserva.
+
+## Reglas resueltas
+
+- **El producto no tiene nombre.** Donde la especificación decía *Greengrass* para el
+  producto entero (el Core más los módulos), dice **el producto**. Donde se refería a quien
+  lo opera, dice **la plataforma**, y donde una ADR decía que *GreenGrass construye* algo,
+  **el proyecto mismo**: las dos lecturas que ya fija el § 22.
+- **La especificación se titula *Core*, sin traducir.** *El Core* sigue nombrando la parte
+  headless que toda instancia tiene (§ 2, § 4). El título y el término comparten la palabra,
+  no el alcance.
+- **El corpus es el *corpus de especificaciones*.** Su dirección web no cambia.
+- **El dominio por defecto no está escogido.** El § 17 escribe `orgname.<dominio-del-producto>`
+  donde decía `orgname.greengrass.app`.
+
+| Inglés | Español | Nota |
+|---|---|---|
+| the product | **el producto** | El producto entero: el Core y los módulos. |
+| the spec corpus | **el corpus de especificaciones** | El repositorio `Onda-Corta/Greengrass` y su sitio. |

@@ -32,7 +32,7 @@ Los módulos propios vienen en la imagen de despliegue y se activan por derecho 
 | Manejo de eventos y voluntarios | CRM | Registro de entrada en campo |
 | Recaudación y pagos | CRM, adaptadores de pago | **Decidido:** un solo módulo con una capa de pagos compartida (los adaptadores) y el manejo de donaciones encima: límites de contribución, informes de financiamiento de campañas, repartos entre miembros de la alianza |
 | Operaciones de calle | Padrón electoral, motor sin conexión | Trabajo de campo, inscripción de votantes, GOTV |
-| Padrón electoral | CRM del Core | **Recomendado, no decidido** como módulo de Greengrass fuera del Core, que no contiene nada electoral. Hasta que se decida, los datos de votantes se quedan en el registro de la Persona como muestra el [§ 9](09-data-model.md) |
+| Padrón electoral | CRM del Core | **Recomendado, no decidido** como módulo fuera del Core, que no contiene nada electoral. Hasta que se decida, los datos de votantes se quedan en el registro de la Persona como muestra el [§ 9](09-data-model.md) |
 | Análisis electoral | Análisis, Padrón electoral, geografía | Sin iteración asignada |
 | Fideicomiso de coalición | CRM, bus, supresión mutua | El MVP ([§ 20](20-the-mvp.md)); alianzas de partidos |
 | Investigación de la oposición e investigación propia | Análisis, compartimentos | Revisión legal por país |

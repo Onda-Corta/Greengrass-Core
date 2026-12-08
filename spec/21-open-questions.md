@@ -3,7 +3,7 @@
 Grouped by where the answer would land. None has a recommendation attached here, including where an ADR offers one.
 
 **Product**
-1. The voter file as a Greengrass module outside the Core (ADR-022 recommends it; not decided).
+1. The voter file as a module outside the Core (ADR-022 recommends it; not decided).
 2. What happens to a disabled module's data.
 3. Operator access, including Onda Corta's, and what clients are told about who operates the shared infrastructure.
 4. The default chat channel.
