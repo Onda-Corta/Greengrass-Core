@@ -7,6 +7,7 @@ The vocabulary is *Proposed* in ADR-022 except where a term's referent is itself
 | **Core** | What every instance always has. Headless; nothing electoral lives in it; never dependent on a module. |
 | **Client** | An organization that buys the product. An alliance of parties is a client like any other; "lightweight" means few modules enabled. |
 | **Instance** | A client's own deployment: database, application, keys, identity service, event stream, harness. |
+| **Client pack** | **Decided** 2026-12-08 as a demo term. How the demo site loads a client ([§ 1](01-the-product.md)): the client's own website, which publishes its brand guidelines and voice (`DESIGN.md`), its knowledge base and its photos. The menu on the sidebar's logo switches between client packs, and the Campaign Manager drafts from the one that is loaded. A presentation device, not a product mechanism; *client* still names the organization. *Client pack* in English and Spanish alike. |
 | **Module** | The unit a client enables and the catalogue lists. Described by a manifest. Made of in-tenant components, central-service calls, or both. |
 | **In-tenant component** | Code that runs inside the instance. (Older documents say "internal module".) |
 | **Central service** | Code that runs platform-side for one client per call and keeps nothing between calls: Capture, Analysis, Builders, channel transport. |

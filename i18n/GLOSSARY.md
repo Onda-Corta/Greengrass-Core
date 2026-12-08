@@ -1486,3 +1486,25 @@ enmiendas que la revisión deja en los demás documentos.
 | shared library (de una alianza) | **biblioteca compartida** | |
 | task / Gantt chart | **tarea** / **diagrama de Gantt** | |
 
+# Términos añadidos para el client pack
+
+Fijado el 2026-12-08, cuando se nombró lo que el sitio de demostraciones carga.
+
+## Reglas resueltas
+
+- **`client pack` no se traduce.** Lo decidió quien dirige el producto, igual que *Coach*:
+  *client pack* en inglés y en español. Masculino: *el client pack*, *los client packs*.
+  Nunca *paquete de cliente* ni *paquete* a secas para esto.
+- **`client` sigue siendo *cliente*,** la organización que contrata el producto. Un client pack
+  es la forma en que la demostración carga a un cliente, no el cliente.
+- **Es un término de la demostración,** no un mecanismo del producto. El nombre y el logo que se
+  fijan a mano en el sitio de demostraciones siguen siendo *del cliente*, no un client pack.
+
+## Tabla
+
+| Inglés | Español | Nota |
+|---|---|---|
+| client pack | ***client pack*** | Ver las reglas de arriba. El sitio web de un cliente que publica sus pautas de marca y su voz, su base de conocimiento y sus fotos; el sitio de demostraciones lo carga. |
+| Campaign Manager (la demostración) | **Gestor de campañas** | Como en la barra lateral de core.ondacorta.net. No es el Constructor (*Builder*), que es un módulo aparte por desarrollar. |
+| Content Strategy (la sección) | **Estrategia de contenido** | Muestra el sitio propio del client pack cargado. |
+| Add more modules | **Añadir más módulos** | El enlace de la barra lateral a los módulos futuros. |
