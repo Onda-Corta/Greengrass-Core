@@ -1506,7 +1506,7 @@ Fijado el 2026-12-08, cuando se nombró lo que el sitio de demostraciones carga.
 | Inglés | Español | Nota |
 |---|---|---|
 | client pack | ***client pack*** | Ver las reglas de arriba. El sitio web de un cliente que publica sus pautas de marca y su voz, su base de conocimiento y sus fotos; el sitio de demostraciones lo carga. |
-| Campaign Manager (la demostración) | **Gestor de campañas** | Como en la barra lateral de core.ondacorta.net. No es el Constructor (*Builder*), que es un módulo aparte por desarrollar. |
+| Campaign Manager (la demostración) | **Gestor de campañas** | Como en la barra lateral de core.ondacorta.net. Nunca *Constructor*: el Constructor (*Builder*) es un módulo aparte, con su propia demostración desde el 2026-12-09. |
 | Content Strategy (la sección) | **Estrategia de contenido** | Muestra el sitio propio del client pack cargado. |
 | Add more modules | **Añadir más módulos** | El enlace de la barra lateral a los módulos futuros. |
 
