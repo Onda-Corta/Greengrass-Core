@@ -48,4 +48,7 @@ Grouped by where the answer would land. None has a recommendation attached here,
 27. Recording and redistribution rights for captured radio and TV.
 28. The defaults for each approval setting of [§ 14](14-the-content-pipeline.md).
 
+**Advocates** ([§ 6.2](06-modules.md#62-the-catalogue))
+29. What the Advocates module covers beyond its demo, and whether the Campaign Agent persona of [§ 3.8](03-the-agent-harness.md#38-personas-and-coaches) is the persona it contributes.
+
 **Domain specs** carry their own open lists (ballot tracking, exit polling, voice and video calls, paid social, clipping services, oppo-research legal basis, and others); they are not repeated here.

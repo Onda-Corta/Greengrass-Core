@@ -2,11 +2,11 @@
 
 A product for political organizations — community movements, unions, political parties and alliances of parties — built on shared infrastructure: a headless Core that every deployment has, plus a catalogue of modules each client switches on individually. Each client runs its own instance, with its own data and its own accounts. The Core is a per-tenant agent harness, and the chat is its primary interface, acting as the person's hands.
 
-This repository holds **Core**, the standalone specification of that product as it stands today, in twenty-three short documents, one per topic. The sidebar lists them in reading order.
+This repository holds **Core**, the standalone specification of that product as it stands today, in twenty-four short documents, one per topic. The sidebar lists them in reading order.
 
-- **[How to read this specification](spec/00-how-to-read.md)** opens it; the rest covers what the product is, the posture every part works under, the Core, the surfaces, the modules, the trust model between organizations, identity, the data model, offline and sync, security, compliance, central services, the content pipeline, connectors, commerce and pricing, the stack, roles, the MVP, and the open questions.
+- **[How to read this specification](spec/00-how-to-read.md)** opens it; the rest covers what the product is, the posture every part works under, the Core, the surfaces, the modules, the trust model between organizations, identity, the data model, offline and sync, security, compliance, central services, the content pipeline, connectors, commerce and pricing, the stack, roles, the MVP, the open questions, where the sources disagree, and what is built today.
 
-It states what is decided, what is proposed and what is open, and nothing else. The history, the reasoning and the records behind each statement live in the [spec corpus](https://onda-corta.github.io/Greengrass/): eighteen specification documents, twenty-eight architecture decision records, the UX design and the project diary. Read that when you need to know why; read this when you need to know what.
+It states what is decided, what is proposed and what is open, and, in its last section, what is built; nothing else. The history, the reasoning and the records behind each statement live in the [spec corpus](https://onda-corta.github.io/Greengrass/): eighteen specification documents, twenty-eight architecture decision records, the UX design and the project diary. Read that when you need to know why; read this when you need to know what.
 
 ## The site
 
