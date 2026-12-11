@@ -1506,7 +1506,7 @@ Fijado el 2026-12-08, cuando se nombró lo que el sitio de demostraciones carga.
 | Inglés | Español | Nota |
 |---|---|---|
 | client pack | ***client pack*** | Ver las reglas de arriba. El sitio web de un cliente que publica sus pautas de marca y su voz, su base de conocimiento y sus fotos; el sitio de demostraciones lo carga. |
-| Campaign Manager (la demostración) | **Gestor de campañas** | Como en la barra lateral de core.ondacorta.net. Nunca *Constructor*: el Constructor (*Builder*) es un módulo aparte, con su propia demostración desde el 2026-12-09. |
+| Campaign Manager (la demostración) | **Gestor de campañas** | *Histórico:* el módulo se llama Advocates (*Portavoces*) desde el 2026-12-10; ver «Términos añadidos para lo construido». Nunca *Constructor*: el Constructor (*Builder*) es un módulo aparte, con su propia demostración desde el 2026-12-09. |
 | Content Strategy (la sección) | **Estrategia de contenido** | Muestra el sitio propio del client pack cargado. |
 | Add more modules | **Añadir más módulos** | El enlace de la barra lateral a los módulos futuros. |
 
@@ -1534,3 +1534,50 @@ usar el nombre *Greengrass*; el corpus de especificaciones, que es la fuente, lo
 |---|---|---|
 | the product | **el producto** | El producto entero: el Core y los módulos. |
 | the spec corpus | **el corpus de especificaciones** | El repositorio `Onda-Corta/Greengrass` y su sitio. |
+
+---
+
+# Términos añadidos para lo construido
+
+Fijado el 2026-12-11, al añadir el § 23 (lo construido) y decidir que Advocates es un módulo.
+
+## Reglas resueltas
+
+- **Advocates es *Portavoces* en español.** Lo decidió quien dirige el producto el 2026-12-10,
+  y el 2026-12-11 lo decidió como módulo. Es nombre propio y no
+  lleva artículo (*Portavoces trabaja por un titular*), igual que *Advocates* en inglés.
+  Reemplaza a *Gestor de campañas* como nombre de la demostración.
+- **Los nombres de la barra lateral se toman de core.ondacorta.net,** en las dos lenguas. Son el
+  mapa de la demostración, no el catálogo del § 6: *Monitor social* no reemplaza a *Monitoreo de
+  redes*, ni *Monitor de anuncios* a nada del catálogo.
+- **`badge` en la cabecera del módulo es *distintivo*,** según la regla de `badge` (es de estado:
+  *Beta*, *Demo*). El código de core-frame los llama `insignias`; la especificación no sigue al
+  código en esto.
+- **`facsimile` es *facsímil*:** una página que dibuja un módulo con datos inventados y no captura
+  ni calcula nada fuera de lo que lee.
+
+## Tabla
+
+| Inglés | Español | Nota |
+|---|---|---|
+| Advocates (el módulo) | **Portavoces** | Decidido como módulo el 2026-12-11. Su demostración es la del Agente de Campaña (`campaign-agent-demo`). |
+| what is built | **lo construido** | El título del § 23. |
+| Strategy · Listen · Creation · Distribution · Results (las secciones) | **Estrategia** · **Escucha** · **Creación** · **Distribución** · **Resultados** | Como en la barra lateral de core.ondacorta.net. |
+| Brand DNA | **ADN de marca** | |
+| Visual Identity | **Identidad visual** | |
+| Voice & Tone | **Voz y tono** | |
+| Social Monitor | **Monitor social** | La demostración. Distinto de *Monitoreo de redes*, el módulo del catálogo. |
+| Ads Monitor | **Monitor de anuncios** | Hoy, la pestaña de anuncios del Monitor de difusión. |
+| Press · Socials | **Prensa** · **Redes** | Los módulos de Distribución de la barra lateral. |
+| Dashboard · Client Report · Coverage | **Panel** · **Informe al cliente** · **Cobertura** | Los módulos de Resultados de la barra lateral. |
+| module header | **cabecera del módulo** | `Layout/ModuleHeader`. |
+| toolbar (row) | **fila de herramientas** | La fila sin título donde la herramienta pone sus propios controles. |
+| list and detail | **lista y detalle** | `Layout/SplitView`. |
+| context message | **mensaje de contexto** | `core:context`. |
+| listening case | **caso de escucha** | Lo que el Monitor social dibuja. |
+| facsimile | **facsímil** | Ver las reglas de arriba. |
+| control page | **página de control** | La de Portavoces y la del Constructor, que abre el distintivo *Demo*. |
+| operator screen | **pantalla del equipo** | La de Portavoces, como en `spec/demo.md` del corpus. |
+| rules of truth | **reglas de veracidad** | Las del Constructor y Portavoces: citas literales, cifras con fuente, vacíos a la vista. |
+| service binding | **enlace de servicio** | Entre dos Workers de la misma cuenta. |
+

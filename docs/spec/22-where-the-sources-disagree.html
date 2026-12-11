@@ -35,7 +35,7 @@
   <aside class="sidebar" aria-label="Documentation navigation">
     <nav class="nav">
 <div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Home<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Core</a></li></ul></div>
-<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Specifications<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">How to read this specification</a></li><li><a href="./01-the-product.html">The product</a></li><li><a href="./02-vocabulary.html">Vocabulary</a></li><li><a href="./03-the-agent-harness.html">The agent harness</a></li><li><a href="./04-the-core.html">The Core</a></li><li><a href="./05-surfaces.html">Surfaces</a></li><li><a href="./06-modules.html">Modules</a></li><li><a href="./07-between-organizations.html">Between organizations</a></li><li><a href="./08-identity.html">Identity</a></li><li><a href="./09-data-model.html">Data model</a></li><li><a href="./10-offline-and-sync.html">Offline and sync</a></li><li><a href="./11-security.html">Security</a></li><li><a href="./12-compliance.html">Compliance</a></li><li><a href="./13-central-services-and-builders.html">Central services and builders</a></li><li><a href="./14-the-content-pipeline.html">The content pipeline</a></li><li><a href="./15-connectors-and-third-party-sync.html">Connectors and third-party sync</a></li><li><a href="./16-commerce-and-pricing.html">Commerce and pricing</a></li><li><a href="./17-stack-and-deployment.html">Stack and deployment</a></li><li><a href="./18-non-functional-requirements.html">Non-functional requirements</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">The MVP</a></li><li><a href="./21-open-questions.html">Open questions</a></li><li><a href="./22-where-the-sources-disagree.html" aria-current="page" class="active">Where the sources disagree</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Specifications<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">How to read this specification</a></li><li><a href="./01-the-product.html">The product</a></li><li><a href="./02-vocabulary.html">Vocabulary</a></li><li><a href="./03-the-agent-harness.html">The agent harness</a></li><li><a href="./04-the-core.html">The Core</a></li><li><a href="./05-surfaces.html">Surfaces</a></li><li><a href="./06-modules.html">Modules</a></li><li><a href="./07-between-organizations.html">Between organizations</a></li><li><a href="./08-identity.html">Identity</a></li><li><a href="./09-data-model.html">Data model</a></li><li><a href="./10-offline-and-sync.html">Offline and sync</a></li><li><a href="./11-security.html">Security</a></li><li><a href="./12-compliance.html">Compliance</a></li><li><a href="./13-central-services-and-builders.html">Central services and builders</a></li><li><a href="./14-the-content-pipeline.html">The content pipeline</a></li><li><a href="./15-connectors-and-third-party-sync.html">Connectors and third-party sync</a></li><li><a href="./16-commerce-and-pricing.html">Commerce and pricing</a></li><li><a href="./17-stack-and-deployment.html">Stack and deployment</a></li><li><a href="./18-non-functional-requirements.html">Non-functional requirements</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">The MVP</a></li><li><a href="./21-open-questions.html">Open questions</a></li><li><a href="./22-where-the-sources-disagree.html" aria-current="page" class="active">Where the sources disagree</a></li><li><a href="./23-what-is-built.html">What is built</a></li></ul></div>
     </nav>
   </aside>
   <main id="content" class="content">
@@ -142,6 +142,18 @@
 <td>ADR-022: named, not specified; described as the claims-ledger workflow, from attack to talking point</td>
 <td>This document: a case built from an intake, with the claims ledger inside it</td>
 <td>§ 6.3 proposes the second as including the first, marked <em>Proposed here</em>; the corpus has no record of it yet</td>
+</tr>
+<tr>
+<td>The map of modules</td>
+<td>ADR-022's catalogue, carried in <a href="./06-modules.html#62-the-catalogue">§ 6.2</a>: Radio &amp; TV monitoring, Social monitoring, Press summary, Content distribution and the rest</td>
+<td>The demo site's sidebar (<a href="./23-what-is-built.html#231-the-frame">§ 23.1</a>): five sections (Strategy, Listen, Creation, Distribution, Results) and fourteen modules, among them Brand DNA, Visual Identity, Voice &amp; Tone, Content Strategy, Ads Monitor, Dashboard, Client Report and Coverage, which the catalogue lacks</td>
+<td>The catalogue; the sidebar is the demo's map and decides nothing (Dec 11, 2026)</td>
+</tr>
+<tr>
+<td>Advocates and the Campaign Agent</td>
+<td>ADR-022 and the ADR-018 review: &quot;The Campaign Agent is not a module. Decided&quot;: it is the chat with content modules enabled, a persona plus a module set</td>
+<td>This document, Dec 11, 2026: Advocates, the module whose demo is the Campaign Agent demo, is a module (Decided)</td>
+<td>A module, per the later decision; it carries back to the corpus as an amendment to both ADRs. What Advocates covers, and what becomes of the Campaign Agent persona, are Open (<a href="./21-open-questions.html">§ 21</a>)</td>
 </tr>
 <tr>
 <td>Earlier AI features</td>

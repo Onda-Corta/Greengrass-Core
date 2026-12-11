@@ -26,6 +26,7 @@ First-party modules ship in the deployment image and are switched on by entitlem
 | Social monitoring | Capture (public accounts) | Gated on Iteration 0; public accounts only |
 | Press summary | Capture (press), text builder | Gated on Iteration 0 |
 | Builder | Builders, content pipeline, brand templates | **Decided** 2026-11-30 as a module. Drafts content from a person's brief and carries each draft through the approval rounds of [§ 14](14-the-content-pipeline.md). It covers every kind of building — ad art, copy, artwork, video — and its scope grows over time. Generated images and video carry the consent and provenance conditions of [§ 13](13-central-services-and-builders.md). It also works inside the document editor ([§ 6.5](#65-content-work)) |
+| Advocates | The chat, a persona, Builder, content pipeline, channel transport | **Decided** 2026-12-11 as a module. Works for a principal over the chat: asks for the day's focus, drafts the day's pieces from the knowledge base, and carries each through the approval rounds of [§ 14](14-the-content-pipeline.md). Its demo is the one [§ 1](01-the-product.md) describes ([§ 23](23-what-is-built.md#235-the-tools)). What it covers beyond the demo, and how it relates to the Campaign Agent persona of [§ 3.8](03-the-agent-harness.md#38-personas-and-coaches), are **Open** ([§ 21](21-open-questions.md)). The corpus still records the Campaign Agent as not a module ([§ 22](22-where-the-sources-disagree.md)) |
 | Content distribution | Channel transport, content pipeline, CRM | Outreach, press and social, and the calendar of planned content |
 | Crisis management | Claims ledger, talking points, Builder, Tasks; monitoring when enabled | *Proposed here* in [§ 6.3](#63-crisis-management). The corpus names it and does not specify it ([§ 22](22-where-the-sources-disagree.md)) |
 | Polls & surveys | CRM, channel transport | Named, not specified; a client's own polling never enters the shared corpus |
@@ -39,7 +40,7 @@ First-party modules ship in the deployment image and are switched on by entitlem
 | Activism | CRM, text builder | Public pages |
 | Tasks | CRM | *Proposed here* in [§ 6.6](#66-tasks); whether tasks are a module or part of the Core is **Open** |
 
-Not modules: the Campaign Agent (a persona plus a module set, the Builder among them) and connectors. Not part of any module: managing outside content creators — creator rosters, dispatch of briefs to creators, an inbox for their submissions. The corpus specified that program once and withdrew it.
+Not modules: connectors. Not part of any module: managing outside content creators — creator rosters, dispatch of briefs to creators, an inbox for their submissions. The corpus specified that program once and withdrew it.
 
 The modules in § 6.3 to § 6.6 are specified generically. Nothing in them is specific to one kind of client: a party running several candidacies and an agency serving several companies use them the same way, each through its principals ([§ 2](02-vocabulary.md)). Their functionality is drawn from working products, a crisis-management platform for public relations agencies chief among them, and the corpus holds no record of it yet. All of it is *Proposed here*: it carries back to the corpus as an ADR before anything is built on it.
 
