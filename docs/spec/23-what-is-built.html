@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../" data-no-results="No results for">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is built · Core</title>
+<meta name="description" content="What is built — Core specification.">
+<link rel="alternate" hreflang="en" href="./23-what-is-built.html">
+<link rel="alternate" hreflang="es" href="../es/spec/23-what-is-built.html">
+<link rel="alternate" hreflang="x-default" href="./23-what-is-built.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Core</strong><small>Specification</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Search docs…" autocomplete="off" aria-label="Search documentation">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Language"><span class="lang-opt active" aria-current="true">EN</span><a class="lang-opt" href="../es/spec/23-what-is-built.html" hreflang="es" lang="es" title="Ver esta página en español">ES</a></nav>
+  <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Documentation navigation">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Home<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Core</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Specifications<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">How to read this specification</a></li><li><a href="./01-the-product.html">The product</a></li><li><a href="./02-vocabulary.html">Vocabulary</a></li><li><a href="./03-the-agent-harness.html">The agent harness</a></li><li><a href="./04-the-core.html">The Core</a></li><li><a href="./05-surfaces.html">Surfaces</a></li><li><a href="./06-modules.html">Modules</a></li><li><a href="./07-between-organizations.html">Between organizations</a></li><li><a href="./08-identity.html">Identity</a></li><li><a href="./09-data-model.html">Data model</a></li><li><a href="./10-offline-and-sync.html">Offline and sync</a></li><li><a href="./11-security.html">Security</a></li><li><a href="./12-compliance.html">Compliance</a></li><li><a href="./13-central-services-and-builders.html">Central services and builders</a></li><li><a href="./14-the-content-pipeline.html">The content pipeline</a></li><li><a href="./15-connectors-and-third-party-sync.html">Connectors and third-party sync</a></li><li><a href="./16-commerce-and-pricing.html">Commerce and pricing</a></li><li><a href="./17-stack-and-deployment.html">Stack and deployment</a></li><li><a href="./18-non-functional-requirements.html">Non-functional requirements</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">The MVP</a></li><li><a href="./21-open-questions.html">Open questions</a></li><li><a href="./22-where-the-sources-disagree.html">Where the sources disagree</a></li><li><a href="./23-what-is-built.html" aria-current="page" class="active">What is built</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Breadcrumb">Specifications</nav>
+    <article class="prose">
+<h1 id="what-is-built" tabindex="-1"><a class="heading-anchor" href="#what-is-built" aria-hidden="true">#</a> What is built</h1>
+<p>This section records the demos as they run on December 11, 2026. It describes code, not design, and decides nothing: where a demo does something the rest of this document leaves <em>Proposed</em> or <strong>Open</strong>, the demo shows one way of doing it, not the answer. The demos run on their own infrastructure — Cloudflare Workers on <code>ondacorta.net</code> subdomains, and one Mac for the Broadcast Monitor's capture — and none of it is the stack of <a href="./17-stack-and-deployment.html">§ 17</a>. <a href="./01-the-product.html">§ 1</a> says what the demos are for; this section says how they fit together.</p>
+<h2 id="231-the-frame" tabindex="-1"><a class="heading-anchor" href="#231-the-frame" aria-hidden="true">#</a> 23.1 The frame</h2>
+<p>The demo site at <a href="https://core.ondacorta.net" target="_blank" rel="noopener noreferrer">core.ondacorta.net</a> is the admin UI's navigation shell, working (<code>Onda-Corta/core-frame</code>). It is a static page with no build, no server code, no accounts and no stored records. Its settings — the client's name and logo, each tool's address, the colour mode and the language — are saved in the visitor's browser, and it reads in English or Spanish.</p>
+<p>The sidebar has the client at the top (logo, name, search), the account menu at the foot, and between them fourteen modules in five sections:</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Module</th>
+<th>What loads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strategy</td>
+<td>Brand DNA</td>
+<td>Nothing yet</td>
+</tr>
+<tr>
+<td></td>
+<td>Visual Identity</td>
+<td>The client's Content Strategy site, at its visual-identity view</td>
+</tr>
+<tr>
+<td></td>
+<td>Voice &amp; Tone</td>
+<td>The same site, at its voice-and-tone view</td>
+</tr>
+<tr>
+<td></td>
+<td>Content Strategy</td>
+<td>The same site, at its strategy view</td>
+</tr>
+<tr>
+<td>Listen</td>
+<td>Social Monitor</td>
+<td>The Social Monitor</td>
+</tr>
+<tr>
+<td></td>
+<td>Broadcast Monitor</td>
+<td>The Broadcast Monitor</td>
+</tr>
+<tr>
+<td></td>
+<td>Ads Monitor</td>
+<td>The Broadcast Monitor, at its ads tab, until it is a tool of its own</td>
+</tr>
+<tr>
+<td>Creation</td>
+<td>Advocates</td>
+<td>Advocates' operator screen</td>
+</tr>
+<tr>
+<td></td>
+<td>Builder</td>
+<td>The Builder</td>
+</tr>
+<tr>
+<td>Distribution</td>
+<td>Press</td>
+<td>Nothing yet</td>
+</tr>
+<tr>
+<td></td>
+<td>Socials</td>
+<td>Nothing yet</td>
+</tr>
+<tr>
+<td>Results</td>
+<td>Dashboard</td>
+<td>Nothing yet</td>
+</tr>
+<tr>
+<td></td>
+<td>Client Report</td>
+<td>Nothing yet</td>
+</tr>
+<tr>
+<td></td>
+<td>Coverage</td>
+<td>Nothing yet</td>
+</tr>
+</tbody>
+</table>
+<p>Each module loads a tool, at an anchor when several modules share one. A module whose tool has no address is grayed out, and its page says the module isn't built yet and asks for an address, so a tool built later is wired in by giving it one: on screen, in the page's address (<code>?&lt;id&gt;=https://…</code>), or as a default in the frame's configuration file. On a phone, the bottom tabs are the first four modules that load a tool's own page and have an address, and <strong>More</strong> lists the rest; the collapsed sidebar shows the five sections, each with its modules in a flyout. <strong>Add more modules</strong>, in the account menu, lists the wireframes' admin sections (overview, people, field, fundraising and the rest), none of them built.</p>
+<p>The sidebar's map is the demo's. It follows neither the catalogue of <a href="./06-modules.html#62-the-catalogue">§ 6.2</a> nor the rule of <a href="./05-surfaces.html">§ 5</a> that navigation is built from the enabled modules, and <a href="./22-where-the-sources-disagree.html">§ 22</a> records where it differs from the catalogue.</p>
+<p>Every page in the frame and in the tools is drawn with one design system: three files (<code>tokens.css</code>, <code>wf.css</code>, <code>icons.js</code>) whose originals live in the spec corpus. Each demo repository keeps a byte-identical copy, pinned by a lock file its checks verify, so a change to the system reaches a tool when that tool copies the files again.</p>
+<h2 id="232-the-module-header" tabindex="-1"><a class="heading-anchor" href="#232-the-module-header" aria-hidden="true">#</a> 23.2 The module header</h2>
+<p>The frame draws the header of every module, above the tool: the module's name, its badges, the tool's address, and three actions — change the address, reload, open in a new tab. A framed tool draws no title of its own. Its own controls, such as the Broadcast Monitor's tabs and day or the visual identity's link to the brand book, go in one untitled toolbar row at its top, and its content titles stay content. Opened on its own, outside the frame, a tool draws the same header with its name and badges and without the frame's address and actions. On a phone the header keeps the name and the badges, hides the address and shows the actions as icons.</p>
+<p>The badges are set per tool in the frame's configuration: <strong>Beta</strong> on the Broadcast Monitor, and <strong>Demo</strong> on the Social Monitor, Advocates and the Builder. The <strong>Demo</strong> badge on Advocates and on the Builder opens that tool's control page in a new tab.</p>
+<p>The three Strategy modules open as a list and detail: the module's subsections run down a left column, and the chosen one opens in a pane on the right that scrolls on its own. A module not built yet shows only its empty page, with no header.</p>
+<h2 id="233-the-frame-and-its-tools" tabindex="-1"><a class="heading-anchor" href="#233-the-frame-and-its-tools" aria-hidden="true">#</a> 23.3 The frame and its tools</h2>
+<p>Each tool is its own site and its own repository, and the frame shows it in an iframe. Three things hold them together.</p>
+<ul>
+<li><strong>The context message.</strong> The frame posts <code>core:context</code> to the tool when it loads, whenever one of its values changes, and in answer to the tool's <code>core:ready</code>. It carries the colour mode, the brand override, the language, and the client as <code>{ id, nombre, logo, estrategia }</code>: <code>id</code> is the client pack's id and <code>estrategia</code> the address of its site, both empty for a name typed by hand. Every tool follows the colour mode; the client sites and the Social Monitor stay in Spanish whatever the language. What each tool does with the client is in <a href="#235-the-tools">§ 23.5</a>.</li>
+<li><strong>Who may frame a tool.</strong> Each tool decides. Its <code>frame-ancestors</code> header and the origins its message listener accepts both list <code>core.ondacorta.net</code> and the frame's local development server, and the Broadcast Monitor and the Social Monitor test that the two lists agree. If the frame moved, every tool would show blank inside it until those lists changed.</li>
+<li><strong>The password.</strong> Every <code>*.ondacorta.net</code> site sits behind one password, <code>ondacorta-gate</code>: a Worker that runs before each site and sets one cookie for every subdomain, the frame's iframes included. The tools' own Workers read the client sites with no browser and no cookie, so they send the same password as a bearer token. The paths machines call (webhooks, the Builder's render API, the clients' lens files) are left open.</li>
+</ul>
+<h2 id="234-client-packs" tabindex="-1"><a class="heading-anchor" href="#234-client-packs" aria-hidden="true">#</a> 23.4 Client packs</h2>
+<p>A client pack (<a href="./02-vocabulary.html">§ 2</a>) is a client's content-strategy site, with one repository per client that is the only place that client's material is edited. Five are in the frame's roster: Banco Ausubo, a bank invented for the demo, and four political clients — Juan Dalmau, La Alianza, the PIP and Victoria Ciudadana. Each site publishes, at its root:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it holds</th>
+<th>Who reads it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>folder.json</code> and the knowledge base</td>
+<td>The principal and its kind (a person, a candidacy, a committee or a brand), its approver, its themes, its sources, its quotable statements and its standing gaps</td>
+<td>Advocates and the Builder</td>
+</tr>
+<tr>
+<td><code>DESIGN.md</code></td>
+<td>The brand guidelines as tokens and prose, with the <strong>Voice &amp; Tone</strong> section that goes into every prompt</td>
+<td>Advocates, the Builder, and the site's own visual-identity and voice views</td>
+</tr>
+<tr>
+<td><code>core.json</code></td>
+<td>What each module reads of this client: its artwork layout, symbols and font files, its sector, its Broadcast Monitor lens and its Social Monitor case. Written by hand as <code>core.yaml</code>; the site's build checks every key against what the modules offer, and fails on a missing file</td>
+<td>Every tool that draws for the client</td>
+</tr>
+<tr>
+<td><code>social/caso.json</code></td>
+<td>The client's listening case</td>
+<td>The Social Monitor</td>
+</tr>
+<tr>
+<td>Photos and font files</td>
+<td>The photos a piece may use, and the font files its artwork sets, each with its open licence</td>
+<td>The Builder</td>
+</tr>
+</tbody>
+</table>
+<p>Choosing a client pack from the menu on the sidebar's logo sets the name, the logo and the Content Strategy address in the visitor's browser. If Advocates has an address, the frame also puts the client pack on there. That resets Advocates' demo, so the frame asks first, and declining changes nothing. Then the frame opens its dashboard.</p>
+<p>Advocates, the Builder and the Social Monitor keep no client material of their own. Each reads the client from the context message, or from the client pack the frame put on, and fetches that client's files from its site through its own Worker. The Builder's and the Social Monitor's Workers accept only sites under <code>ondacorta.net</code> and refuse a file that names a different client. A client that publishes no file for a module gets a sentence saying so, never a blank page: the Broadcast Monitor's analysis tab says the client has no lens, and the Social Monitor that the client pack publishes no listening case.</p>
+<h2 id="235-the-tools" tabindex="-1"><a class="heading-anchor" href="#235-the-tools" aria-hidden="true">#</a> 23.5 The tools</h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Tool and repository</th>
+<th>Model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visual Identity, Voice &amp; Tone, Content Strategy</td>
+<td>The client's own site (<code>banco-ausubo</code>, <code>juan-dalmau-demo</code>, <code>alianza-demo</code>, <code>pip-demo</code>, <code>mvc-demo</code>)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Social Monitor</td>
+<td><code>social-monitor-demo</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Broadcast Monitor, Ads Monitor</td>
+<td><code>monitor</code></td>
+<td>DeepSeek by default, switchable at runtime</td>
+</tr>
+<tr>
+<td>Advocates</td>
+<td><code>campaign-agent-demo</code></td>
+<td>GLM-5.3, an open-weight model on Workers AI</td>
+</tr>
+<tr>
+<td>Builder</td>
+<td><code>builder-demo</code></td>
+<td>GLM-5.3 on Workers AI</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The client's Content Strategy.</strong> A Spanish-only site built from the client's strategy document, <code>DESIGN.md</code>, logo, photos and social templates. Its three views fill the three Strategy modules: the strategy document, the visual identity (logo, colour read from the brand tokens, type, photography, social pieces), and the voice and tone. The build stops on a date whose weekday is wrong, a calendar entry that does not quote its source sentence word for word, or a colour whose prose and token disagree.</p>
+<p><strong>The Social Monitor.</strong> A facsimile of one listening case: the terms watched, each collecting or collected; the reported totals by tone; the tone of dated mentions over time; and tables by author, platform and theme. The case is the client's file, and the page computes every share and count from it, so no figure is stated twice. Each client's case is invented to fit that client. Nothing is captured, and the chart has no phone layout yet.</p>
+<p><strong>The Broadcast Monitor.</strong> Working software. Daemons on one Mac capture Puerto Rican radio and TV streams and weekly podcasts on a schedule, transcribe them locally with Whisper, and publish a machine-readable corpus to object storage behind a token-gated API. A model summarizes each programme, provisionally while it airs and finally after, and the day every ten minutes: the neutral record. Lenses read that record for one client each, and the analysis tab shows the lens of the client the frame has on. A second pass catalogues every commercial message in the transcripts by ad and advertiser; that is the ads tab, and the Ads Monitor module. Readers can edit the programme guide and correct names from the page, and those edits return to the repository through the capture machine.</p>
+<p><strong>Advocates.</strong> Working software, run as a demo. A visitor registers through one shared link — a Telegram bot, or a web chat that needs no phone; a WhatsApp channel is built and has no number connected — answers one question, what to call them, and becomes the principal of the client pack that's on. Each morning the principal gives the day's focus, and the agent sends back key messages, a talking-points PDF that cites only public statements and shows its gaps, and four pieces (X, Facebook, an Instagram post and an Instagram story), each a card to approve, request changes on or discard. A change request needs a comment; the team writes the next version on the operator screen, and the principal approves it in the chat. The ledger records every version, every decision against the exact version, and what each model call cost. Nothing is published, because scheduling and publishing are not built. The strategy and the knowledge base go whole into the prompt, with no retrieval. The artwork and the PDF are drawn by the Builder's renderer over a service binding. A cost cap per visitor and for the whole demo, a kill switch and a cap of 25 visitors are set from the control page.</p>
+<p><strong>The Builder.</strong> Working software, run as a demo. A person writes a brief and ticks deliverables from fourteen in five families: four social posts, a press release, a media advisory, a statement, talking points, hard questions, a fact sheet, an op-ed, a speech, page covers and a poster. A first model call agrees the angle, up to three key messages, the facts with their sources, and the gaps; then one call per deliverable writes it. Every reply must match its schema and pass the rules of truth: quotes only word for word from statements the folder marks quotable, figures only from the folder or the brief, sources by their ids, no links, no names in a committee's or a brand's voice, and gaps listed, never filled. A reply that fails goes back to the model with its problems, up to three calls. The artwork and the PDFs are drawn in a headless browser in the client's own brand layout — Viga for Banco Ausubo, Consigna for Juan Dalmau and the PIP, a placeholder layout for La Alianza and Victoria Ciudadana — and never by image generation. Each version is approved, sent back with a comment for the next version, or discarded, and only an approved version can be downloaded. A daily cap of US$3, a cap of US$0.40 per brief and a kill switch bound the cost, and everything generated is deleted each night.</p>
+<p><strong>Brand DNA, Press, Socials, Dashboard, Client Report and Coverage</strong> have no tool.</p>
+<h2 id="236-where-the-demos-depart-from-this-specification" tabindex="-1"><a class="heading-anchor" href="#236-where-the-demos-depart-from-this-specification" aria-hidden="true">#</a> 23.6 Where the demos depart from this specification</h2>
+<p>The demos show the modules' work, not the product's structure. Under them:</p>
+<ul>
+<li><strong>One deployment serves every client.</strong> Advocates and the Builder each run as one Worker with one ledger for every client pack. There is no instance per client (<a href="./02-vocabulary.html">§ 2</a>), no client-held keys and no identity service (<a href="./08-identity.html">§ 8</a>).</li>
+<li><strong>No accounts.</strong> Whoever is at the screen approves. The Builder records each decision under the approver the client's folder names, marked as a demo decision.</li>
+<li><strong>No model router.</strong> Each tool calls its model provider directly, with its own caps and kill switch, rather than through the router and provider policy of <a href="./03-the-agent-harness.html#33-the-model-router">§ 3.3</a>.</li>
+<li><strong>No Core.</strong> No CRM, event stream or bus sits under the tools, and Advocates and the Builder each keep their own ledger.</li>
+<li><strong>Chat channels.</strong> Advocates runs on Telegram and has WhatsApp built, while the default chat channel is <strong>Open</strong> and WhatsApp is never assumed (<a href="./05-surfaces.html">§ 5</a>).</li>
+<li><strong>Approval.</strong> Advocates and the Builder carry each piece through approve, request changes and discard, with a comment required for changes and every decision tied to one version. That is part of the pipeline of <a href="./14-the-content-pipeline.html">§ 14</a>; its other states, its roles and its approval settings are not built.</li>
+</ul>
+<p>The demos do follow the bounds that sit closest to their own work. The Builder keeps to the Builders' bounds of <a href="./13-central-services-and-builders.html">§ 13</a>: a person invokes it, it reads only the brief and the client pack it is handed, it returns drafts and never sends them, and it states no fact or figure that is not in its sources. Both drafting tools mark their gaps visibly, as <a href="./06-modules.html#65-content-work">§ 6.5</a> proposes.</p>
+
+    </article>
+  </main>
+  <div class="toc-rail"><nav class="toc" aria-label="On this page"><div class="toc-label">On this page</div><ul><li class="toc-2"><a href="#231-the-frame"># 23.1 The frame</a></li><li class="toc-2"><a href="#232-the-module-header"># 23.2 The module header</a></li><li class="toc-2"><a href="#233-the-frame-and-its-tools"># 23.3 The frame and its tools</a></li><li class="toc-2"><a href="#234-client-packs"># 23.4 Client packs</a></li><li class="toc-2"><a href="#235-the-tools"># 23.5 The tools</a></li><li class="toc-2"><a href="#236-where-the-demos-depart-from-this-specification"># 23.6 Where the demos depart from this specification</a></li></ul></nav></div>
+</div>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

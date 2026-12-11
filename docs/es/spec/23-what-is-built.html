@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es" data-base="../../" data-no-results="No hay resultados para">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lo construido · Core</title>
+<meta name="description" content="Lo construido — Especificación de Core.">
+<link rel="alternate" hreflang="en" href="../../spec/23-what-is-built.html">
+<link rel="alternate" hreflang="es" href="./23-what-is-built.html">
+<link rel="alternate" hreflang="x-default" href="../../spec/23-what-is-built.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Saltar al contenido</a>
+<header class="site-header">
+  <button type="button" class="menu-toggle" aria-label="Alternar navegación" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="brand" href="../../es/index.html">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text"><strong>Core</strong><small>Especificación</small></span>
+  </a>
+  <div class="search">
+    <input type="search" id="search-input" placeholder="Buscar en la documentación…" autocomplete="off" aria-label="Buscar en la documentación">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="lang-switch" aria-label="Idioma"><a class="lang-opt" href="../../spec/23-what-is-built.html" hreflang="en" lang="en" title="View this page in English">EN</a><span class="lang-opt active" aria-current="true">ES</span></nav>
+  <button type="button" class="theme-toggle" aria-label="Alternar modo oscuro" title="Alternar modo oscuro">
+    <span class="theme-icon" aria-hidden="true"></span>
+  </button>
+</header>
+<div class="layout">
+  <div class="sidebar-backdrop" hidden></div>
+  <aside class="sidebar" aria-label="Navegación de la documentación">
+    <nav class="nav">
+<div class="nav-section"><button type="button" class="nav-section-title" aria-expanded="false">Inicio<span class="chev" aria-hidden="true"></span></button><ul><li><a href="../index.html">Core</a></li></ul></div>
+<div class="nav-section open"><button type="button" class="nav-section-title" aria-expanded="true">Especificaciones<span class="chev" aria-hidden="true"></span></button><ul><li><a href="./00-how-to-read.html">Cómo leer esta especificación</a></li><li><a href="./01-the-product.html">El producto</a></li><li><a href="./02-vocabulary.html">Vocabulario</a></li><li><a href="./03-the-agent-harness.html">El arnés de agentes</a></li><li><a href="./04-the-core.html">El Core</a></li><li><a href="./05-surfaces.html">Superficies</a></li><li><a href="./06-modules.html">Módulos</a></li><li><a href="./07-between-organizations.html">Entre organizaciones</a></li><li><a href="./08-identity.html">Identidad</a></li><li><a href="./09-data-model.html">Modelo de datos</a></li><li><a href="./10-offline-and-sync.html">Sin conexión y sincronización</a></li><li><a href="./11-security.html">Seguridad</a></li><li><a href="./12-compliance.html">Cumplimiento</a></li><li><a href="./13-central-services-and-builders.html">Servicios centrales y constructores</a></li><li><a href="./14-the-content-pipeline.html">El flujo de contenido</a></li><li><a href="./15-connectors-and-third-party-sync.html">Conectores y sincronización con terceros</a></li><li><a href="./16-commerce-and-pricing.html">Comercio y precios</a></li><li><a href="./17-stack-and-deployment.html">Stack y despliegue</a></li><li><a href="./18-non-functional-requirements.html">Requisitos no funcionales</a></li><li><a href="./19-roles.html">Roles</a></li><li><a href="./20-the-mvp.html">El MVP</a></li><li><a href="./21-open-questions.html">Preguntas abiertas</a></li><li><a href="./22-where-the-sources-disagree.html">Dónde discrepan las fuentes</a></li><li><a href="./23-what-is-built.html" aria-current="page" class="active">Lo construido</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">Especificaciones</nav>
+    <article class="prose">
+<h1 id="lo-construido" tabindex="-1"><a class="heading-anchor" href="#lo-construido" aria-hidden="true">#</a> Lo construido</h1>
+<p>Esta sección registra las demostraciones tal como corren el 11 de diciembre de 2026. Describe código, no diseño, y no decide nada: donde una demostración hace algo que el resto de este documento deja <em>Propuesto</em> o <strong>Abierto</strong>, la demostración muestra una manera de hacerlo, no la respuesta. Las demostraciones corren sobre su propia infraestructura —Workers de Cloudflare en subdominios de <code>ondacorta.net</code>, y una Mac para la captura del Monitor de difusión—, y nada de eso es la pila del <a href="./17-stack-and-deployment.html">§ 17</a>. El <a href="./01-the-product.html">§ 1</a> dice para qué son las demostraciones; esta sección dice cómo encajan.</p>
+<h2 id="231-el-marco" tabindex="-1"><a class="heading-anchor" href="#231-el-marco" aria-hidden="true">#</a> 23.1 El marco</h2>
+<p>El sitio de demostraciones, en <a href="https://core.ondacorta.net" target="_blank" rel="noopener noreferrer">core.ondacorta.net</a>, es el marco de navegación de la UI de administración, funcionando (<code>Onda-Corta/core-frame</code>). Es una página estática, sin compilación, sin código de servidor, sin cuentas y sin registros guardados. Sus ajustes —el nombre y el logo del cliente, la dirección de cada herramienta, el modo de color y el idioma— se guardan en el navegador de quien lo visita, y se lee en inglés o en español.</p>
+<p>La barra lateral tiene al cliente arriba (logo, nombre, búsqueda), el menú de la cuenta al pie y, entre los dos, catorce módulos en cinco secciones:</p>
+<table>
+<thead>
+<tr>
+<th>Sección</th>
+<th>Módulo</th>
+<th>Qué carga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estrategia</td>
+<td>ADN de marca</td>
+<td>Nada todavía</td>
+</tr>
+<tr>
+<td></td>
+<td>Identidad visual</td>
+<td>El sitio de Estrategia de contenido del cliente, en su vista de identidad visual</td>
+</tr>
+<tr>
+<td></td>
+<td>Voz y tono</td>
+<td>El mismo sitio, en su vista de voz y tono</td>
+</tr>
+<tr>
+<td></td>
+<td>Estrategia de contenido</td>
+<td>El mismo sitio, en su vista de estrategia</td>
+</tr>
+<tr>
+<td>Escucha</td>
+<td>Monitor social</td>
+<td>El Monitor social</td>
+</tr>
+<tr>
+<td></td>
+<td>Monitor de difusión</td>
+<td>El Monitor de difusión</td>
+</tr>
+<tr>
+<td></td>
+<td>Monitor de anuncios</td>
+<td>El Monitor de difusión, en su pestaña de anuncios, hasta que sea una herramienta propia</td>
+</tr>
+<tr>
+<td>Creación</td>
+<td>Portavoces</td>
+<td>La pantalla del equipo de Portavoces</td>
+</tr>
+<tr>
+<td></td>
+<td>Constructor</td>
+<td>El Constructor</td>
+</tr>
+<tr>
+<td>Distribución</td>
+<td>Prensa</td>
+<td>Nada todavía</td>
+</tr>
+<tr>
+<td></td>
+<td>Redes</td>
+<td>Nada todavía</td>
+</tr>
+<tr>
+<td>Resultados</td>
+<td>Panel</td>
+<td>Nada todavía</td>
+</tr>
+<tr>
+<td></td>
+<td>Informe al cliente</td>
+<td>Nada todavía</td>
+</tr>
+<tr>
+<td></td>
+<td>Cobertura</td>
+<td>Nada todavía</td>
+</tr>
+</tbody>
+</table>
+<p>Cada módulo carga una herramienta, en un ancla cuando varios módulos comparten una. Un módulo cuya herramienta no tiene dirección aparece en gris, y su página dice que el módulo todavía no está hecho y pide una dirección, así que una herramienta que se construya después se conecta dándole una: en la pantalla, en la dirección de la página (<code>?&lt;id&gt;=https://…</code>) o como valor por defecto en el archivo de configuración del marco. En el teléfono, las pestañas de abajo son los primeros cuatro módulos que cargan la página propia de una herramienta y tienen dirección, y <strong>Más</strong> lista el resto; la barra lateral plegada muestra las cinco secciones, cada una con sus módulos en un menú desplegable. <strong>Añadir más módulos</strong>, en el menú de la cuenta, lista las secciones de administración de los wireframes (resumen, personas, campo, recaudación de fondos y las demás), ninguna construida.</p>
+<p>El mapa de la barra lateral es el de la demostración. No sigue ni el catálogo del <a href="./06-modules.html#62-el-cat%C3%A1logo">§ 6.2</a> ni la regla del <a href="./05-surfaces.html">§ 5</a> de que la navegación se arma a partir de los módulos activados, y el <a href="./22-where-the-sources-disagree.html">§ 22</a> registra dónde difiere del catálogo.</p>
+<p>Cada página del marco y de las herramientas se dibuja con un solo sistema de diseño: tres archivos (<code>tokens.css</code>, <code>wf.css</code>, <code>icons.js</code>) cuyos originales viven en el corpus de especificaciones. Cada repositorio de demostración guarda una copia idéntica byte por byte, fijada por un archivo de bloqueo que sus comprobaciones verifican, así que un cambio en el sistema llega a una herramienta cuando esa herramienta vuelve a copiar los archivos.</p>
+<h2 id="232-la-cabecera-del-módulo" tabindex="-1"><a class="heading-anchor" href="#232-la-cabecera-del-módulo" aria-hidden="true">#</a> 23.2 La cabecera del módulo</h2>
+<p>El marco dibuja la cabecera de cada módulo, encima de la herramienta: el nombre del módulo, sus distintivos, la dirección de la herramienta y tres acciones —cambiar la dirección, recargar, abrir en una pestaña nueva—. Una herramienta dentro del marco no dibuja título propio. Sus propios controles, como las pestañas y el día del Monitor de difusión o el enlace de la identidad visual al manual de marca, van en una sola fila de herramientas sin título, arriba, y los títulos de su contenido siguen siendo contenido. Abierta por su cuenta, fuera del marco, una herramienta dibuja la misma cabecera con su nombre y sus distintivos, sin la dirección ni las acciones del marco. En el teléfono la cabecera conserva el nombre y los distintivos, oculta la dirección y muestra las acciones como íconos.</p>
+<p>Los distintivos se fijan por herramienta en la configuración del marco: <strong>Beta</strong> en el Monitor de difusión, y <strong>Demo</strong> en el Monitor social, Portavoces y el Constructor. El distintivo <strong>Demo</strong> de Portavoces y del Constructor abre la página de control de esa herramienta en una pestaña nueva.</p>
+<p>Los tres módulos de Estrategia abren como lista y detalle: las subsecciones del módulo bajan por una columna a la izquierda, y la escogida se abre en un panel a la derecha que se desplaza por su cuenta. Un módulo que todavía no está hecho muestra solo su página vacía, sin cabecera.</p>
+<h2 id="233-el-marco-y-sus-herramientas" tabindex="-1"><a class="heading-anchor" href="#233-el-marco-y-sus-herramientas" aria-hidden="true">#</a> 23.3 El marco y sus herramientas</h2>
+<p>Cada herramienta es su propio sitio y su propio repositorio, y el marco la muestra en un iframe. Tres cosas las mantienen unidas.</p>
+<ul>
+<li><strong>El mensaje de contexto.</strong> El marco le envía <code>core:context</code> a la herramienta cuando carga, cada vez que cambia uno de sus valores, y en respuesta al <code>core:ready</code> de la herramienta. Lleva el modo de color, el tema de marca que se impone, el idioma, y el cliente como <code>{ id, nombre, logo, estrategia }</code>: <code>id</code> es el id del client pack y <code>estrategia</code> la dirección de su sitio, los dos vacíos para un nombre escrito a mano. Toda herramienta sigue el modo de color; los sitios de los clientes y el Monitor social se quedan en español sea cual sea el idioma. Lo que cada herramienta hace con el cliente está en el <a href="#235-las-herramientas">§ 23.5</a>.</li>
+<li><strong>Quién puede enmarcar una herramienta.</strong> Lo decide cada herramienta. Su encabezado <code>frame-ancestors</code> y los orígenes que acepta quien escucha sus mensajes listan los dos <code>core.ondacorta.net</code> y el servidor de desarrollo local del marco, y el Monitor de difusión y el Monitor social prueban que las dos listas coinciden. Si el marco se mudara, cada herramienta se vería en blanco dentro de él hasta que esas listas cambiaran.</li>
+<li><strong>La contraseña.</strong> Todo sitio <code>*.ondacorta.net</code> está detrás de una sola contraseña, <code>ondacorta-gate</code>: un Worker que corre antes de cada sitio y fija una sola cookie para todos los subdominios, los iframes del marco incluidos. Los Workers propios de las herramientas leen los sitios de los clientes sin navegador y sin cookie, así que mandan la misma contraseña como token de portador. Las rutas que llaman las máquinas (los webhooks, la API de dibujo del Constructor, los archivos de lente de los clientes) quedan abiertas.</li>
+</ul>
+<h2 id="234-los-client-packs" tabindex="-1"><a class="heading-anchor" href="#234-los-client-packs" aria-hidden="true">#</a> 23.4 Los client packs</h2>
+<p>Un client pack (<a href="./02-vocabulary.html">§ 2</a>) es el sitio de estrategia de contenido de un cliente, con un repositorio por cliente que es el único lugar donde se edita el material de ese cliente. Cinco están en la lista del marco: Banco Ausubo, un banco inventado para la demostración, y cuatro clientes políticos —Juan Dalmau, La Alianza, el PIP y Victoria Ciudadana—. Cada sitio publica, en su raíz:</p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Qué guarda</th>
+<th>Quién lo lee</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>folder.json</code> y la base de conocimiento</td>
+<td>El titular y su tipo (una persona, una candidatura, un comité o una marca), quien aprueba, sus temas, sus fuentes, sus declaraciones citables y sus vacíos conocidos</td>
+<td>Portavoces y el Constructor</td>
+</tr>
+<tr>
+<td><code>DESIGN.md</code></td>
+<td>Las pautas de marca como tokens y prosa, con la sección <strong>Voice &amp; Tone</strong> que entra en cada prompt</td>
+<td>Portavoces, el Constructor y las vistas de identidad visual y de voz del propio sitio</td>
+</tr>
+<tr>
+<td><code>core.json</code></td>
+<td>Lo que cada módulo lee de este cliente: su composición de artes, sus símbolos y archivos de fuentes, su sector, su lente del Monitor de difusión y su caso del Monitor social. Se escribe a mano como <code>core.yaml</code>; la compilación del sitio comprueba cada clave contra lo que ofrecen los módulos, y falla si falta un archivo</td>
+<td>Toda herramienta que dibuja para el cliente</td>
+</tr>
+<tr>
+<td><code>social/caso.json</code></td>
+<td>El caso de escucha del cliente</td>
+<td>El Monitor social</td>
+</tr>
+<tr>
+<td>Fotos y archivos de fuentes</td>
+<td>Las fotos que puede usar una pieza, y los archivos de fuentes que fijan sus artes, cada uno con su licencia abierta</td>
+<td>El Constructor</td>
+</tr>
+</tbody>
+</table>
+<p>Al escoger un client pack en el menú del logo de la barra lateral se fijan el nombre, el logo y la dirección de Estrategia de contenido en el navegador de quien visita. Si Portavoces tiene dirección, el marco también pone allí el client pack. Eso reinicia la demostración de Portavoces, así que el marco pregunta primero, y decir que no no cambia nada. Después el marco abre su panel.</p>
+<p>Portavoces, el Constructor y el Monitor social no guardan material de clientes propio. Cada uno lee el cliente del mensaje de contexto, o del client pack que el marco puso, y busca los archivos de ese cliente en su sitio a través de su propio Worker. Los Workers del Constructor y del Monitor social solo aceptan sitios bajo <code>ondacorta.net</code> y rechazan un archivo que nombra a otro cliente. Un cliente que no publica el archivo de un módulo recibe una oración que lo dice, nunca una página en blanco: la pestaña de análisis del Monitor de difusión dice que el cliente no tiene lente, y el Monitor social, que el client pack no publica un caso de escucha.</p>
+<h2 id="235-las-herramientas" tabindex="-1"><a class="heading-anchor" href="#235-las-herramientas" aria-hidden="true">#</a> 23.5 Las herramientas</h2>
+<table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Herramienta y repositorio</th>
+<th>Modelo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identidad visual, Voz y tono, Estrategia de contenido</td>
+<td>El sitio propio del cliente (<code>banco-ausubo</code>, <code>juan-dalmau-demo</code>, <code>alianza-demo</code>, <code>pip-demo</code>, <code>mvc-demo</code>)</td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td>Monitor social</td>
+<td><code>social-monitor-demo</code></td>
+<td>Ninguno</td>
+</tr>
+<tr>
+<td>Monitor de difusión, Monitor de anuncios</td>
+<td><code>monitor</code></td>
+<td>DeepSeek por defecto, se puede cambiar en tiempo de ejecución</td>
+</tr>
+<tr>
+<td>Portavoces</td>
+<td><code>campaign-agent-demo</code></td>
+<td>GLM-5.3, un modelo de pesos abiertos en Workers AI</td>
+</tr>
+<tr>
+<td>Constructor</td>
+<td><code>builder-demo</code></td>
+<td>GLM-5.3 en Workers AI</td>
+</tr>
+</tbody>
+</table>
+<p><strong>La Estrategia de contenido del cliente.</strong> Un sitio solo en español, construido a partir del documento de estrategia del cliente, su <code>DESIGN.md</code>, su logo, sus fotos y sus plantillas para redes. Sus tres vistas llenan los tres módulos de Estrategia: el documento de estrategia, la identidad visual (logo, color leído de los tokens de marca, tipografía, fotografía, piezas para redes) y la voz y el tono. La compilación se detiene ante una fecha cuyo día de la semana está mal, una entrada del calendario que no cita palabra por palabra la oración que la fecha, o un color cuya prosa y cuyo token no coinciden.</p>
+<p><strong>El Monitor social.</strong> Un facsímil de un caso de escucha: los términos que vigila, cada uno recolectándose o recolectado; los totales informados por tono; el tono de las menciones con fecha a lo largo del tiempo; y tablas por autor, plataforma y tema. El caso es el archivo del cliente, y la página calcula cada proporción y cada conteo a partir de él, así que ninguna cifra se dice dos veces. El caso de cada cliente está inventado a la medida de ese cliente. No se captura nada, y la gráfica todavía no tiene composición para teléfono.</p>
+<p><strong>El Monitor de difusión.</strong> Software que funciona. Procesos residentes en una Mac capturan, según una programación, transmisiones de radio y TV de Puerto Rico y pódcasts semanales, los transcriben localmente con Whisper y publican un corpus legible por máquina en un almacenamiento de objetos, detrás de una API protegida con token. Un modelo resume cada programa, de forma provisional mientras sale al aire y definitiva después, y el día cada diez minutos: el registro neutral. Las lentes leen ese registro para un cliente cada una, y la pestaña de análisis muestra la lente del cliente que el marco tiene puesto. Una segunda pasada cataloga cada mensaje comercial de las transcripciones por anuncio y anunciante; esa es la pestaña de anuncios, y el módulo Monitor de anuncios. Quien lee puede editar la guía de programación y corregir nombres desde la página, y esas ediciones vuelven al repositorio a través de la máquina de captura.</p>
+<p><strong>Portavoces.</strong> Software que funciona, corrido como demostración. Una persona visitante se registra por un solo enlace compartido —un bot de Telegram, o un chat web que no necesita teléfono; un canal de WhatsApp está construido y no tiene número conectado—, contesta una pregunta, cómo llamarla, y pasa a ser el titular del client pack que esté puesto. Cada mañana el titular da el enfoque del día, y el agente devuelve mensajes clave, un PDF de puntos de mensaje que solo cita declaraciones públicas y muestra sus vacíos, y cuatro piezas (X, Facebook, una publicación de Instagram y una historia de Instagram), cada una en una tarjeta para aprobar, pedir cambios o descartar. Pedir cambios exige un comentario; el equipo escribe la versión siguiente en la pantalla del equipo, y el titular la aprueba en el chat. El libro de registro guarda cada versión, cada decisión contra la versión exacta y lo que costó cada llamada al modelo. No se publica nada, porque la programación y la publicación no están construidas. La estrategia y la base de conocimiento entran enteras en el prompt, sin recuperación. Los artes y el PDF los dibuja el motor de dibujo del Constructor a través de un enlace de servicio. Un tope de gasto por visitante y otro para toda la demostración, un interruptor de emergencia y un tope de 25 visitantes se fijan desde la página de control.</p>
+<p><strong>El Constructor.</strong> Software que funciona, corrido como demostración. Una persona escribe un encargo y marca entregables de un catálogo de catorce en cinco familias: cuatro publicaciones para redes, un comunicado de prensa, un aviso a medios, una declaración, puntos de mensaje, preguntas difíciles, una hoja informativa, una columna de opinión, un discurso, portadas de página y un cartel. Una primera llamada al modelo acuerda el enfoque, hasta tres mensajes clave, los hechos con sus fuentes y los vacíos; después una llamada por entregable lo escribe. Cada respuesta tiene que ajustarse a su esquema y pasar las reglas de veracidad: citas solo palabra por palabra de declaraciones que la carpeta marca como citables, cifras solo de la carpeta o del encargo, fuentes por sus ids, ningún enlace, ningún nombre en la voz de un comité o de una marca, y los vacíos listados, nunca llenados. Una respuesta que falla vuelve al modelo con sus problemas, hasta tres llamadas. Los artes y los PDF se dibujan en un navegador sin interfaz con la composición de marca propia del cliente —Viga para Banco Ausubo, Consigna para Juan Dalmau y el PIP, una composición provisional para La Alianza y Victoria Ciudadana—, y nunca por generación de imágenes. Cada versión se aprueba, se devuelve con un comentario para la versión siguiente o se descarta, y solo una versión aprobada se puede descargar. Un tope diario de US$3, un tope de US$0.40 por encargo y un interruptor de emergencia acotan el costo, y todo lo generado se borra cada noche.</p>
+<p><strong>ADN de marca, Prensa, Redes, Panel, Informe al cliente y Cobertura</strong> no tienen herramienta.</p>
+<h2 id="236-dónde-se-apartan-las-demostraciones-de-esta-especificación" tabindex="-1"><a class="heading-anchor" href="#236-dónde-se-apartan-las-demostraciones-de-esta-especificación" aria-hidden="true">#</a> 23.6 Dónde se apartan las demostraciones de esta especificación</h2>
+<p>Las demostraciones muestran el trabajo de los módulos, no la estructura del producto. Debajo de ellas:</p>
+<ul>
+<li><strong>Un solo despliegue sirve a todos los clientes.</strong> Portavoces y el Constructor corren cada uno como un solo Worker con un solo libro de registro para todos los client packs. No hay una instancia por cliente (<a href="./02-vocabulary.html">§ 2</a>), ni llaves en manos del cliente, ni servicio de identidad (<a href="./08-identity.html">§ 8</a>).</li>
+<li><strong>Sin cuentas.</strong> Aprueba quien esté frente a la pantalla. El Constructor registra cada decisión a nombre de quien aprueba según la carpeta del cliente, marcada como decisión de demostración.</li>
+<li><strong>Sin enrutador de modelos.</strong> Cada herramienta llama directamente a su proveedor de modelos, con sus propios topes y su interruptor de emergencia, en vez de pasar por el enrutador y la política de proveedores del <a href="./03-the-agent-harness.html#33-el-enrutador-de-modelos">§ 3.3</a>.</li>
+<li><strong>Sin Core.</strong> Debajo de las herramientas no hay CRM, ni flujo de eventos, ni bus, y Portavoces y el Constructor llevan cada uno su propio libro de registro.</li>
+<li><strong>Canales de chat.</strong> Portavoces corre en Telegram y tiene WhatsApp construido, mientras que el canal de chat por defecto está <strong>Abierto</strong> y WhatsApp nunca se da por sentado (<a href="./05-surfaces.html">§ 5</a>).</li>
+<li><strong>Aprobación.</strong> Portavoces y el Constructor llevan cada pieza por aprobar, pedir cambios y descartar, con un comentario obligatorio para pedir cambios y cada decisión atada a una sola versión. Eso es parte del flujo del <a href="./14-the-content-pipeline.html">§ 14</a>; sus otros estados, sus roles y sus ajustes de aprobación no están construidos.</li>
+</ul>
+<p>Las demostraciones sí siguen los límites más cercanos a su propio trabajo. El Constructor se mantiene dentro de los límites de los constructores del <a href="./13-central-services-and-builders.html">§ 13</a>: lo invoca una persona, lee solo el encargo y el client pack que se le entregan, devuelve borradores y nunca los envía, y no afirma ningún hecho ni ninguna cifra que no esté en sus fuentes. Las dos herramientas que redactan marcan sus vacíos a la vista, como propone el <a href="./06-modules.html#65-trabajo-de-contenido">§ 6.5</a>.</p>
+
+    </article>
+  </main>
+  <div class="toc-rail"><nav class="toc" aria-label="En esta página"><div class="toc-label">En esta página</div><ul><li class="toc-2"><a href="#231-el-marco"># 23.1 El marco</a></li><li class="toc-2"><a href="#232-la-cabecera-del-módulo"># 23.2 La cabecera del módulo</a></li><li class="toc-2"><a href="#233-el-marco-y-sus-herramientas"># 23.3 El marco y sus herramientas</a></li><li class="toc-2"><a href="#234-los-client-packs"># 23.4 Los client packs</a></li><li class="toc-2"><a href="#235-las-herramientas"># 23.5 Las herramientas</a></li><li class="toc-2"><a href="#236-dónde-se-apartan-las-demostraciones-de-esta-especificación"># 23.6 Dónde se apartan las demostraciones de esta especificación</a></li></ul></nav></div>
+</div>
+<script src="../../assets/search.js" defer></script>
+<script src="../../assets/app.js" defer></script>
+</body>
+</html>
