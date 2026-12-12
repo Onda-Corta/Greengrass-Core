@@ -22,6 +22,7 @@ Registro directo y llano — el mismo que el inglés original, no el español ad
 
 NationBuilder · Action Network · Mobilize · WhatsApp · ATH Móvil · Venmo · Zelle
 BYOK · passkey · Shamir · SMS · CRM · GOTV · webhook · API · token
+Advocates (el módulo)
 
 **Notas de uso:**
 
@@ -319,7 +320,7 @@ mantienen en el idioma original.
 | pitch | **propuesta** |
 | media advisory / media kit | **aviso a medios** / **kit de prensa** |
 | boilerplate | **texto institucional** |
-| spokesperson | **vocero / vocera** |
+| spokesperson | **portavoz** | *El portavoz*, *la portavoz*; plural *portavoces*. Decidido el 2026-12-12; antes, *vocero / vocera*. |
 | endorser | **quien respalda** |
 | press pool | **grupo de prensa** |
 | media monitoring | **monitoreo de medios** | LatAm: *monitoreo*, no *monitorización*. |
@@ -1506,7 +1507,7 @@ Fijado el 2026-12-08, cuando se nombró lo que el sitio de demostraciones carga.
 | Inglés | Español | Nota |
 |---|---|---|
 | client pack | ***client pack*** | Ver las reglas de arriba. El sitio web de un cliente que publica sus pautas de marca y su voz, su base de conocimiento y sus fotos; el sitio de demostraciones lo carga. |
-| Campaign Manager (la demostración) | **Gestor de campañas** | *Histórico:* el módulo se llama Advocates (*Portavoces*) desde el 2026-12-10; ver «Términos añadidos para lo construido». Nunca *Constructor*: el Constructor (*Builder*) es un módulo aparte, con su propia demostración desde el 2026-12-09. |
+| Campaign Manager (la demostración) | **Gestor de campañas** | *Histórico:* el módulo se llama Advocates desde el 2026-12-10 (en español, *Portavoces* hasta el 2026-12-12); ver «Términos añadidos para lo construido». Nunca *Constructor*: el Constructor (*Builder*) es un módulo aparte, con su propia demostración desde el 2026-12-09. |
 | Content Strategy (la sección) | **Estrategia de contenido** | Muestra el sitio propio del client pack cargado. |
 | Add more modules | **Añadir más módulos** | El enlace de la barra lateral a los módulos futuros. |
 
@@ -1543,10 +1544,10 @@ Fijado el 2026-12-11, al añadir el § 23 (lo construido) y decidir que Advocate
 
 ## Reglas resueltas
 
-- **Advocates es *Portavoces* en español.** Lo decidió quien dirige el producto el 2026-12-10,
-  y el 2026-12-11 lo decidió como módulo. Es nombre propio y no
-  lleva artículo (*Portavoces trabaja por un titular*), igual que *Advocates* en inglés.
-  Reemplaza a *Gestor de campañas* como nombre de la demostración.
+- **Advocates no se traduce.** Es nombre propio y no lleva artículo (*Advocates trabaja por un
+  titular*), en las dos lenguas. Lo decidió quien dirige el producto el 2026-12-12. *Histórico:*
+  del 2026-12-10 al 2026-12-12 se llamó *Portavoces* en español; el 2026-12-11 se decidió como
+  módulo. Reemplaza a *Gestor de campañas* como nombre de la demostración.
 - **Los nombres de la barra lateral se toman de core.ondacorta.net,** en las dos lenguas. Son el
   mapa de la demostración, no el catálogo del § 6: *Monitor social* no reemplaza a *Monitoreo de
   redes*, ni *Monitor de anuncios* a nada del catálogo.
@@ -1560,7 +1561,7 @@ Fijado el 2026-12-11, al añadir el § 23 (lo construido) y decidir que Advocate
 
 | Inglés | Español | Nota |
 |---|---|---|
-| Advocates (el módulo) | **Portavoces** | Decidido como módulo el 2026-12-11. Su demostración es la del Agente de Campaña (`campaign-agent-demo`). |
+| Advocates (el módulo) | **Advocates** | No se traduce (2026-12-12). Decidido como módulo el 2026-12-11. Su demostración es la del Agente de Campaña (`campaign-agent-demo`). *Histórico:* *Portavoces*. |
 | what is built | **lo construido** | El título del § 23. |
 | Strategy · Listen · Creation · Distribution · Results (las secciones) | **Estrategia** · **Escucha** · **Creación** · **Distribución** · **Resultados** | Como en la barra lateral de core.ondacorta.net. |
 | Brand DNA | **ADN de marca** | |
@@ -1576,8 +1577,32 @@ Fijado el 2026-12-11, al añadir el § 23 (lo construido) y decidir que Advocate
 | context message | **mensaje de contexto** | `core:context`. |
 | listening case | **caso de escucha** | Lo que el Monitor social dibuja. |
 | facsimile | **facsímil** | Ver las reglas de arriba. |
-| control page | **página de control** | La de Portavoces y la del Constructor, que abre el distintivo *Demo*. |
-| operator screen | **pantalla del equipo** | La de Portavoces, como en `spec/demo.md` del corpus. |
-| rules of truth | **reglas de veracidad** | Las del Constructor y Portavoces: citas literales, cifras con fuente, vacíos a la vista. |
+| control page | **página de control** | La de Advocates y la del Constructor, que abre el distintivo *Demo*. |
+| operator screen | **pantalla del equipo** | La de Advocates, como en `spec/demo.md` del corpus. |
+| rules of truth | **reglas de veracidad** | Las del Constructor y Advocates: citas literales, cifras con fuente, vacíos a la vista. |
 | service binding | **enlace de servicio** | Entre dos Workers de la misma cuenta. |
 
+---
+
+# Términos añadidos para los portavoces
+
+Fijado el 2026-12-12, al añadir el tipo de titular `spokesperson` (§ 2, § 9), reconciliar los
+diseños del menú de titulares con la especificación y dejar Advocates sin traducir.
+
+## Reglas resueltas
+
+- **`spokesperson` es *portavoz*, también como tipo de titular.** *El portavoz* o *la portavoz*;
+  plural *portavoces*. Sustituye a *vocero / vocera* en todo el documento. La palabra queda libre
+  porque el módulo ya no se llama *Portavoces*: se llama Advocates en las dos lenguas.
+- **El valor `spokesperson` no se traduce,** como los demás valores de `kind` del § 9.
+- **El grupo del menú de titulares se llama *Portavoces*,** como *Candidaturas* y *Comités
+  municipales*. La ficha de un titular dice *Portavoz*.
+- **Una misma persona puede ser titular portavoz y portavoz designado en un caso.** Lo segundo
+  es un papel en el caso, no un segundo titular.
+
+## Tabla
+
+| Inglés | Español | Nota |
+|---|---|---|
+| spokesperson (tipo de titular, `spokesperson`) | **portavoz** | *Propuesto aquí* en el § 9. Grupo del menú: *Portavoces*. |
+| spokesperson designation | **designación de portavoces** | La del OA en el § 19; también nombra al portavoz de un caso. |

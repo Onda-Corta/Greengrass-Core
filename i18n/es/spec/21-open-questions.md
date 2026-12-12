@@ -48,7 +48,7 @@ Agrupadas según dónde caería la respuesta. Ninguna lleva aquí una recomendac
 27. Los derechos de grabación y redistribución de la radio y la televisión capturadas.
 28. Los valores por defecto de cada ajuste de aprobación del [§ 14](14-the-content-pipeline.md).
 
-**Portavoces** ([§ 6.2](06-modules.md#62-el-catálogo))
-29. Qué cubre el módulo Portavoces más allá de su demostración, y si la persona del Agente de Campaña del [§ 3.8](03-the-agent-harness.md#38-personas-y-coaches) es la persona que aporta.
+**Advocates** ([§ 6.2](06-modules.md#62-el-catálogo))
+29. Qué cubre el módulo Advocates más allá de su demostración, y si la persona del Agente de Campaña del [§ 3.8](03-the-agent-harness.md#38-personas-y-coaches) es la persona que aporta.
 
 **Las especificaciones de dominio** llevan sus propias listas abiertas (seguimiento de las papeletas, encuestas a boca de urna, llamadas de voz y video, pauta pagada en redes sociales, servicios de recortes, la base jurídica de la investigación de la oposición, y otras); no se repiten aquí.

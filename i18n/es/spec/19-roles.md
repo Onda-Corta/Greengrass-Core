@@ -4,7 +4,7 @@
 
 | Código | Rol | Ámbito | Puede |
 |---|---|---|---|
-| OA | Administrador de la organización | Toda la instancia | Todo: personal y roles, ajustes de la organización, todos los datos, facturación, delegación con fecha de vencimiento, designación de voceros, excepción de emergencia para publicar, designaciones para el arnés, política de proveedores |
+| OA | Administrador de la organización | Toda la instancia | Todo: personal y roles, ajustes de la organización, todos los datos, facturación, delegación con fecha de vencimiento, designación de portavoces, excepción de emergencia para publicar, designaciones para el arnés, política de proveedores |
 | — | Adjunto | Casi administrador | Manejar el personal, dirigir las operaciones, ver todos los datos; no la facturación, ni revocar administradores, ni eliminar la organización |
 | CD | Director de comunicaciones | Personal | Campañas de correo, SMS y WhatsApp; programación en redes sociales; analítica de participación; plantillas y listas; operaciones de prensa |
 | FiD | Director de finanzas | Personal | Formularios de donación y procesadores; informes financieros y exportación; reembolsos y donaciones recurrentes; efectivo; informes de cumplimiento; revisión de fraude |
