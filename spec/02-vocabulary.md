@@ -12,7 +12,7 @@ The vocabulary is *Proposed* in ADR-022 except where a term's referent is itself
 | **In-tenant component** | Code that runs inside the instance. (Older documents say "internal module".) |
 | **Central service** | Code that runs platform-side for one client per call and keeps nothing between calls: Capture, Analysis, Builders, channel transport. |
 | **Builder** | The module that drafts content from a person's brief: ad art, copy, artwork, video. Distinct from *Builders*, the central service it calls. |
-| **Advocates** | **Decided** 2026-12-11 as a module. The module that works for a principal over the chat: it asks for the day's focus, drafts the day's pieces from the knowledge base, and carries each through approval ([§ 6](06-modules.md)). *Portavoces* in Spanish. |
+| **Advocates** | **Decided** 2026-12-11 as a module. The module that works for a principal over the chat: it asks for the day's focus, drafts the day's pieces from the knowledge base, and carries each through approval ([§ 6](06-modules.md)). *Advocates* in Spanish too: **Decided** 2026-12-12, untranslated and with no article. |
 | **Surface** | Where a person does the work: the chat, the admin UI, or the field app. |
 | **Connector** | A link to an outside tool such as NationBuilder. Lives in the integration hub; not a module. |
 | **Agent harness** | The per-instance mechanism every AI capability runs inside. One per instance, never cross-instance. |
@@ -25,7 +25,8 @@ The vocabulary is *Proposed* in ADR-022 except where a term's referent is itself
 | **Compartment** | A sharing contract whose parties are named individuals. |
 | **Event stream** | The per-instance stream of domain and usage events; the integration spine. |
 | **The bus** | Contract-filtered exports of one instance's stream to the instances it has contracts with. |
-| **Principal** | *Proposed here.* The organization or person the work is done for: by default the client itself; also a candidacy or a regional committee in a party, or a client or brand of an agency. Held in the CRM; designation, usage and cases can be scoped to it. |
+| **Principal** | *Proposed here.* The organization or person the work is done for: by default the client itself; also a candidacy, a regional committee or a spokesperson in a party, or a client or brand of an agency. Held in the CRM; designation, usage and cases can be scoped to it. |
 | **Case** | *Proposed here.* One situation handled for one principal, in Crisis management ([§ 6.3](06-modules.md#63-crisis-management)). |
+| **Spokesperson** | *Proposed here* as a principal kind; **Decided** 2026-12-12 that one person can hold both uses below. As a principal of kind `spokesperson`: a person who speaks for the client in public, in their own name and voice, and for whom the client's team drafts and approves pieces, as it does for a candidacy. As a designation: the person the Org Admin names to speak for the client on a case ([§ 6.3](06-modules.md#63-crisis-management), [§ 19](19-roles.md)). Designating a spokesperson principal on a case gives that person a role on the case and creates no second principal. *Portavoz* in Spanish (**Decided** 2026-12-12), *el portavoz* or *la portavoz*. |
 | **Gap marker** | *Proposed here.* A visible mark a draft leaves where it lacks a fact, instead of inventing one ([§ 6.5](06-modules.md#65-content-work)). |
 | **Entitlement** | One record per client per central service, created when an Org Admin enables it; carries one scoped credential and a spend cap. |

@@ -53,9 +53,9 @@ A client pack ([§ 2](02-vocabulary.md)) is a client's content-strategy site, wi
 
 | File | What it holds | Who reads it |
 |---|---|---|
-| `folder.json` and the knowledge base | The principal and its kind (a person, a candidacy, a committee or a brand), its approver, its themes, its sources, its quotable statements and its standing gaps | Advocates and the Builder |
+| `folder.json` and the knowledge base | The principal and the voice it speaks in (`kind`: a person, a committee or a brand), its approver, its themes, its sources, its quotable statements and its standing gaps | Advocates and the Builder |
 | `DESIGN.md` | The brand guidelines as tokens and prose, with the **Voice & Tone** section that goes into every prompt | Advocates, the Builder, and the site's own visual-identity and voice views |
-| `core.json` | What each module reads of this client: its artwork layout, symbols and font files, its sector, its Broadcast Monitor lens and its Social Monitor case. Written by hand as `core.yaml`; the site's build checks every key against what the modules offer, and fails on a missing file | Every tool that draws for the client |
+| `core.json` | What each module reads of this client: its artwork layout, symbols and font files, its sector, its Broadcast Monitor lens and its Social Monitor case, plus its principals, each with what it is to the client (`self`, `candidacy`, `committee` or `brand`), and the modules it has on. Written by hand as `core.yaml`; the site's build checks every key against what the modules offer, and fails on a missing file | Every tool that draws for the client |
 | `social/caso.json` | The client's listening case | The Social Monitor |
 | Photos and font files | The photos a piece may use, and the font files its artwork sets, each with its open licence | The Builder |
 
