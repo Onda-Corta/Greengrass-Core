@@ -1587,6 +1587,17 @@ Fijado el 2026-12-11, al añadir el § 23 (lo construido) y decidir que Advocate
 | Ask for something | **Pide algo** | Tarjeta del panel. |
 | Today's spend | **Gasto de hoy** | Tarjeta del panel. |
 | Refresh | **Actualizar** | El botón del panel. |
+| Settings (la página del marco) | **Ajustes** | Como en core.ondacorta.net (`#/app/ajustes`). |
+| Models and spend | **Modelos y gasto** | La única página de Ajustes. |
+| Activity · Jobs · Models (las pestañas) | **Actividad** · **Trabajos** · **Modelos** | Las tres pestañas de *Modelos y gasto*. |
+| Stop all | **Detener todo** | Detiene todas las herramientas; pregunta primero. |
+| View as | **Ver como** | En el menú de la cuenta. Escoge lo que muestra la página, no un permiso. |
+| Demo control | **Control de la demo** | El distintivo de *Ver como*. |
+| The whole organization | **Toda la organización** | La fila del gasto que es de todo el cliente. |
+| (all of) <client> | **Todo el <cliente>** | La fila al tope del selector de titulares, solo para la administración: *Todo el PIP*. |
+| model chip | **chip del modelo** | En la cabecera del módulo; según la regla de `chip`. |
+| control contract | **contrato de control** | `/api/core/control`, el mismo en las tres herramientas. |
+| encryption boundary (en Ajustes) | **frontera de cifrado** | Como en la ADR-018; cada proveedor va marcado *dentro* o *fuera*. |
 
 ---
 

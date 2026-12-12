@@ -52,6 +52,9 @@ Grouped by where the answer would land. None has a recommendation attached here,
 29. What the Advocates module covers beyond its demo, and whether the Campaign Agent persona of [§ 3.8](03-the-agent-harness.md#38-personas-and-coaches) is the persona it contributes.
 
 **The dashboard** ([§ 23.1](23-what-is-built.md#231-the-frame))
-30. Who sees what the models cost. The demo's dashboard shows it to everyone (Pablo, Dec 12, 2026), and limiting it comes later.
+30. Who sees what the models cost. The demo scopes it by the role chosen in **View as** and the client and principal in the picker ([§ 23.1](23-what-is-built.md#231-the-frame)). Whether model spend is billing, which [§ 19](19-roles.md) gives to the Organization Admin alone, or an operational figure each principal's staff see, is open.
+
+**Settings** ([§ 23.1](23-what-is-built.md#231-the-frame))
+31. How much of the Broadcast Monitor's shared cost, one neutral summary for every client, each client should carry. The demo shows it whole in every client's view.
 
 **Domain specs** carry their own open lists (ballot tracking, exit polling, voice and video calls, paid social, clipping services, oppo-research legal basis, and others); they are not repeated here.
