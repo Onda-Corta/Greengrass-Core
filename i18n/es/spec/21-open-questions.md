@@ -52,7 +52,7 @@ Agrupadas según dónde caería la respuesta. Ninguna lleva aquí una recomendac
 29. Qué cubre el módulo Advocates más allá de su demostración, y si la persona del Agente de Campaña del [§ 3.8](03-the-agent-harness.md#38-personas-y-coaches) es la persona que aporta.
 
 **El panel** ([§ 23.1](23-what-is-built.md#231-el-marco))
-30. Quién ve lo que cuestan los modelos. La demostración lo acota por el rol escogido en **Ver como** y el cliente y el titular del selector ([§ 23.1](23-what-is-built.md#231-el-marco)). Si el gasto en modelos es facturación, que el [§ 19](19-roles.md) le da solo al administrador de la organización, o una cifra operativa que ve el personal de cada titular, está abierto.
+30. Quién ve lo que cuestan los modelos. La demostración se lo muestra a la administración del cliente, acotado por el cliente y el titular del selector ([§ 23.1](23-what-is-built.md#231-el-marco)). Si el gasto en modelos es facturación, que el [§ 19](19-roles.md) le da solo al administrador de la organización, o una cifra operativa que ve el personal de cada titular, está abierto.
 
 **Ajustes** ([§ 23.1](23-what-is-built.md#231-el-marco))
 31. Cuánto del costo compartido del Monitor de difusión, un solo resumen neutral para todos los clientes, debería cargar cada cliente. La demostración lo muestra entero en la vista de cada cliente.
