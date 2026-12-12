@@ -1591,8 +1591,8 @@ Fijado el 2026-12-11, al añadir el § 23 (lo construido) y decidir que Advocate
 | Models and spend | **Modelos y gasto** | La única página de Ajustes. |
 | Activity · Jobs · Models (las pestañas) | **Actividad** · **Trabajos** · **Modelos** | Las tres pestañas de *Modelos y gasto*. |
 | Stop all | **Detener todo** | Detiene todas las herramientas; pregunta primero. |
-| View as | **Ver como** | En el menú de la cuenta. Escoge lo que muestra la página, no un permiso. |
-| Demo control | **Control de la demo** | El distintivo de *Ver como*. |
+| View as | **Ver como** | Estaba en el menú de la cuenta; escogía lo que mostraba la página, no un permiso. Quitado de la demostración el 2026-12-12: queda como historia en el § 23.1. |
+| Demo control | **Control de la demo** | Era el distintivo de *Ver como* (quitado el 2026-12-12). |
 | The whole organization | **Toda la organización** | La fila del gasto que es de todo el cliente. |
 | (all of) <client> | **Todo el <cliente>** | La fila al tope del selector de titulares, solo para la administración: *Todo el PIP*. |
 | model chip | **chip del modelo** | En la cabecera del módulo; según la regla de `chip`. |
