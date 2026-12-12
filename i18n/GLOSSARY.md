@@ -1581,6 +1581,12 @@ Fijado el 2026-12-11, al añadir el § 23 (lo construido) y decidir que Advocate
 | operator screen | **pantalla del equipo** | La de Advocates, como en `spec/demo.md` del corpus. |
 | rules of truth | **reglas de veracidad** | Las del Constructor y Advocates: citas literales, cifras con fuente, vacíos a la vista. |
 | service binding | **enlace de servicio** | Entre dos Workers de la misma cuenta. |
+| the dashboard (the frame's home) | **el panel** | La página propia del marco; el módulo Panel de Resultados es otra cosa. Fijado el 2026-12-12. |
+| Today (dashboard card) | **Hoy** | La tarjeta y el resumen del día que la llena. Sin traducir en la versión en inglés de la interfaz: es *Today*. |
+| Waiting on you | **Te espera** | Tarjeta del panel. |
+| Ask for something | **Pide algo** | Tarjeta del panel. |
+| Today's spend | **Gasto de hoy** | Tarjeta del panel. |
+| Refresh | **Actualizar** | El botón del panel. |
 
 ---
 
