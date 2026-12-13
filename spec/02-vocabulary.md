@@ -12,7 +12,7 @@ The vocabulary is *Proposed* in ADR-022 except where a term's referent is itself
 | **In-tenant component** | Code that runs inside the instance. (Older documents say "internal module".) |
 | **Central service** | Code that runs platform-side for one client per call and keeps nothing between calls: Capture, Analysis, Builders, channel transport. |
 | **Builder** | The module that drafts content from a person's brief: ad art, copy, artwork, video. Distinct from *Builders*, the central service it calls. |
-| **Advocates** | **Decided** 2026-12-11 as a module. The module that works for a principal over the chat: it asks for the day's focus, drafts the day's pieces from the knowledge base, and carries each through approval ([§ 6](06-modules.md)). *Advocates* in Spanish too: **Decided** 2026-12-12, untranslated and with no article. |
+| **Advocates** | **Decided** 2026-12-11 as a module. The module that works for a principal over the chat: it asks for the day's focus, drafts the day's pieces from the knowledge base, and carries each through approval ([§ 6](06-modules.md)). On request, it also asks the Builder for any deliverable the Builder makes and carries each piece through approval the same way (**Decided** 2026-12-12). *Advocates* in Spanish too: **Decided** 2026-12-12, untranslated and with no article. |
 | **Surface** | Where a person does the work: the chat, the admin UI, or the field app. |
 | **Connector** | A link to an outside tool such as NationBuilder. Lives in the integration hub; not a module. |
 | **Agent harness** | The per-instance mechanism every AI capability runs inside. One per instance, never cross-instance. |

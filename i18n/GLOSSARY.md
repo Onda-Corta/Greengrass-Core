@@ -1598,6 +1598,9 @@ Fijado el 2026-12-11, al añadir el § 23 (lo construido) y decidir que Advocate
 | model chip | **chip del modelo** | En la cabecera del módulo; según la regla de `chip`. |
 | control contract | **contrato de control** | `/api/core/control`, el mismo en las tres herramientas. |
 | encryption boundary (en Ajustes) | **frontera de cifrado** | Como en la ADR-018; cada proveedor va marcado *dentro* o *fuera*. |
+| request (in Advocates' chat) | **pedido** | Lo que un titular pide por su nombre en el chat de Advocates, uno o varios entregables del Constructor. Distinto de *encargo*, el *brief* que se escribe en la pantalla del Constructor. Fijado el 2026-12-12. |
+| Requests (Advocates' job) | **Pedidos** | El tercer trabajo de Advocates en el contrato de control, como en Ajustes. Fijado el 2026-12-12. |
+| requested piece | **pieza pedida** | Una pieza de un pedido; las de la mañana son *piezas de la mañana*. |
 
 ---
 
