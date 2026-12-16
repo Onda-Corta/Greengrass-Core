@@ -42,7 +42,7 @@
     <nav class="breadcrumb" aria-label="Ruta de navegación">Especificaciones</nav>
     <article class="prose">
 <h1 id="vocabulario" tabindex="-1"><a class="heading-anchor" href="#vocabulario" aria-hidden="true">#</a> Vocabulario</h1>
-<p>El vocabulario está <em>Propuesto</em> en la ADR-022, salvo donde aquello que un término nombra está decidido por sí mismo. Este documento lo usa de principio a fin, y usa <strong>cliente</strong> para la organización e <strong>instancia</strong> para su despliegue; los documentos anteriores dicen <em>tenant</em> —organización— para las dos cosas, y los nombres de entidades del <a href="./09-data-model.html">§ 9</a> conservan esa palabra donde el esquema lo hace.</p>
+<p>El vocabulario está <em>Propuesto</em> en la ADR-022, salvo donde aquello que un término nombra está decidido por sí mismo. Este documento lo usa de principio a fin, y usa <strong>cliente</strong> para la organización e <strong>instancia</strong> para la parte del producto que es propia del cliente: sus datos, llaves, cuentas y arnés. Desde la <a href="https://onda-corta.github.io/Greengrass-Spec/decisions/029-modular-monolith.html" target="_blank" rel="noopener noreferrer">ADR-029</a> (<strong>Decidido</strong> el 2026-12-15) dos palabras más tienen significados distintos: un <strong>despliegue</strong> es una copia del código en marcha, y la <strong>organización</strong> (<em>tenant</em>) es el cliente como registro. En la beta un despliegue contiene un solo cliente, así que instancia y despliegue coinciden. Los documentos anteriores dicen <em>tenant</em> —organización— tanto para el cliente como para la instancia, y los nombres de entidades del <a href="./09-data-model.html">§ 9</a> conservan esa palabra donde el esquema lo hace.</p>
 <table>
 <thead>
 <tr>
@@ -61,7 +61,15 @@
 </tr>
 <tr>
 <td><strong>Instancia</strong></td>
-<td>El despliegue propio de un cliente: base de datos, aplicación, llaves, servicio de identidad, flujo de eventos, arnés.</td>
+<td>La parte del producto que es propia de un cliente: sus datos, llaves, cuentas, bandeja de salida y arnés, dondequiera que corra su despliegue. En la beta, un despliegue por cliente.</td>
+</tr>
+<tr>
+<td><strong>Despliegue</strong></td>
+<td><strong>Decidido</strong> el 2026-12-15 (ADR-029). Una copia en marcha de la base de código: el servidor web, los procesos de trabajo, una PostgreSQL y un bucket, con sus secretos. El mismo código tiene tres destinos: un despliegue por cliente (el de la beta), un despliegue compartido por varios clientes y la infraestructura propia de un cliente.</td>
+</tr>
+<tr>
+<td><strong>Organización</strong> (<em>tenant</em>)</td>
+<td><strong>Decidido</strong> el 2026-12-15 (ADR-029). El cliente como registro. Todo registro está atado a una organización, y el servidor limita cada lectura y escritura a la organización del usuario que inició sesión, así que un despliegue compartido sigue siendo posible aunque cada cliente tenga el suyo.</td>
 </tr>
 <tr>
 <td><strong>Client pack</strong></td>
@@ -129,11 +137,11 @@
 </tr>
 <tr>
 <td><strong>Flujo de eventos</strong></td>
-<td>El flujo por instancia de eventos de dominio y de uso; la columna vertebral de integración.</td>
+<td>El flujo por instancia de eventos de dominio y de uso, guardado en una tabla de bandeja de salida (<em>outbox</em>) que se escribe en la misma transacción que cada cambio; la columna vertebral de integración.</td>
 </tr>
 <tr>
 <td><strong>El bus</strong></td>
-<td>Exportaciones filtradas por contrato del flujo de una instancia hacia las instancias con las que tiene contratos.</td>
+<td>Exportaciones filtradas por contrato del flujo de una instancia, que las instancias con las que tiene contratos recogen por HTTPS con un cursor.</td>
 </tr>
 <tr>
 <td><strong>Titular</strong></td>

@@ -42,7 +42,7 @@
     <nav class="breadcrumb" aria-label="Breadcrumb">Specifications</nav>
     <article class="prose">
 <h1 id="stack-and-deployment" tabindex="-1"><a class="heading-anchor" href="#stack-and-deployment" aria-hidden="true">#</a> Stack and deployment</h1>
-<p><strong>Decided</strong> where the architecture says so; the backend framework is still to be chosen.</p>
+<p><strong>Decided</strong> 2026-12-15 where <a href="https://onda-corta.github.io/Greengrass-Spec/decisions/029-modular-monolith.html" target="_blank" rel="noopener noreferrer">ADR-029</a> or the architecture says so. The host is <strong>Open</strong>.</p>
 <table>
 <thead>
 <tr>
@@ -52,12 +52,16 @@
 </thead>
 <tbody>
 <tr>
+<td>Shape</td>
+<td>One codebase in one repository with one pipeline, served by a single web server; each tool is a module inside it</td>
+</tr>
+<tr>
 <td>Backend</td>
-<td>TypeScript on Node.js; framework TBD</td>
+<td>TypeScript on Node.js. Hono for the public API (<code>/api/v1</code>), the internal API (JSON-RPC 2.0 at <code>/rpc</code>) and channel webhooks, in the same Node server as the frontend</td>
 </tr>
 <tr>
 <td>Frontend</td>
-<td>SvelteKit with server-side rendering</td>
+<td>SvelteKit with server-side rendering and progressive enhancement</td>
 </tr>
 <tr>
 <td>Mobile</td>
@@ -65,43 +69,47 @@
 </tr>
 <tr>
 <td>Database</td>
-<td>PostgreSQL per instance, with PostGIS</td>
+<td>One PostgreSQL per deployment, with PostGIS. Every record is tied to a tenant. One persistence module is the only code that writes SQL, and the one place for tenant scoping, access rules and the audit log</td>
 </tr>
 <tr>
 <td>On-device</td>
 <td>SQLite with SQLCipher</td>
 </tr>
 <tr>
-<td>Cache</td>
-<td>Redis, per instance or namespace</td>
-</tr>
-<tr>
 <td>Jobs</td>
-<td>BullMQ on Redis or Graphile Worker on PostgreSQL</td>
+<td>A job-queue module on PostgreSQL</td>
 </tr>
 <tr>
-<td>Events</td>
-<td>NATS JetStream, one stream per instance; <code>Verify:</code> cross-cluster stream export and import</td>
+<td>Cache</td>
+<td>PostgreSQL; no Redis</td>
 </tr>
 <tr>
 <td>Search</td>
-<td>Meilisearch or PostgreSQL full-text search</td>
+<td>PostgreSQL full-text search; no Meilisearch</td>
+</tr>
+<tr>
+<td>Events</td>
+<td>An outbox table in each deployment's PostgreSQL; the bus runs over HTTPS by cursor (<a href="./07-between-organizations.html">§ 7</a>); no NATS</td>
 </tr>
 <tr>
 <td>Objects</td>
-<td>S3-compatible; MinIO when self-hosted</td>
+<td>S3-compatible, the one store kept outside PostgreSQL; MinIO when self-hosted</td>
 </tr>
 <tr>
 <td>Secrets</td>
 <td>HashiCorp Vault</td>
 </tr>
 <tr>
-<td>Orchestration</td>
-<td>Kubernetes, cloud-agnostic (Rancher or Crossplane); managed clusters where available, k3s where not; no GKE</td>
+<td>Processes</td>
+<td>The web server, the workers and the database run as three processes that scale separately. No Kubernetes until a self-host package needs it</td>
 </tr>
 <tr>
 <td>Infrastructure as code</td>
-<td>Terraform or OpenTofu</td>
+<td>OpenTofu where the host has an API, plus Ansible, in the same repository</td>
+</tr>
+<tr>
+<td>Host</td>
+<td><strong>Open.</strong> EU hosting is allowed (<strong>Decided</strong> by Pablo 2026-12-16). Green Mini, dedicated Apple Silicon Macs in the Netherlands, is under evaluation, on native macOS or on Linux virtual machines; if it doesn't pass, the host goes back to Pablo</td>
 </tr>
 <tr>
 <td>Email</td>
@@ -121,8 +129,8 @@
 </tr>
 </tbody>
 </table>
-<p>A Kubernetes cluster per country holds that country's instances plus local platform services (provisioning agent, monitoring). A central platform in the incorporation jurisdiction holds the relay (routing metadata only), platform administration, billing and the provisioning orchestrator. Provisioning is fully automated and self-serve, with no human in the loop. Self-hosted clients get container images and Helm charts with auto-update and rollback; security patches apply immediately and cannot be deferred, other updates can be deferred up to about two weeks; no telemetry by default. Default URL <code>orgname.&lt;product-domain&gt;</code> (no domain is chosen), custom domains by CNAME with Let's Encrypt.</p>
-<p>The <strong>public API</strong> is REST, documented, versioned, OAuth2, with full CRUD scoped by the caller's role and scopes — the same API the frontends use, with no private backdoor. Per-instance, per-key rate limits with Org Admin overrides and <code>X-RateLimit-*</code> headers. <strong>Webhooks</strong> on client-configured endpoints for domain events. The <strong>integration hub</strong> gives every external system a per-instance adapter (auth, rate limits, mapping) with audit logging and health states (Connected, Degraded, Failed; in-app alert, then email after three failures, then a banner for critical integrations); central services are consumed through the same hub. <strong>Payments</strong> go through an adapter interface (create intent, process, refund, status, list, compliance report) with Stripe globally plus ATH Móvil, PIX, PromptPay, UPI, OMT and cash; the client is the merchant of record and contracts its own processor; multi-currency acceptance settles in one currency with the rate logged. <strong>Communications</strong> adapters cover self-hosted email per country (SPF, DKIM and DMARC per client, IP warm-up), provider-agnostic SMS and WhatsApp (Twilio, Vonage, local providers), and social publishing, scheduling and analytics with copy-paste as a mandatory fallback. <strong>Electoral data</strong> follows a standard schema (polling places, candidates, boundaries, results) with per-jurisdiction connectors where feeds exist and CSV import everywhere.</p>
+<p>Each beta client gets its own deployment: a web server, workers, its own PostgreSQL, its own bucket and its secrets, created by one infrastructure module that takes the client as its input; staging is built the same way. A scoping bug therefore can't cross clients, at the cost of running every deploy, migration, backup and alert once per deployment. The same code also runs as one deployment shared by several tenants, or on a client's own servers with the same Ansible roles. A central platform in the incorporation jurisdiction holds the relay (routing metadata only), platform administration, billing and the provisioning orchestrator. Provisioning is fully automated and self-serve, with no human in the loop. Self-hosted clients get the same deployment with auto-update and rollback; security patches apply immediately and cannot be deferred, other updates can be deferred up to about two weeks; no telemetry by default. Default URL <code>orgname.&lt;product-domain&gt;</code> (no domain is chosen), custom domains by CNAME with Let's Encrypt.</p>
+<p>The <strong>public API</strong> is REST, documented (OpenAPI generated from the Zod schemas), versioned, OAuth2, with full CRUD scoped by the caller's role and scopes — the same API the frontends use, with no private backdoor. Per-instance, per-key rate limits with Org Admin overrides and <code>X-RateLimit-*</code> headers. <strong>Webhooks</strong> on client-configured endpoints for domain events. The <strong>integration hub</strong> gives every external system a per-instance adapter (auth, rate limits, mapping) with audit logging and health states (Connected, Degraded, Failed; in-app alert, then email after three failures, then a banner for critical integrations); central services are consumed through the same hub. <strong>Payments</strong> go through an adapter interface (create intent, process, refund, status, list, compliance report) with Stripe globally plus ATH Móvil, PIX, PromptPay, UPI, OMT and cash; the client is the merchant of record and contracts its own processor; multi-currency acceptance settles in one currency with the rate logged. <strong>Communications</strong> adapters cover self-hosted email per country (SPF, DKIM and DMARC per client, IP warm-up), provider-agnostic SMS and WhatsApp (Twilio, Vonage, local providers), and social publishing, scheduling and analytics with copy-paste as a mandatory fallback. <strong>Electoral data</strong> follows a standard schema (polling places, candidates, boundaries, results) with per-jurisdiction connectors where feeds exist and CSV import everywhere.</p>
 
     </article>
   </main>

@@ -48,7 +48,7 @@
 <li>The voter file as a module outside the Core (ADR-022 recommends it; not decided).</li>
 <li>What happens to a disabled module's data.</li>
 <li>Operator access, including Onda Corta's, and what clients are told about who operates the shared infrastructure.</li>
-<li>The default chat channel.</li>
+<li>The default chat channel. <em>Answered for Advocates only (Pablo, 2026-12-15): web chat and Telegram for every client, WhatsApp switchable per client only where Meta's terms allow it, which excludes political organizations. Open for every other surface.</em></li>
 <li>Polls &amp; surveys: named in the catalogue, specified nowhere. Crisis management is specified only in this document (<a href="./06-modules.html#63-crisis-management">§ 6.3</a>), as <em>Proposed here</em>.</li>
 </ol>
 <p><strong>Pricing</strong>
@@ -60,7 +60,7 @@
 <p><strong>Identity and the bus</strong>
 10. A donor's own record across organizations; account portability when an organization closes; a person-level sharing opt-out binding every organization.
 11. Matching people across instances beyond the suppression blind index.
-12. <code>Verify:</code> NATS stream export and import across accounts, leaf nodes, clusters and clouds.
+12. <s><code>Verify:</code> NATS stream export and import across accounts, leaf nodes, clusters and clouds.</s> <em>Dropped 2026-12-15: the bus runs over HTTPS with no NATS (<a href="./07-between-organizations.html">§ 7</a>, ADR-029).</em>
 13. The proving spike (MVC CSV round trip, then suppression between two instances), unscheduled.</p>
 <p><strong>Connectors</strong>
 14. Parsons as the connector layer; <code>Verify:</code> its NationBuilder connector and coverage, its licence, NationBuilder's API limits and webhooks.
@@ -70,7 +70,7 @@
 <p><strong>Owed artifacts</strong>
 17. The provider settings screen; the audit viewer's channel facet; their screen-inventory and wireframe entries; re-tagging every wireframe by surface.
 18. A reconciliation pass over documents that still assume a shared platform identity.
-19. The backend framework.</p>
+19. <s>The backend framework.</s> <em>Answered 2026-12-15: Hono for the APIs and SvelteKit for the screens, in one Node server (<a href="./17-stack-and-deployment.html">§ 17</a>, ADR-029).</em></p>
 <p><strong>Security and legal</strong>
 20. The Moderate metadata tier's retention schedule; the duress decoy view; the full incident response plan; per-tier pricing and any mandatory minimum tier.
 21. For counsel: incorporation and corporate structure, FCRA, TSE registration, BYOK defensibility, platform liability for content, DPO obligations, warrant canary legality, end-to-end encryption legality, insurance; the CEE's reporting fields.</p>

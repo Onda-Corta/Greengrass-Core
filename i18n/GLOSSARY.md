@@ -1626,3 +1626,19 @@ diseños del menú de titulares con la especificación y dejar Advocates sin tra
 |---|---|---|
 | spokesperson (tipo de titular, `spokesperson`) | **portavoz** | *Propuesto aquí* en el § 9. Grupo del menú: *Portavoces*. |
 | spokesperson designation | **designación de portavoces** | La del OA en el § 19; también nombra al portavoz de un caso. |
+
+# Términos añadidos para la ADR-029 (el monolito modular)
+
+**Reglas resueltas.** `tenant → organización` sigue en pie; desde la ADR-029 la palabra nombra también al cliente como registro, y el § 2 la glosa una vez como **organización** (*tenant*). `deployment → despliegue` sigue en pie y ahora se distingue de *instancia*: el despliegue es la copia del código en marcha, la instancia es la parte propia de un cliente. En la beta coinciden.
+
+| Inglés | Español | Notas |
+|---|---|---|
+| deployment (ADR-029) | **despliegue** | Una copia en marcha de la base de código: servidor web, procesos de trabajo, PostgreSQL, bucket. |
+| tenant (ADR-029) | **organización** (*tenant*) | El cliente como registro. Glosado una vez en el § 2. |
+| outbox | **bandeja de salida** (*outbox*) | La tabla de eventos que alimenta el bus. |
+| accounts module | **módulo de cuentas** | |
+| worker processes | **procesos de trabajo** | |
+| modular monolith | **monolito modular** | |
+| zero data retention | **retención cero de datos** | |
+| allow-list (de proveedores) | **lista de proveedores permitidos** | |
+

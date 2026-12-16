@@ -4,9 +4,9 @@ The corpus marks contradictions rather than fixing them silently. These are the 
 
 | Topic | One reading | The other | This document |
 |---|---|---|---|
-| Default chat channel | ADR-023 § Cost and channel: "Decided 2026-11-26" — in-app first, Telegram or Signal per client, WhatsApp never assumed | CLAUDE.md lists it Open, do not settle | Open, following the binding phase record |
+| Default chat channel | ADR-023 § Cost and channel: "Decided 2026-11-26" — in-app first, Telegram or Signal per client, WhatsApp never assumed | CLAUDE.md lists it Open, do not settle | Open, following the binding phase record. *Updated 2026-12-16: answered for Advocates only by Pablo on 2026-12-15 ([§ 21](21-open-questions.md), question 4); Open elsewhere* |
 | Platform Admin reads | security.md: silent logged read access for support | ADR-017: no read path to contracted data, no support exception; ADR-022: operator access open | Reported as Open in § 11, with the contract rule holding wherever it applies |
-| Tenant vs client | ADR-018 and harness.md say tenant | ADR-022 and ADR-026 say client, and ADR-022 declares the two equivalent | Client and instance; tenant only in schema names |
+| Tenant vs client | ADR-018 and harness.md say tenant | ADR-022 and ADR-026 say client, and ADR-022 declares the two equivalent | Client and instance; tenant only in schema names. *Updated 2026-12-16: since ADR-029, tenant also names the client as a record ([§ 2](02-vocabulary.md))* |
 | Who "GreenGrass" is | Earlier ADRs: the operator and the whole platform | ADR-022: the product | "The platform" for the shared layer and its operator; "the project itself" where an ADR says "GreenGrass builds"; "the product" where ADR-022 means the product, which has no name (Dec 8, 2026) |
 | Image and video builders | ADR-020 header and § Builders: accepted | Three passages in ADR-020's body still say proposed and gated | Accepted, per the header and the ADR-018 review record |
 | Bounded coach | ADR-028 standing table: decided | ADR-028 § The bounded coach opens "Proposed" | Decided, per the standing table and CLAUDE.md |
