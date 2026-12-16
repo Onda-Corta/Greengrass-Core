@@ -6,7 +6,7 @@ This repository holds **Core**, the standalone specification of that product as 
 
 - **[How to read this specification](spec/00-how-to-read.md)** opens it; the rest covers what the product is, the posture every part works under, the Core, the surfaces, the modules, the trust model between organizations, identity, the data model, offline and sync, security, compliance, central services, the content pipeline, connectors, commerce and pricing, the stack, roles, the MVP, the open questions, where the sources disagree, and what is built today.
 
-It states what is decided, what is proposed and what is open, and, in its last section, what is built; nothing else. The history, the reasoning and the records behind each statement live in the [spec corpus](https://onda-corta.github.io/Greengrass/): eighteen specification documents, twenty-eight architecture decision records, the UX design and the project diary. Read that when you need to know why; read this when you need to know what.
+It states what is decided, what is proposed and what is open, and, in its last section, what is built; nothing else. The history, the reasoning and the records behind each statement live in the [spec corpus](https://onda-corta.github.io/Greengrass-Spec/): eighteen specification documents, twenty-eight architecture decision records, the UX design and the project diary. Read that when you need to know why; read this when you need to know what.
 
 ## The site
 
