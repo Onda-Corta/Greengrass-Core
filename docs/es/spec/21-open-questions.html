@@ -48,7 +48,7 @@
 <li>El padrón electoral como módulo fuera del Core (la ADR-022 lo recomienda; no está decidido).</li>
 <li>Qué pasa con los datos de un módulo desactivado.</li>
 <li>El acceso de los operadores, incluido el de Onda Corta, y qué se les dice a los clientes sobre quién opera la infraestructura compartida.</li>
-<li>El canal de chat por defecto.</li>
+<li>El canal de chat por defecto. <em>Respondida solo para Advocates (Pablo, 2026-12-15): chat web y Telegram para todo cliente, WhatsApp activable por cliente solo donde las condiciones de Meta lo permiten, lo que excluye a las organizaciones políticas. Abierta para toda otra superficie.</em></li>
 <li>Encuestas y sondeos: nombrado en el catálogo, especificado en ninguna parte. Manejo de crisis se especifica solo en este documento (<a href="./06-modules.html#63-manejo-de-crisis">§ 6.3</a>), como <em>Propuesto aquí</em>.</li>
 </ol>
 <p><strong>Precios</strong>
@@ -60,7 +60,7 @@
 <p><strong>Identidad y el bus</strong>
 10. El registro propio de un donante entre organizaciones; la portabilidad de la cuenta cuando una organización cierra; una baja del intercambio a nivel de persona que obligue a todas las organizaciones.
 11. Cruzar personas entre instancias más allá del índice ciego de supresión.
-12. <code>Verificar:</code> la exportación e importación de flujos de NATS entre cuentas, nodos hoja, clústeres y nubes.
+12. <s><code>Verificar:</code> la exportación e importación de flujos de NATS entre cuentas, nodos hoja, clústeres y nubes.</s> <em>Descartada el 2026-12-15: el bus corre por HTTPS sin NATS (<a href="./07-between-organizations.html">§ 7</a>, ADR-029).</em>
 13. La prueba técnica de comprobación (CSV de ida y vuelta del MVC, después supresión entre dos instancias), sin fecha.</p>
 <p><strong>Conectores</strong>
 14. Parsons como capa de conectores; <code>Verificar:</code> su conector de NationBuilder y qué cubre, su licencia, los límites de la API de NationBuilder y sus webhooks.
@@ -70,7 +70,7 @@
 <p><strong>Artefactos pendientes</strong>
 17. La pantalla de ajustes de proveedores; la faceta de canal del visor de auditoría; sus entradas en el inventario de pantallas y en los wireframes; reclasificar por superficie todos los wireframes.
 18. Una revisión de conciliación de los documentos que todavía dan por sentada una identidad de plataforma compartida.
-19. El framework del backend.</p>
+19. <s>El framework del backend.</s> <em>Respondida el 2026-12-15: Hono para las API y SvelteKit para las pantallas, en un solo servidor Node (<a href="./17-stack-and-deployment.html">§ 17</a>, ADR-029).</em></p>
 <p><strong>Seguridad y legal</strong>
 20. El calendario de conservación del nivel Moderado de metadatos; la vista señuelo bajo coacción; el plan completo de respuesta a incidentes; los precios por nivel y cualquier nivel mínimo obligatorio.
 21. Para el asesor legal: constitución y estructura corporativa, FCRA, inscripción ante el TSE, la defensa jurídica de BYOK, la responsabilidad de la plataforma por el contenido, las obligaciones del DPO, la legalidad del warrant canary, la legalidad del cifrado de extremo a extremo, seguros; los campos de los informes de la CEE.</p>

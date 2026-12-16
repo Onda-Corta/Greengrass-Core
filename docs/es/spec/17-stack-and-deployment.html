@@ -42,7 +42,7 @@
     <nav class="breadcrumb" aria-label="Ruta de navegación">Especificaciones</nav>
     <article class="prose">
 <h1 id="stack-y-despliegue" tabindex="-1"><a class="heading-anchor" href="#stack-y-despliegue" aria-hidden="true">#</a> Stack y despliegue</h1>
-<p><strong>Decidido</strong> donde la arquitectura lo dice; el framework del backend todavía está por elegir.</p>
+<p><strong>Decidido</strong> el 2026-12-15 donde la <a href="https://onda-corta.github.io/Greengrass-Spec/decisions/029-modular-monolith.html" target="_blank" rel="noopener noreferrer">ADR-029</a> o la arquitectura lo dicen. El proveedor de alojamiento está <strong>Abierto</strong>.</p>
 <table>
 <thead>
 <tr>
@@ -52,12 +52,16 @@
 </thead>
 <tbody>
 <tr>
+<td>Forma</td>
+<td>Una sola base de código en un solo repositorio con un solo pipeline, servida por un único servidor web; cada herramienta es un módulo dentro de ella</td>
+</tr>
+<tr>
 <td>Backend</td>
-<td>TypeScript sobre Node.js; framework por definir</td>
+<td>TypeScript sobre Node.js. Hono para la API pública (<code>/api/v1</code>), la API interna (JSON-RPC 2.0 en <code>/rpc</code>) y los webhooks de los canales, en el mismo servidor Node que el frontend</td>
 </tr>
 <tr>
 <td>Frontend</td>
-<td>SvelteKit con renderizado en el servidor</td>
+<td>SvelteKit con renderizado en el servidor y mejora progresiva</td>
 </tr>
 <tr>
 <td>Móvil</td>
@@ -65,43 +69,47 @@
 </tr>
 <tr>
 <td>Base de datos</td>
-<td>PostgreSQL por instancia, con PostGIS</td>
+<td>Una PostgreSQL por despliegue, con PostGIS. Todo registro está atado a una organización. Un módulo de persistencia es el único código que escribe SQL, y el único lugar para el alcance por organización, las reglas de acceso y el registro de auditoría</td>
 </tr>
 <tr>
 <td>En el dispositivo</td>
 <td>SQLite con SQLCipher</td>
 </tr>
 <tr>
-<td>Caché</td>
-<td>Redis, por instancia o por espacio de nombres</td>
-</tr>
-<tr>
 <td>Trabajos</td>
-<td>BullMQ sobre Redis o Graphile Worker sobre PostgreSQL</td>
+<td>Un módulo de cola de trabajos sobre PostgreSQL</td>
 </tr>
 <tr>
-<td>Eventos</td>
-<td>NATS JetStream, un flujo por instancia; <code>Verificar:</code> la exportación e importación de flujos entre clústeres</td>
+<td>Caché</td>
+<td>PostgreSQL; sin Redis</td>
 </tr>
 <tr>
 <td>Búsqueda</td>
-<td>Meilisearch o la búsqueda de texto completo de PostgreSQL</td>
+<td>La búsqueda de texto completo de PostgreSQL; sin Meilisearch</td>
+</tr>
+<tr>
+<td>Eventos</td>
+<td>Una tabla de bandeja de salida en la PostgreSQL de cada despliegue; el bus corre por HTTPS con un cursor (<a href="./07-between-organizations.html">§ 7</a>); sin NATS</td>
 </tr>
 <tr>
 <td>Objetos</td>
-<td>Compatible con S3; MinIO cuando es autoalojado</td>
+<td>Compatible con S3, el único almacén fuera de PostgreSQL; MinIO cuando es autoalojado</td>
 </tr>
 <tr>
 <td>Secretos</td>
 <td>HashiCorp Vault</td>
 </tr>
 <tr>
-<td>Orquestación</td>
-<td>Kubernetes, independiente del proveedor de nube (Rancher o Crossplane); clústeres gestionados donde los haya, k3s donde no; GKE no</td>
+<td>Procesos</td>
+<td>El servidor web, los procesos de trabajo y la base de datos corren como tres procesos que escalan por separado. Sin Kubernetes hasta que un paquete autoalojado lo necesite</td>
 </tr>
 <tr>
 <td>Infraestructura como código</td>
-<td>Terraform u OpenTofu</td>
+<td>OpenTofu donde el proveedor de alojamiento tenga API, más Ansible, en el mismo repositorio</td>
+</tr>
+<tr>
+<td>Alojamiento</td>
+<td><strong>Abierto.</strong> Se admite alojar en la UE (<strong>Decidido</strong> por Pablo el 2026-12-16). Green Mini, Mac dedicadas con Apple Silicon en los Países Bajos, está en evaluación, sobre macOS nativo o sobre máquinas virtuales Linux; si no pasa, el alojamiento vuelve a Pablo</td>
 </tr>
 <tr>
 <td>Correo</td>
@@ -121,8 +129,8 @@
 </tr>
 </tbody>
 </table>
-<p>Un clúster de Kubernetes por país aloja las instancias de ese país más los servicios de plataforma locales (agente de aprovisionamiento, monitoreo). Una plataforma central en la jurisdicción de constitución aloja el retransmisor (solo metadatos de enrutamiento), la administración de la plataforma, la facturación y el orquestador de aprovisionamiento. El aprovisionamiento es totalmente automático y de autoservicio, sin intervención humana. Los clientes autoalojados reciben imágenes de contenedor y charts de Helm con actualización automática y reversión; los parches de seguridad se aplican de inmediato y no se pueden aplazar, las demás actualizaciones se pueden aplazar hasta unas dos semanas; sin telemetría por defecto. URL por defecto <code>orgname.&lt;dominio-del-producto&gt;</code> (no hay dominio escogido), dominios propios por CNAME con Let's Encrypt.</p>
-<p>La <strong>API pública</strong> es REST, documentada, versionada, con OAuth2 y CRUD completo acotado por el rol y los ámbitos de quien llama: la misma API que usan los frontends, sin ninguna puerta trasera privada. Límites de solicitudes por instancia y por llave, que el Administrador de la organización puede ajustar, y encabezados <code>X-RateLimit-*</code>. <strong>Webhooks</strong> hacia endpoints que configura el cliente, para los eventos de dominio. El <strong>centro de integraciones</strong> le da a cada sistema externo un adaptador por instancia (autenticación, límites de solicitudes, mapeo) con registro de auditoría y estados de la integración (Conectada, Degradada, Fallida; alerta en la app, después correo tras tres fallos, después un banner para las integraciones críticas); los servicios centrales se consumen por el mismo centro. Los <strong>pagos</strong> pasan por una interfaz de adaptadores (crear la intención de pago, procesar, reembolsar, estado, listar, informe de cumplimiento) con Stripe a nivel global más ATH Móvil, PIX, PromptPay, UPI, OMT y efectivo; el cliente es el comerciante registrado y contrata su propio procesador; se aceptan varias monedas y se liquida en una sola, con la tasa de cambio registrada. Los adaptadores de <strong>comunicaciones</strong> cubren el correo autoalojado por país (SPF, DKIM y DMARC por cliente, calentamiento de IP), SMS y WhatsApp independientes del proveedor (Twilio, Vonage, proveedores locales), y la publicación, la programación y la analítica en redes sociales, con copiar y pegar como alternativa de reserva obligatoria. Los <strong>datos electorales</strong> siguen un esquema estándar (centros de votación, candidaturas, límites, resultados) con conectores por jurisdicción donde existan fuentes de datos y con importación por CSV en todas partes.</p>
+<p>Cada cliente de la beta tiene su propio despliegue: un servidor web, procesos de trabajo, su propia PostgreSQL, su propio bucket y sus secretos, creado por un módulo de infraestructura que recibe al cliente como entrada; el entorno de pruebas se construye igual. Así un error de alcance no puede cruzar de un cliente a otro, a costa de ejecutar cada despliegue de versión, migración, copia de seguridad y alerta una vez por despliegue. El mismo código también corre como un despliegue compartido por varias organizaciones, o en los servidores propios de un cliente con los mismos roles de Ansible. Una plataforma central en la jurisdicción de constitución aloja el retransmisor (solo metadatos de enrutamiento), la administración de la plataforma, la facturación y el orquestador de aprovisionamiento. El aprovisionamiento es totalmente automático y de autoservicio, sin intervención humana. Los clientes autoalojados reciben el mismo despliegue con actualización automática y reversión; los parches de seguridad se aplican de inmediato y no se pueden aplazar, las demás actualizaciones se pueden aplazar hasta unas dos semanas; sin telemetría por defecto. URL por defecto <code>orgname.&lt;dominio-del-producto&gt;</code> (no hay dominio escogido), dominios propios por CNAME con Let's Encrypt.</p>
+<p>La <strong>API pública</strong> es REST, documentada (OpenAPI generado a partir de los esquemas Zod), versionada, con OAuth2 y CRUD completo acotado por el rol y los ámbitos de quien llama: la misma API que usan los frontends, sin ninguna puerta trasera privada. Límites de solicitudes por instancia y por llave, que el Administrador de la organización puede ajustar, y encabezados <code>X-RateLimit-*</code>. <strong>Webhooks</strong> hacia endpoints que configura el cliente, para los eventos de dominio. El <strong>centro de integraciones</strong> le da a cada sistema externo un adaptador por instancia (autenticación, límites de solicitudes, mapeo) con registro de auditoría y estados de la integración (Conectada, Degradada, Fallida; alerta en la app, después correo tras tres fallos, después un banner para las integraciones críticas); los servicios centrales se consumen por el mismo centro. Los <strong>pagos</strong> pasan por una interfaz de adaptadores (crear la intención de pago, procesar, reembolsar, estado, listar, informe de cumplimiento) con Stripe a nivel global más ATH Móvil, PIX, PromptPay, UPI, OMT y efectivo; el cliente es el comerciante registrado y contrata su propio procesador; se aceptan varias monedas y se liquida en una sola, con la tasa de cambio registrada. Los adaptadores de <strong>comunicaciones</strong> cubren el correo autoalojado por país (SPF, DKIM y DMARC por cliente, calentamiento de IP), SMS y WhatsApp independientes del proveedor (Twilio, Vonage, proveedores locales), y la publicación, la programación y la analítica en redes sociales, con copiar y pegar como alternativa de reserva obligatoria. Los <strong>datos electorales</strong> siguen un esquema estándar (centros de votación, candidaturas, límites, resultados) con conectores por jurisdicción donde existan fuentes de datos y con importación por CSV en todas partes.</p>
 
     </article>
   </main>

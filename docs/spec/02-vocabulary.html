@@ -42,7 +42,7 @@
     <nav class="breadcrumb" aria-label="Breadcrumb">Specifications</nav>
     <article class="prose">
 <h1 id="vocabulary" tabindex="-1"><a class="heading-anchor" href="#vocabulary" aria-hidden="true">#</a> Vocabulary</h1>
-<p>The vocabulary is <em>Proposed</em> in ADR-022 except where a term's referent is itself decided. This document uses it throughout, and uses <strong>client</strong> for the organization and <strong>instance</strong> for its deployment; the older documents say <em>tenant</em> for both, and entity names in <a href="./09-data-model.html">§ 9</a> keep that word where the schema does.</p>
+<p>The vocabulary is <em>Proposed</em> in ADR-022 except where a term's referent is itself decided. This document uses it throughout, and uses <strong>client</strong> for the organization and <strong>instance</strong> for the client's own share of the product: its data, keys, accounts and harness. Since <a href="https://onda-corta.github.io/Greengrass-Spec/decisions/029-modular-monolith.html" target="_blank" rel="noopener noreferrer">ADR-029</a> (<strong>Decided</strong> 2026-12-15) two more words have separate meanings: a <strong>deployment</strong> is one running copy of the code, and a <strong>tenant</strong> is the client as a record. In the beta a deployment holds one client, so an instance and a deployment coincide. The older documents say <em>tenant</em> for the client and the instance alike, and entity names in <a href="./09-data-model.html">§ 9</a> keep that word where the schema does.</p>
 <table>
 <thead>
 <tr>
@@ -61,7 +61,15 @@
 </tr>
 <tr>
 <td><strong>Instance</strong></td>
-<td>A client's own deployment: database, application, keys, identity service, event stream, harness.</td>
+<td>A client's own share of the product: its data, keys, accounts, outbox and harness, wherever its deployment runs. In the beta, one deployment per client.</td>
+</tr>
+<tr>
+<td><strong>Deployment</strong></td>
+<td><strong>Decided</strong> 2026-12-15 (ADR-029). One running copy of the codebase: the web server, the workers, one PostgreSQL and one bucket, with its secrets. The same code has three targets: one deployment per client (the beta's), one deployment shared by several clients, and a client's own infrastructure.</td>
+</tr>
+<tr>
+<td><strong>Tenant</strong></td>
+<td><strong>Decided</strong> 2026-12-15 (ADR-029). The client as a record. Every record is tied to one tenant, and the server scopes every read and write to the signed-in user's tenant, so a shared deployment stays possible even while each client has its own.</td>
 </tr>
 <tr>
 <td><strong>Client pack</strong></td>
@@ -129,11 +137,11 @@
 </tr>
 <tr>
 <td><strong>Event stream</strong></td>
-<td>The per-instance stream of domain and usage events; the integration spine.</td>
+<td>The per-instance stream of domain and usage events, kept in an outbox table written in the same transaction as each change; the integration spine.</td>
 </tr>
 <tr>
 <td><strong>The bus</strong></td>
-<td>Contract-filtered exports of one instance's stream to the instances it has contracts with.</td>
+<td>Contract-filtered exports of one instance's stream, which the instances it has contracts with pull over HTTPS by cursor.</td>
 </tr>
 <tr>
 <td><strong>Principal</strong></td>
