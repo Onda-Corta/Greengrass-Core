@@ -6,7 +6,7 @@ Este repositorio guarda **Core**, la especificación independiente de ese produc
 
 - **[Cómo leer esta especificación](spec/00-how-to-read.md)** abre la serie; el resto cubre qué es el producto, la postura bajo la que trabaja cada parte, el Core, las superficies, los módulos, el modelo de confianza entre organizaciones, la identidad, el modelo de datos, el trabajo sin conexión y la sincronización, la seguridad, el cumplimiento, los servicios centrales, el flujo de contenido, los conectores, el comercio y los precios, la pila tecnológica, los roles, el MVP, las preguntas abiertas, dónde discrepan las fuentes y lo que está construido hoy.
 
-Dice qué está decidido, qué está propuesto, qué sigue abierto y, en su última sección, qué está construido; nada más. La historia, el razonamiento y los registros detrás de cada afirmación viven en el [corpus de especificaciones](https://onda-corta.github.io/Greengrass/es/): dieciocho especificaciones, veintiocho registros de decisiones de arquitectura, el diseño de UX y el diario del proyecto. Ese corpus responde al *por qué*; este documento responde al *qué*.
+Dice qué está decidido, qué está propuesto, qué sigue abierto y, en su última sección, qué está construido; nada más. La historia, el razonamiento y los registros detrás de cada afirmación viven en el [corpus de especificaciones](https://onda-corta.github.io/Greengrass-Spec/es/): dieciocho especificaciones, veintiocho registros de decisiones de arquitectura, el diseño de UX y el diario del proyecto. Ese corpus responde al *por qué*; este documento responde al *qué*.
 
 ## El sitio
 

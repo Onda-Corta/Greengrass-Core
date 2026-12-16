@@ -1534,7 +1534,7 @@ usar el nombre *Greengrass*; el corpus de especificaciones, que es la fuente, lo
 | Inglés | Español | Nota |
 |---|---|---|
 | the product | **el producto** | El producto entero: el Core y los módulos. |
-| the spec corpus | **el corpus de especificaciones** | El repositorio `Onda-Corta/Greengrass` y su sitio. |
+| the spec corpus | **el corpus de especificaciones** | El repositorio `Onda-Corta/Greengrass-Spec` y su sitio. |
 
 ---
 
