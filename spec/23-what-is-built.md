@@ -2,6 +2,8 @@
 
 This section records the demos as they run on December 12, 2026. It describes code, not design, and decides nothing: where a demo does something the rest of this document leaves *Proposed* or **Open**, the demo shows one way of doing it, not the answer. The demos run on their own infrastructure — Cloudflare Workers on `ondacorta.net` subdomains, and one Mac for the Broadcast Monitor's capture — and none of it is the stack of [§ 17](17-stack-and-deployment.md). [§ 1](01-the-product.md) says what the demos are for; this section says how they fit together.
 
+**Production platform.** The platform that replaces the demos is being built in `Onda-Corta/Greengrass`, a private repository, to the design of [ADR-029](https://onda-corta.github.io/Greengrass-Spec/decisions/029-modular-monolith.html). Its foundation phase started on 2026-12-16. Nothing of it runs in production yet, and none of it is described here until it does.
+
 ## 23.1 The frame
 
 The demo site at [core.ondacorta.net](https://core.ondacorta.net) is the admin UI's navigation shell, working (`Onda-Corta/core-frame`). It is a static page with no build, no server code, no accounts and no stored records. Its settings — the client's name and logo, each tool's address, the colour mode and the language — are saved in the visitor's browser, and it reads in English or Spanish.

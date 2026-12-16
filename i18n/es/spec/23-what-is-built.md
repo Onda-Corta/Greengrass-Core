@@ -2,6 +2,8 @@
 
 Esta sección registra las demostraciones tal como corren el 12 de diciembre de 2026. Describe código, no diseño, y no decide nada: donde una demostración hace algo que el resto de este documento deja *Propuesto* o **Abierto**, la demostración muestra una manera de hacerlo, no la respuesta. Las demostraciones corren sobre su propia infraestructura —Workers de Cloudflare en subdominios de `ondacorta.net`, y una Mac para la captura del Monitor de difusión—, y nada de eso es la pila del [§ 17](17-stack-and-deployment.md). El [§ 1](01-the-product.md) dice para qué son las demostraciones; esta sección dice cómo encajan.
 
+**Plataforma de producción.** La plataforma que reemplaza a las demostraciones se está construyendo en `Onda-Corta/Greengrass`, un repositorio privado, según el diseño de la [ADR-029](https://onda-corta.github.io/Greengrass-Spec/decisions/029-modular-monolith.html). Su fase de cimientos empezó el 2026-12-16. Nada de ella corre en producción todavía, y nada de ella se describe aquí hasta que corra.
+
 ## 23.1 El marco
 
 El sitio de demostraciones, en [core.ondacorta.net](https://core.ondacorta.net), es el marco de navegación de la UI de administración, funcionando (`Onda-Corta/core-frame`). Es una página estática, sin compilación, sin código de servidor, sin cuentas y sin registros guardados. Sus ajustes —el nombre y el logo del cliente, la dirección de cada herramienta, el modo de color y el idioma— se guardan en el navegador de quien lo visita, y se lee en inglés o en español.

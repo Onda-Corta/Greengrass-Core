@@ -6,7 +6,7 @@ Agrupadas según dónde caería la respuesta. Ninguna lleva aquí una recomendac
 1. El padrón electoral como módulo fuera del Core (la ADR-022 lo recomienda; no está decidido).
 2. Qué pasa con los datos de un módulo desactivado.
 3. El acceso de los operadores, incluido el de Onda Corta, y qué se les dice a los clientes sobre quién opera la infraestructura compartida.
-4. El canal de chat por defecto.
+4. El canal de chat por defecto. *Respondida solo para Advocates (Pablo, 2026-12-15): chat web y Telegram para todo cliente, WhatsApp activable por cliente solo donde las condiciones de Meta lo permiten, lo que excluye a las organizaciones políticas. Abierta para toda otra superficie.*
 5. Encuestas y sondeos: nombrado en el catálogo, especificado en ninguna parte. Manejo de crisis se especifica solo en este documento ([§ 6.3](06-modules.md#63-manejo-de-crisis)), como *Propuesto aquí*.
 
 **Precios**
@@ -20,7 +20,7 @@ Agrupadas según dónde caería la respuesta. Ninguna lleva aquí una recomendac
 **Identidad y el bus**
 10. El registro propio de un donante entre organizaciones; la portabilidad de la cuenta cuando una organización cierra; una baja del intercambio a nivel de persona que obligue a todas las organizaciones.
 11. Cruzar personas entre instancias más allá del índice ciego de supresión.
-12. `Verificar:` la exportación e importación de flujos de NATS entre cuentas, nodos hoja, clústeres y nubes.
+12. ~~`Verificar:` la exportación e importación de flujos de NATS entre cuentas, nodos hoja, clústeres y nubes.~~ *Descartada el 2026-12-15: el bus corre por HTTPS sin NATS ([§ 7](07-between-organizations.md), ADR-029).*
 13. La prueba técnica de comprobación (CSV de ida y vuelta del MVC, después supresión entre dos instancias), sin fecha.
 
 **Conectores**
@@ -33,7 +33,7 @@ Agrupadas según dónde caería la respuesta. Ninguna lleva aquí una recomendac
 **Artefactos pendientes**
 17. La pantalla de ajustes de proveedores; la faceta de canal del visor de auditoría; sus entradas en el inventario de pantallas y en los wireframes; reclasificar por superficie todos los wireframes.
 18. Una revisión de conciliación de los documentos que todavía dan por sentada una identidad de plataforma compartida.
-19. El framework del backend.
+19. ~~El framework del backend.~~ *Respondida el 2026-12-15: Hono para las API y SvelteKit para las pantallas, en un solo servidor Node ([§ 17](17-stack-and-deployment.md), ADR-029).*
 
 **Seguridad y legal**
 20. El calendario de conservación del nivel Moderado de metadatos; la vista señuelo bajo coacción; el plan completo de respuesta a incidentes; los precios por nivel y cualquier nivel mínimo obligatorio.

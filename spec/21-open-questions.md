@@ -6,7 +6,7 @@ Grouped by where the answer would land. None has a recommendation attached here,
 1. The voter file as a module outside the Core (ADR-022 recommends it; not decided).
 2. What happens to a disabled module's data.
 3. Operator access, including Onda Corta's, and what clients are told about who operates the shared infrastructure.
-4. The default chat channel.
+4. The default chat channel. *Answered for Advocates only (Pablo, 2026-12-15): web chat and Telegram for every client, WhatsApp switchable per client only where Meta's terms allow it, which excludes political organizations. Open for every other surface.*
 5. Polls & surveys: named in the catalogue, specified nowhere. Crisis management is specified only in this document ([§ 6.3](06-modules.md#63-crisis-management)), as *Proposed here*.
 
 **Pricing**
@@ -20,7 +20,7 @@ Grouped by where the answer would land. None has a recommendation attached here,
 **Identity and the bus**
 10. A donor's own record across organizations; account portability when an organization closes; a person-level sharing opt-out binding every organization.
 11. Matching people across instances beyond the suppression blind index.
-12. `Verify:` NATS stream export and import across accounts, leaf nodes, clusters and clouds.
+12. ~~`Verify:` NATS stream export and import across accounts, leaf nodes, clusters and clouds.~~ *Dropped 2026-12-15: the bus runs over HTTPS with no NATS ([§ 7](07-between-organizations.md), ADR-029).*
 13. The proving spike (MVC CSV round trip, then suppression between two instances), unscheduled.
 
 **Connectors**
@@ -33,7 +33,7 @@ Grouped by where the answer would land. None has a recommendation attached here,
 **Owed artifacts**
 17. The provider settings screen; the audit viewer's channel facet; their screen-inventory and wireframe entries; re-tagging every wireframe by surface.
 18. A reconciliation pass over documents that still assume a shared platform identity.
-19. The backend framework.
+19. ~~The backend framework.~~ *Answered 2026-12-15: Hono for the APIs and SvelteKit for the screens, in one Node server ([§ 17](17-stack-and-deployment.md), ADR-029).*
 
 **Security and legal**
 20. The Moderate metadata tier's retention schedule; the duress decoy view; the full incident response plan; per-tier pricing and any mandatory minimum tier.
