@@ -1,6 +1,6 @@
 # Superficies
 
-*Propuesto* como división; la posición del chat está **Decidida**. Tres superficies llaman a la misma API pública; ninguna es privilegiada, y no hay ninguna API de uso solo interno. Quien usa el chat no puede hacer nada que la UI de administración le negaría. Los manifiestos declaran qué pone un módulo en cada superficie, y la navegación se arma a partir de los módulos activados.
+*Propuesto* como división; la posición del chat está **Decidida**. Tres superficies llaman a las mismas operaciones que expone la API pública, con las mismas reglas de acceso y la misma auditoría; ninguna es privilegiada, y ninguna superficie tiene una API propia. Las pantallas del producto llegan a esas operaciones en el servidor, llamando al código de cada módulo en vez de hacer solicitudes HTTP a `/api/v1`, así que una pantalla y una herramienta de afuera corren el mismo código (**Decidido**, 2026-12-18). Quien usa el chat no puede hacer nada que la UI de administración le negaría. Los manifiestos declaran qué pone un módulo en cada superficie, y la navegación se arma a partir de los módulos activados.
 
 | Superficie | Para |
 |---|---|
