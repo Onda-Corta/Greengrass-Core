@@ -1,6 +1,6 @@
 # Surfaces
 
-*Proposed* as a split; the chat's position is **Decided**. Three surfaces call the same public API; none is privileged, and there is no internal-only API. A chat user can do nothing the admin UI would refuse them. Manifests declare what a module puts on each surface, and navigation is built from the enabled modules.
+*Proposed* as a split; the chat's position is **Decided**. Three surfaces call the same operations the public API exposes, under the same access rules and the same audit; none is privileged, and no surface has an API of its own. The product's own screens reach those operations on the server, as calls into each module's code rather than HTTP requests to `/api/v1`, so a screen and an outside tool run the same code (**Decided**, 2026-12-18). A chat user can do nothing the admin UI would refuse them. Manifests declare what a module puts on each surface, and navigation is built from the enabled modules.
 
 | Surface | For |
 |---|---|
